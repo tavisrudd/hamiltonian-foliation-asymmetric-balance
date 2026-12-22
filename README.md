@@ -1,5 +1,7 @@
 # Global Canonical Hamiltonian Foliation and Positive-Measure Quasi-Periodicity in Asymmetric Structural Balance
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25545956-blue.svg)](https://doi.org/10.5281/zenodo.25545956) · Originally published 2026-12-22 ([10.5281/zenodo.25545957](https://doi.org/10.5281/zenodo.25545957))
+
 *Tavis Rudd · December 2026*
 
 - [Manuscript (PDF)](https://tavisrudd.github.io/hamiltonian-foliation-asymmetric-balance/main.pdf) · [LaTeX source](main.tex) · [Verification suite](verification/README.md)
@@ -31,6 +33,10 @@ make check
 ## AI assistance
 
 This project was developed with extensive assistance from OpenAI Codex and Anthropic Claude. Under the author's direction, the systems assisted with proof exploration, literature research, exact computation, verification, and manuscript drafting and revision. The author checked the resulting arguments, computations, code, and cited sources, reviewed and edited all AI-assisted material, and assumes responsibility for all content.
+
+## Citation
+
+Tavis Rudd, *Global Canonical Hamiltonian Foliation and Positive-Measure Quasi-Periodicity in Asymmetric Structural Balance*, December 2026. DOI: [10.5281/zenodo.25545956](https://doi.org/10.5281/zenodo.25545956).
 
 ## License
 
