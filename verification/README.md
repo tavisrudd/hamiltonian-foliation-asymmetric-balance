@@ -17,11 +17,11 @@ ending with `ALL VERIFICATION CHECKS PASSED.`
 ## Scope and Trust Boundary
 
 The paper's structural theorems (`thm:global-hamiltonian-foliation`,
-`prop:euler-homogeneity`, `prop:jacobi-determinants`, `prop:hadamard-spectrum`,
-`lem:zariski-full-rank`, `lem:kolmogorov-schur`, `lem:ambient-bnf-bridge`, and
-the block-diagonal decoupling, KAM persistence, embedded-torus, and Fubini
-measure transfer in `thm:all-even-n-refutation`) are proved analytically in the
-text.
+`prop:euler-homogeneity`, `prop:poisson-foliation`, `prop:jacobi-determinants`,
+`prop:hadamard-spectrum`, `lem:zariski-full-rank`, `lem:kolmogorov-schur`,
+`lem:ambient-bnf-bridge`, and the block-diagonal decoupling, KAM persistence,
+embedded-torus, and Fubini measure transfer in `thm:all-even-n-refutation`) are
+proved analytically in the text.
 
 `verification/verify.py` supplies **rigorous outward-rounded interval-arithmetic
 certificates** (`mpmath.iv` at 50 decimal digits of precision, built from exact
@@ -70,9 +70,12 @@ Checks:
    skew-symmetry of $L_S$, symplectic scaling $I_k = \frac{8}{\omega_k}|z_k|^2$,
    and the exact quadratic jet $X^{(2)}$) to Lemma 5.1's $B_{H=0}$ is proved
    explicitly in `lem:ambient-bnf-bridge` of `main.tex`.
-5. `[5/5]` **Zariski full-rank witness, $n=4$ sharpness, and ambient
-   persistence:** Checks full rank $2n$ of $X = C_n + \frac{1}{2}E_{1,5}$ at
-   $n=6,7,8,10,12$, confirms sharpness at $n=4$ (generic rank $7/8$), verifies
+5. `[5/5]` **Zariski full-rank witness, Lie-bracket involutivity, cubic Poisson
+   rank, $n=4$ sharpness, and ambient persistence:** Checks full rank $2n$ of
+   $X = C_n$ at odd $n=3,5,7$ and $X = C_n + \frac{1}{2}E_{1,5}$ at
+   $n=6,7,8,10,12$, verifies $[V_i,V_j]=0$, $[V_i,W_j]=2\delta_{ij}W_j$, and
+   $[W_i,W_j]=X_{ij}X_{ji}(V_i-V_j)$ at $n=6$, confirms sharpness at $n=4$
+   ($\dim\mathcal{D}_X = 7$, $\operatorname{rank}\Pi = 6$), verifies
    persistence, symplecticity, and unit-circle Floquet multipliers of $\gamma_A$
    at $n=6$, and checks full rank $2n$ of $D\Phi_A$ near block-diagonal
    $A_0 = \operatorname{diag}(S_4^{-1},\dots)$ at $n=8,10,12$.

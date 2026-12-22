@@ -672,6 +672,35 @@ def check_part5_zariski_and_ambient():
     assert float(np.linalg.norm(J.T @ Omega @ J - Omega)) < 1e-5
     assert float(np.max(np.abs(np.abs(np.linalg.eigvals(J)) - 1.0))) < 1e-5
 
+    # Check Lie-bracket involutivity, cubic Poisson bivector Pi, odd-cycle rank, and n=4 rank(Pi)=6
+    rng_p = np.random.default_rng(2026)
+    X6 = off(rng_p.standard_normal((6, 6)))
+    def _Vi(M, i):
+        E = np.zeros_like(M); E[i, i] = 1.0; return E @ M + M @ E
+    def _Wi(M, i):
+        E = np.zeros_like(M); E[i, i] = 1.0; return off(M @ E @ M)
+    def _br(F, G, M, h=1e-6):
+        return (G(M + h * F(M)) - G(M - h * F(M))) / (2 * h) - (F(M + h * G(M)) - F(M - h * G(M))) / (2 * h)
+    for i in range(6):
+        for j in range(6):
+            assert np.max(np.abs(_br(lambda M, i=i: _Vi(M, i), lambda M, j=j: _Vi(M, j), X6))) < 1e-8
+            assert np.max(np.abs(_br(lambda M, i=i: _Vi(M, i), lambda M, j=j: _Wi(M, j), X6) - (2.0 if i == j else 0.0) * _Wi(X6, j))) < 1e-8
+            assert np.max(np.abs(_br(lambda M, i=i: _Wi(M, i), lambda M, j=j: _Wi(M, j), X6) - X6[i, j] * X6[j, i] * (_Vi(X6, i) - _Vi(X6, j)))) < 1e-8
+    for n_odd in (3, 5, 7):
+        C = np.zeros((n_odd, n_odd))
+        for k in range(n_odd):
+            C[k, (k + 1) % n_odd] = 1.0
+        cols = [_Vi(C, k).ravel() for k in range(n_odd)] + [_Wi(C, k).ravel() for k in range(n_odd)]
+        assert np.linalg.matrix_rank(np.column_stack(cols)) == 2 * n_odd
+    X4 = off(rng_p.standard_normal((4, 4)))
+    idx4 = [(i, j) for i in range(4) for j in range(4) if i != j]
+    Pi4 = np.zeros((12, 12))
+    for k in range(4):
+        v = np.array([_Vi(X4, k)[i, j] for i, j in idx4])
+        w = np.array([_Wi(X4, k)[i, j] for i, j in idx4])
+        Pi4 += 0.5 * (np.outer(w, v) - np.outer(v, w))
+    assert np.linalg.matrix_rank(Pi4) == 6
+
     # Full rank 2n of D Phi_A near block-diagonal A_0 = diag(S_4^{-1}, ...) at n = 8, 10, 12
     for name, blocks in [
         ("n=8 (4+4)", [S4, S4]),

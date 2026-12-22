@@ -1,5 +1,5 @@
 {
-  "content_sha256": "e5c85a9097071e9971a1d5045f7dcc76fc9e4ff6490b88458138ec3bbff242b9",
+  "content_sha256": "f0bbca79d4ad5409218b2389943753a79c632467d22a925cd6a88196002305b5",
   "excluded_path_count": 1,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "5cb2f21dce75cab5e49c38334f904a99ae0d52b25931452617271674e75cf8fe",
+      "sha256": "0de0c2dea2d73cc56f81942ff21d3cc7b6e5e85e98d8406a7e806057f05e64cd",
       "source_blob": null
     },
     {
@@ -101,31 +101,31 @@
       "source_blob": "1eb643d83146094ab4183a9c3909fa9f9afae47a"
     },
     {
-      "bytes": 650941,
+      "bytes": 664343,
       "mode": "100644",
       "path": "main.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "14996ff0f5685954768e0048ce9d85eea79ef3a800ce4bd5531842687ab2e2ef",
-      "source_blob": "0776ffcf17050528bc515ce7841ff4dc17308bba"
+      "sha256": "6fb4c62de10d13d8d1fff425ad7bbf100f025afcfceb944b090496aea28c4392",
+      "source_blob": "8a07dc9b8e5f15a2952a23427a6aa5f602f13ec4"
     },
     {
-      "bytes": 98456,
+      "bytes": 106221,
       "mode": "100644",
       "path": "main.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "764bee91a94615cab1c037544b762e4f01b8da6503f6aef99b0d81eda1ac6221",
-      "source_blob": "e45a4e06b0d64f2225f058207b92d019fe19ba9f"
+      "sha256": "e8020401c3f6d19562cc9fb5962d4818f44c8b2e5c10748ae1cf879e878c440c",
+      "source_blob": "93e2e8d593bfe64006ba5406b30e22e66dc5e571"
     },
     {
-      "bytes": 28762,
+      "bytes": 29902,
       "mode": "100644",
       "path": "notation/symbols.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "3ba872e05598450376b2acbb13c5a3281bc4c0ddbfa2bcfd0c32146cf42b2bbe",
-      "source_blob": "fed140522e936aefb739040f9f835b6d48d36568"
+      "sha256": "b2ff3b8be71336bc8863202bb3afbe4e291929dfd38bf21fb2cd1d44718d2807",
+      "source_blob": "0872570c0dfb22b366cc360719fec51002ca1490"
     },
     {
       "bytes": 5841,
@@ -178,26 +178,26 @@
       "path": "verification/MANIFEST.sha256",
       "rewrites": [],
       "role": "verification",
-      "sha256": "51ad9b30f8daa2990da13f7b8a135c7d45fc75558c16d1767d759afc698d8637",
-      "source_blob": "8440138c09982cdeeb857003998b6b735882ac18"
+      "sha256": "a45d3f736c080b2a4054a725248231aa1e1e5e4787be43d3cbbd7c1284cd3626",
+      "source_blob": "469b36adb2d5ae374ae8471d3cb95259135a8712"
     },
     {
-      "bytes": 4599,
+      "bytes": 4847,
       "mode": "100644",
       "path": "verification/README.md",
       "rewrites": [],
       "role": "verification",
-      "sha256": "bd7e8106aa47609ad246238fa91e566ba35de59bede86e0da269a901e25a50b4",
-      "source_blob": "25a009247c26bedc7d54065b880a1b4228beb4d1"
+      "sha256": "a6792fa3a4f0ec76e9f6d689af001d5bd7dac5589ae37640b99a731d305892b9",
+      "source_blob": "2bd8dd96d41d1b54df8a30f8fa6c8d9af9e731c1"
     },
     {
-      "bytes": 29931,
+      "bytes": 31558,
       "mode": "100644",
       "path": "verification/verify.py",
       "rewrites": [],
       "role": "verification",
-      "sha256": "59420fb5392c9097b14e25e99d7b8d64554d275e0b8c353ebdd8dc60fa68a988",
-      "source_blob": "de0b85107346bef07bd81549c41a36baf6d32327"
+      "sha256": "a6c027bd553932d77daaacda432c7f5a84291e35f782e06b331dc93e74d2ea89",
+      "source_blob": "ec6069091b613793468eeda4506da6178015939f"
     }
   ],
   "github": "tavisrudd/hamiltonian-foliation-asymmetric-balance",
