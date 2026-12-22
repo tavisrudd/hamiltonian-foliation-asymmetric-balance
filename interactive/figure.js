@@ -130,7 +130,7 @@ function createGuide($,element,jump,root){
       const x=cx+R*cos(ang), yUp=cy-R*abs(sin(ang)), yDn=cy+R*abs(sin(ang));
       g+=line(cx,cy,x,yUp,cols[idx],1.3,'3 2')+line(cx,cy,x,yDn,cols[idx],1.3,'3 2');
       g+=dot(x,yUp,4.2,cols[idx],paper)+dot(x,yDn,4.2,cols[idx],cols[idx]);
-      const lx=cx+(R+16)*cos(ang), ly=cy-(R+16)*abs(sin(ang));
+      const lx=cx+(R+16)*cos(ang), ly=cy-(R+16)*abs(sin(ang))-(abs(sin(ang))<0.25?10:0);
       g+=text(lx,ly+4,'ω'+sub(String(idx+1)),cols[idx],'\\omega_k','jacobi-hadamard');
     });
     const tbl=`<table class="readout"><tr><th>(a, b, c<sub>0</sub>) with c<sub>0</sub> = 6/7</th><td>(${a.toFixed(3)}, ${b.toFixed(3)}, ${c0.toFixed(3)})</td></tr>`+
@@ -149,7 +149,7 @@ function createGuide($,element,jump,root){
   }
 
   function paintZariski(stepIdx){
-    const n=6, cx=135, cy=100, R=70;
+    const n=6, cx=108, cy=98, R=64;
     const pts=[];
     for(let k=0;k<n;k++){
       const ang=-PI/2 + 2*PI*k/n;
@@ -178,15 +178,15 @@ function createGuide($,element,jump,root){
     });
     // Right-hand summary
     const labels=[
-      ['Step 1: (k−1, k+1)','Only W'+sub('k')+' touches (k−1, k+1)','⇒ b'+sub('1')+' = … = b'+sub('n')+' = 0'],
+      ['Step 1: (k−1, k+1)','Only W'+sub('k')+' hits (k−1, k+1)','⇒ b'+sub('1')+' = … = b'+sub('n')+' = 0'],
       ['Step 2: (k, k+1)','a'+sub('k')+' + a'+sub('k+1')+' = 0 on cycle','⇒ a'+sub('k')+' = (−1)'+sup('k−1')+' a'+sub('1')],
       ['Step 3: chord (1, 5)','α(a'+sub('1')+' + a'+sub('5')+') = 2α a'+sub('1')+' = 0','⇒ a'+sub('1')+' = … = a'+sub('n')+' = 0']
     ];
     const [h,l1,l2]=labels[stepIdx];
-    g+=text(235,68,h,red,'','','text-anchor="start"');
-    g+=text(235,96,l1,ink,'','','text-anchor="start"');
-    g+=text(235,122,l2,blue,'','','text-anchor="start"');
-    g+=text(235,152,'rank DΦ'+sub('A')+' = 2n (all n ≥ 6)',soft,'\\Phi_A','intro','text-anchor="start"');
+    g+=text(204,68,h,red,'','','text-anchor="start"');
+    g+=text(204,96,l1,ink,'','','text-anchor="start"');
+    g+=text(204,122,l2,blue,'','','text-anchor="start"');
+    g+=text(204,152,'rank DΦ'+sub('A')+' = 2n (all n ≥ 6)',soft,'\\Phi_A','intro','text-anchor="start"');
     picture(196,g,'Directed graph of the Zariski full-rank witness X = C_n + alpha E_{1,5} showing three-step elimination');
     caption.innerHTML='Click through the three elimination steps on X = C<sub>n</sub> + α E<sub>1,5</sub> (α ≠ 0). All 2n tangent columns are linearly independent for every n ≥ 6.';
   }
@@ -242,7 +242,8 @@ function createGuide($,element,jump,root){
     else if(scene==='decoupling')choose(['n=4','n=6','n=8','n=10','n=12','n=14','n=16'],paintDecoupling);
   }
 
-  function show(profile,node,step,pdf,doc,renderMath){
+  function show(key,claim,node,renderMath){
+    const step=profile.visuals[key];
     scene=step?.scene;
     if(!step)return;
     if(!scene)return showPlate($,element,step,node);
@@ -257,7 +258,9 @@ function createGuide($,element,jump,root){
     }
     $('plate').hidden=true;
     $('text').replaceChildren(element('h3',title),element('p',intro),element('p',lesson));
-    $('text').append(jump(next,lessons[profile.visuals[next].scene][1]+' →'));
+    if(next&&profile.visuals[next]){
+      $('text').append(jump(next,lessons[profile.visuals[next].scene][1]+' →'));
+    }
     renderMath?.($('text'));
     draw();
   }
