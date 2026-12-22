@@ -1,0 +1,201 @@
+{
+  "content_sha256": "17a1ca770eec66a82a3362738d82becb12bee5ffa603c56329fcc9ebd1d85e7a",
+  "excluded_path_count": 1,
+  "excluded_release_outputs": [],
+  "excluded_symlinks": [],
+  "files": [
+    {
+      "bytes": 108,
+      "mode": "100644",
+      "path": ".gitignore",
+      "role": "export-support",
+      "sha256": "8aec252fe1e8e2a04924eeac30581deea8368b151c9e82d6601a1d6393be8b27",
+      "source_blob": null
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": ".nojekyll",
+      "role": "export-support",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_blob": null
+    },
+    {
+      "bytes": 1290,
+      "mode": "100644",
+      "path": ".zenodo.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "42f5d0312bc70c10e3f1b04cebf895090f1852d6c47d6f13e8d19045ae782ebe",
+      "source_blob": "e5c72cd7177e59221e51950971d88ad67e2fa207"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "LICENSE",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "55bd30dbbfb4a62d77bfd74a183e68ac3fa392c12802e0b56ad02613b9248d7c",
+      "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
+    },
+    {
+      "bytes": 468,
+      "mode": "100644",
+      "path": "Makefile",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "68228a387e612610d00f1b87c09c9e2125a0bbc7ab089cff8fabbb5051c839c5",
+      "source_blob": "f2baf7783442b903bf1ad513a898e0ce159b5c8b"
+    },
+    {
+      "bytes": 448,
+      "mode": "100644",
+      "path": "PROVENANCE.md",
+      "role": "provenance",
+      "sha256": "854bc1a4068fa44a69cc875a9c804ee8b5ffbabbd811bab9831e18e006c922ad",
+      "source_blob": null
+    },
+    {
+      "bytes": 3065,
+      "mode": "100644",
+      "path": "README.md",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "84076657654e93946cd66fdda245aefd0d2cdc03f6fb09be78cf1683d63b563b",
+      "source_blob": "f0ba918bcb603750ef9d70467e234570779dcadc"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "disclosure.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "e22389ddb5f2e7b49c015686256860c1feaaea3248ef974eae0fa9bc87afdaf2",
+      "source_blob": "87846308856d7fe1d57cc1c5decb50f33e04d16b"
+    },
+    {
+      "bytes": 1655,
+      "mode": "100644",
+      "path": "interactive/figure.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "fa1a987ad7f3e5cc5825cd5d3bdc0f7420f5413033d11dbdd6f11fac2c846423",
+      "source_blob": "cd9b6c5668ddbd5be34884748f97a16ef104dbba"
+    },
+    {
+      "bytes": 1001,
+      "mode": "100644",
+      "path": "interactive/figure.html",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "8a70fe7b967774ac6fc0a2c005ef382d154261b6bb6fa56b9e2be4325974d6a1",
+      "source_blob": "3e40b291315accf582307905322b99e619a01f6a"
+    },
+    {
+      "bytes": 17409,
+      "mode": "100644",
+      "path": "interactive/figure.js",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "2aff202320ebbff5ca32831358e86b17d453adfc43dc49961689077a248d1942",
+      "source_blob": "dd0e39f512829a9f9cd4503f366c7bbf511fcb0a"
+    },
+    {
+      "bytes": 650941,
+      "mode": "100644",
+      "path": "main.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "deac3d12a381e1f7682067ef491aaeaabaf297a408fd2efb62b862e7e0da705c",
+      "source_blob": "5e6fc7748dbaf8bc874af657094189a99528915f"
+    },
+    {
+      "bytes": 98465,
+      "mode": "100644",
+      "path": "main.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "3f333babfb93b43f777d1bf7a360ac724ddf1887ab4888b521f73b21919dce6d",
+      "source_blob": "02cf06c3d3f2ac1a04018bee39c05e250eed84ba"
+    },
+    {
+      "bytes": 28762,
+      "mode": "100644",
+      "path": "notation/symbols.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "3ba872e05598450376b2acbb13c5a3281bc4c0ddbfa2bcfd0c32146cf42b2bbe",
+      "source_blob": "fed140522e936aefb739040f9f835b6d48d36568"
+    },
+    {
+      "bytes": 5841,
+      "mode": "100644",
+      "path": "overview.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "0413348183e6caa436a795d11e8baeee734a8e018781757487c35a08ac8edfba",
+      "source_blob": "a9e893f4563ed1de691001e04955d0dbfff6faee"
+    },
+    {
+      "bytes": 1755,
+      "mode": "100644",
+      "path": "reader-annotations.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4f43baf6581ea30075e343a3bafb6328b751c1ca16d27b322fb1e81a150cabc6",
+      "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
+    },
+    {
+      "bytes": 1644,
+      "mode": "100644",
+      "path": "terms/darboux-foliation.svg",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "bb1d77260773a15e34e3cd979c3089bbe5fdf7a3018c253f4da5237b07ea12c6",
+      "source_blob": "d310fdac0a2c37c06ccb335f4a98b7c249ad785e"
+    },
+    {
+      "bytes": 918,
+      "mode": "100644",
+      "path": "terms/kam-torus.svg",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "24ef9d97de0f64a6126dd005995ca1a30777a8798ed40edcdc8def4da3c6268b",
+      "source_blob": "6c4cb7c54b08c80969da2ecf4f37bb97b3a16466"
+    },
+    {
+      "bytes": 178,
+      "mode": "100644",
+      "path": "verification/MANIFEST.sha256",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "51ad9b30f8daa2990da13f7b8a135c7d45fc75558c16d1767d759afc698d8637",
+      "source_blob": "8440138c09982cdeeb857003998b6b735882ac18"
+    },
+    {
+      "bytes": 4599,
+      "mode": "100644",
+      "path": "verification/README.md",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "bd7e8106aa47609ad246238fa91e566ba35de59bede86e0da269a901e25a50b4",
+      "source_blob": "25a009247c26bedc7d54065b880a1b4228beb4d1"
+    },
+    {
+      "bytes": 29931,
+      "mode": "100644",
+      "path": "verification/verify.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "59420fb5392c9097b14e25e99d7b8d64554d275e0b8c353ebdd8dc60fa68a988",
+      "source_blob": "de0b85107346bef07bd81549c41a36baf6d32327"
+    }
+  ],
+  "github": "tavisrudd/hamiltonian-foliation-asymmetric-balance",
+  "main_sources": [
+    "main.tex"
+  ],
+  "manifest_self_excluded": true,
+  "repository": "hamiltonian-foliation-asymmetric-balance",
+  "schema_version": 1
+}

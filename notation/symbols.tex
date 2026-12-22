@@ -1,0 +1,650 @@
+% paper-start (Abstract & global notation)
+\ReaderSymbol{paper-start}{n}
+  {Network size}{Integer}
+  {The number of agents (matrix dimension), an integer $n \ge 2$. In the KAM refutation, $n = 2m \ge 4$ is even.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{m}
+  {Half-dimension}{Integer}
+  {Half of an even network size $n = 2m$, with $m \ge 2$ for the positive-measure KAM refutation.}
+  {}
+  {thm:all-even-n-refutation}
+\ReaderSymbol{paper-start}{V}
+  {Zero-diagonal matrix space}{Vector space}
+  {The $N = n(n-1)$-dimensional real vector space $\{X \in \R^{n\times n} : X_{ii} = 0 \text{ for all } i\}$ of appraisal matrices without self-loops.}
+  {}
+  {eq:ambient-space}
+\ReaderSymbol{paper-start}{N}
+  {Ambient dimension}{Integer}
+  {The dimension $N = n(n-1)$ of the zero-diagonal appraisal space $V \cong \R^N$.}
+  {}
+  {eq:ambient-space}
+\ReaderSymbol{paper-start}{X}
+  {Appraisal matrix}{Matrix}
+  {A real $n\times n$ zero-diagonal matrix $X \in V$ whose entry $X_{ij}$ ($i \ne j$) records agent $i$'s appraisal of agent $j$. Evolves under $\dot X = \off(X^2)$.}
+  {}
+  {eq:pure-influence}
+\ReaderAlias{paper-start}{X}{X(t),X(0),X_0,X_*,X_{ij},X_{IJ}}
+\ReaderSymbol{paper-start}{\off}
+  {Off-diagonal projection}{Linear operator}
+  {The projection $\off(M) = M - \diag(M_{11},\dots,M_{nn})$ that zeroes the diagonal of an $n\times n$ matrix $M$.}
+  {}
+  {eq:pure-influence}
+\ReaderSymbol{paper-start}{\diag}
+  {Diagonal matrix operator}{Map}
+  {Constructs the $n\times n$ diagonal matrix with given entries, or extracts the diagonal part of a square matrix.}
+  {}
+  {thm:global-hamiltonian-foliation}
+\ReaderSymbol{paper-start}{A}
+  {Leaf parameter matrix}{Invertible matrix}
+  {An invertible matrix $A \in \GL_n(\R)$ indexing one $n$-DOF canonical Hamiltonian leaf $(\Omega_A, H_A)$ of the foliation.}
+  {}
+  {thm:global-hamiltonian-foliation}
+\ReaderAlias{paper-start}{A}{A_0,A_*,A_{J^c I^c}}
+\ReaderSymbol{paper-start}{\GL_n(\R)}
+  {General linear group}{Lie group}
+  {The group of invertible real $n\times n$ matrices.}
+  {}
+  {thm:global-hamiltonian-foliation}
+\ReaderAlias{paper-start}{\GL_n(\R)}{\GL_{2m}(\R)}
+\ReaderSymbol{paper-start}{\theta}
+  {Angular coordinates}{Vector}
+  {Canonical angle vector $\theta = (\theta_1,\dots,\theta_n) \in (\R/2\pi\Z)^n$ on a symplectic leaf $\Omega_A$.}
+  {}
+  {thm:global-hamiltonian-foliation}
+\ReaderAlias{paper-start}{\theta}{\theta_i,\theta_k,\theta_*,\theta^{(\ell)},\theta(t)}
+\ReaderSymbol{paper-start}{\rho}
+  {Action-like momenta}{Vector}
+  {Positive canonical momentum vector $\rho = (\rho_1,\dots,\rho_n) \in \R_{>0}^n$ conjugate to $\theta$ under $\omega = \sum_{i=1}^n d\theta_i \wedge d\rho_i$.}
+  {}
+  {thm:global-hamiltonian-foliation}
+\ReaderAlias{paper-start}{\rho}{\rho_i,\rho_k,\rho_*,\rho^{(\ell)},\rho(t)}
+\ReaderSymbol{paper-start}{H_A}
+  {Leaf Hamiltonian}{Real-analytic function}
+  {The $n$-DOF canonical Hamiltonian $H_A(\theta,\rho) = -\sum_{i=1}^n \log\rho_i - 2\log|\det(C(\theta)A + S(\theta))|$ on $\Omega_A$.}
+  {}
+  {eq:hamiltonian}
+\ReaderAlias{paper-start}{H_A}{H_A(\theta,\rho),H_A(q,r),H_{A_0},H_{S^{-1}},H_{S_4^{-1}},H_{S_6^{-1}},H_0}
+\ReaderSymbol{paper-start}{\Phi_A}
+  {Foliation semi-conjugacy}{Smooth map}
+  {The real-analytic map $\Phi_A : \Omega_A \to V$ sending solutions of the canonical Hamiltonian flow of $H_A$ to solutions of $\dot X = \off(X^2)$.}
+  {}
+  {eq:phi-map}
+\ReaderAlias{paper-start}{\Phi_A}{\Phi_A(\theta,\rho),\Phi_{X_0^{-1}},\Phi_{S^{-1}},\Phi_{A_0},\Phi_{A_*}}
+
+% sec:intro
+\ReaderUse{sec:intro}{paper-start}{n}
+\ReaderUse{sec:intro}{paper-start}{m}
+\ReaderUse{sec:intro}{paper-start}{V}
+\ReaderUse{sec:intro}{paper-start}{N}
+\ReaderUse{sec:intro}{paper-start}{X}
+\ReaderUse{sec:intro}{paper-start}{\off}
+\ReaderUse{sec:intro}{paper-start}{\diag}
+\ReaderUse{sec:intro}{paper-start}{A}
+\ReaderUse{sec:intro}{paper-start}{\GL_n(\R)}
+\ReaderUse{sec:intro}{paper-start}{\theta}
+\ReaderUse{sec:intro}{paper-start}{\rho}
+\ReaderUse{sec:intro}{paper-start}{H_A}
+\ReaderUse{sec:intro}{paper-start}{\Phi_A}
+\ReaderSymbol{sec:intro}{Z}
+  {Projected appraisal matrix}{Unit-sphere matrix}
+  {The Frobenius-normalized state $Z(t) = X(t)/\|X(t)\|_F$ evolving on the unit sphere under the projected pure-influence model.}
+  {}
+  {eq:projected-model}
+\ReaderAlias{sec:intro}{Z}{Z(t),Z(0),Z^*}
+\ReaderSymbol{sec:intro}{C(\theta)}
+  {Diagonal cosine matrix}{Diagonal matrix}
+  {The $n\times n$ diagonal matrix $\diag(\cos\theta_1,\dots,\cos\theta_n)$.}
+  {}
+  {sec:main-results}
+\ReaderSymbol{sec:intro}{S(\theta)}
+  {Diagonal sine matrix}{Diagonal matrix}
+  {The $n\times n$ diagonal matrix $\diag(\sin\theta_1,\dots,\sin\theta_n)$.}
+  {}
+  {sec:main-results}
+\ReaderSymbol{sec:intro}{\Omega_A}
+  {Canonical phase space}{Symplectic manifold}
+  {The open domain $\{(\theta,\rho) \in (\R/2\pi\Z)^n \times \R_{>0}^n : \det(C(\theta)A + S(\theta)) \ne 0\}$ carrying the Darboux form $\omega$.}
+  {}
+  {eq:omega-domain}
+\ReaderAlias{sec:intro}{\Omega_A}{\Omega_A^\circ,\Omega_{A_0},\Omega_{S^{-1}}}
+\ReaderSymbol{sec:intro}{\omega}
+  {Standard Darboux form}{Symplectic 2-form}
+  {The canonical symplectic form $\omega = \sum_{i=1}^n d\theta_i \wedge d\rho_i$ on $\Omega_A$.}
+  {}
+  {thm:global-hamiltonian-foliation}
+\ReaderSymbol{sec:intro}{\1}
+  {All-ones vector}{Vector}
+  {The vector $(1,\dots,1)^T \in \R^n$.}
+  {}
+  {thm:global-hamiltonian-foliation}
+\ReaderSymbol{sec:intro}{q}
+  {Tangent coordinates}{Vector}
+  {Canonical rational-chart positions $q_i = \tan\theta_i$ on the dense open chart $\Omega_A^\circ = \{\cos\theta_i \ne 0\}$.}
+  {}
+  {eq:qr-chart}
+\ReaderAlias{sec:intro}{q}{q_i}
+\ReaderSymbol{sec:intro}{r}
+  {Rational-chart momenta}{Vector}
+  {Canonical rational-chart momenta $r_i = \rho_i \cos^2\theta_i > 0$ conjugate to $q_i = \tan\theta_i$.}
+  {}
+  {eq:qr-chart}
+\ReaderAlias{sec:intro}{r}{r_i}
+\ReaderSymbol{sec:intro}{\mathcal{Q}_n}
+  {Quasi-periodic non-convergent set}{Measurable set}
+  {The subset of $V \cong \R^{n(n-1)}$ of strictly positive $N$-dimensional Lebesgue measure consisting of bounded, smooth, Diophantine quasi-periodic trajectories.}
+  {}
+  {thm:all-even-n-refutation}
+\ReaderAlias{sec:intro}{\mathcal{Q}_n}{\mathcal{Q}_{2m}}
+\ReaderSymbol{sec:intro}{\mathcal{E}_{2m}}
+  {Complex-structure equilibrium manifold}{Submanifold}
+  {The equilibrium manifold $\{X \in V : X^2 = -c^2 I_{2m} \text{ for some } c > 0\}$ of even-dimensional pure-influence dynamics.}
+  {}
+  {eq:eq-manifold}
+\ReaderSymbol{sec:intro}{\mathcal{M}_c}
+  {Determinant level set}{Algebraic variety}
+  {The common level set $\{X \in V : \det(X_{IJ}) = c_{IJ} \text{ for all balanced bipartitions } I \sqcup J\}$.}
+  {}
+  {prop:jacobi-determinants}
+\ReaderSymbol{sec:intro}{\mathcal{K}_A}
+  {Cantor set of KAM tori}{Compact set}
+  {The positive-$2n$-measure Cantor set of real-analytic invariant $n$-tori for $H_A$ on $\Omega_A$.}
+  {}
+  {sec:kam}
+\ReaderAlias{sec:intro}{\mathcal{K}_A}{\mathcal{K}_{S^{-1}},\mathcal{K}_{A_*}}
+\ReaderSymbol{sec:intro}{\mathcal{U}}
+  {Open parameter neighborhood}{Open set}
+  {An open neighborhood of the block-diagonal matrix $A_0$ in $\GL_{2m}(\R)$ on which Kolmogorov KAM tori persist.}
+  {}
+  {sec:kam}
+\ReaderSymbol{sec:intro}{t}
+  {Time variable}{Real number}
+  {Continuous time parameter $t \in \R$ along trajectories of $\dot X = \off(X^2)$ and the Hamiltonian flow of $H_A$.}
+  {}
+  {eq:pure-influence}
+\ReaderSymbol{sec:intro}{s}
+  {Sign vector}{Binary vector}
+  {A sign vector $s \in \{\pm 1\}^n$ characterizing a structurally balanced partition via $\operatorname{sgn}(X_{ij}) = s_i s_j$.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{s}{s_i,s_j}
+\ReaderSymbol{sec:intro}{M}
+  {Test matrix}{Matrix}
+  {An arbitrary $n\times n$ real matrix $M$ to which the off-diagonal projection $\off(M)$ is applied.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{M}{M_{11},M_{nn}}
+\ReaderSymbol{sec:intro}{O_s}
+  {Structurally balanced orthant}{Closed cone}
+  {The closed orthant $\{X \in V : s_i s_j X_{ij} \ge 0 \text{ for all } i \ne j\}$ determined by a sign vector $s \in \{\pm 1\}^n$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\mathcal{W}}
+  {Transverse parameter slice}{Affine subspace}
+  {An $(N - 2n)$-dimensional affine slice through $A_*$ in $\mathcal{U}$ transverse to the image of $D_{(\theta,\rho)}\Phi_{A_*}$.}
+  {}
+  {sec:kam}
+
+% sec:foliation
+\ReaderUse{sec:foliation}{sec:intro}{n}
+\ReaderUse{sec:foliation}{sec:intro}{V}
+\ReaderUse{sec:foliation}{sec:intro}{X}
+\ReaderUse{sec:foliation}{sec:intro}{\off}
+\ReaderUse{sec:foliation}{sec:intro}{\diag}
+\ReaderUse{sec:foliation}{sec:intro}{A}
+\ReaderUse{sec:foliation}{sec:intro}{\GL_n(\R)}
+\ReaderUse{sec:foliation}{sec:intro}{\theta}
+\ReaderUse{sec:foliation}{sec:intro}{\rho}
+\ReaderUse{sec:foliation}{sec:intro}{H_A}
+\ReaderUse{sec:foliation}{sec:intro}{\Phi_A}
+\ReaderUse{sec:foliation}{sec:intro}{C(\theta)}
+\ReaderUse{sec:foliation}{sec:intro}{S(\theta)}
+\ReaderUse{sec:foliation}{sec:intro}{\Omega_A}
+\ReaderUse{sec:foliation}{sec:intro}{\omega}
+\ReaderUse{sec:foliation}{sec:intro}{\1}
+\ReaderUse{sec:foliation}{sec:intro}{q}
+\ReaderUse{sec:foliation}{sec:intro}{r}
+\ReaderSymbol{sec:foliation}{M(\theta)}
+  {Pencil matrix}{Matrix}
+  {The matrix $M(\theta) = C(\theta)A + S(\theta)$ whose determinant enters $H_A(\theta,\rho)$ and whose inverse defines $\Phi_A$.}
+  {}
+  {sec:foliation}
+\ReaderAlias{sec:foliation}{M(\theta)}{M}
+\ReaderSymbol{sec:foliation}{Y(q)}
+  {Resolvent matrix}{Matrix}
+  {The inverse $Y(q) = (A + \diag(q))^{-1}$ in the rational canonical chart $(q,r)$.}
+  {}
+  {sec:foliation}
+\ReaderAlias{sec:foliation}{Y(q)}{Y,Y_{ii}(q),Y_{ij}}
+\ReaderSymbol{sec:foliation}{D_p(r)}
+  {Inverse-momentum diagonal matrix}{Diagonal matrix}
+  {The diagonal matrix $D_p(r) = \diag(r_1^{-1},\dots,r_n^{-1})$ in the rational chart.}
+  {}
+  {sec:foliation}
+\ReaderAlias{sec:foliation}{D_p(r)}{D_p,D_p^{1/2},D_p^{3/2}}
+\ReaderSymbol{sec:foliation}{E_{ii}}
+  {Diagonal matrix unit}{Matrix}
+  {The $n\times n$ matrix with $1$ in position $(i,i)$ and $0$ elsewhere.}
+  {}
+  {sec:foliation}
+\ReaderSymbol{sec:foliation}{\alpha}
+  {Positive scaling factor}{Real number}
+  {A positive scalar $\alpha > 0$ scaling the canonical momenta $\rho \mapsto \alpha\rho$ and action coordinates $I \mapsto \alpha I$.}
+  {}
+  {prop:euler-homogeneity}
+\ReaderSymbol{sec:foliation}{I}
+  {Action coordinates}{Vector}
+  {Canonical action variables $I_j = \frac{1}{2\pi}\oint_{\gamma_j}\sum_{i=1}^n \rho_i\,d\theta_i$ on an invariant $n$-torus.}
+  {}
+  {prop:euler-homogeneity}
+\ReaderAlias{sec:foliation}{I}{I_j,I_0}
+\ReaderUse{sec:foliation}{sec:intro}{t}
+\ReaderSymbol{sec:foliation}{I_n}
+  {Identity matrix}{Matrix}
+  {The $n\times n$ identity matrix.}
+  {}
+  {sec:foliation}
+\ReaderSymbol{sec:foliation}{S_\alpha}
+  {Momentum dilation}{Map}
+  {The scaling map $S_\alpha(\theta,\rho) = (\theta,\alpha\rho)$ that pulls back the Liouville form as $S_\alpha^*\lambda = \alpha\lambda$.}
+  {}
+  {prop:euler-homogeneity}
+\ReaderAlias{sec:foliation}{S_\alpha}{S_\alpha^*}
+\ReaderSymbol{sec:foliation}{\varphi}
+  {Angle coordinates}{Vector}
+  {Canonical angle variables $\varphi \in \T^n$ conjugate to the action vector $I$ on an invariant $n$-torus.}
+  {}
+  {prop:euler-homogeneity}
+\ReaderSymbol{sec:foliation}{P}
+  {Center-of-mass action}{Real number}
+  {The total momentum $P = \rho_1 + \rho_2$ in the integrable $n = 2$ model.}
+  {}
+  {rem:n2-and-odd}
+\ReaderSymbol{sec:foliation}{H_\gamma}
+  {One-DOF block Hamiltonian}{Real-analytic function}
+  {The $1$-DOF Hamiltonian $H_\gamma(\theta,\rho) = -\log\rho - 2\log|\gamma\cos\theta + \sin\theta|$ for a $1\times 1$ block $(\gamma)$, which hits a pole in finite time.}
+  {}
+  {rem:n2-and-odd}
+\ReaderSymbol{sec:foliation}{\gamma}
+  {Scalar block entry}{Real number}
+  {A real scalar entry in a $1\times 1$ diagonal block of $A_0$.}
+  {}
+  {rem:n2-and-odd}
+\ReaderSymbol{sec:foliation}{D_\sigma}
+  {Cosine sign matrix}{Diagonal sign matrix}
+  {The locally constant diagonal matrix $\diag(\operatorname{sgn}(\cos\theta_1),\dots,\operatorname{sgn}(\cos\theta_n))$ on a connected sign sector of $\Omega_A^\circ$.}
+  {}
+  {sec:foliation}
+\ReaderSymbol{sec:foliation}{J}
+  {Radial libration action}{Real number}
+  {The canonical radial action $J(P, E) = \frac{1}{2\pi}\oint I\,d\psi = \frac{P}{2} - e^{-E/2}$ for the integrable $n = 2$ system.}
+  {}
+  {rem:n2-and-odd}
+\ReaderSymbol{sec:foliation}{\lambda}
+  {Liouville one-form}{Differential 1-form}
+  {The canonical $1$-form $\lambda = \sum_{i=1}^n \rho_i\,d\theta_i$ satisfying $d\lambda = -\omega$.}
+  {}
+  {prop:euler-homogeneity}
+
+% sec:jacobi-hadamard
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{n}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{m}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{V}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{X}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{\off}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{\diag}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{A}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{\GL_n(\R)}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{\theta}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{\rho}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{H_A}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{\Phi_A}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{C(\theta)}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{S(\theta)}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{\Omega_A}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{\1}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{\mathcal{E}_{2m}}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{\mathcal{M}_c}
+\ReaderSymbol{sec:jacobi-hadamard}{I,J}
+  {Balanced bipartition}{Index sets}
+  {Complementary subsets $I \sqcup J = \{1,\dots,2m\}$ of equal size $|I| = |J| = m$, indexing the $m\times m$ off-diagonal submatrix $X_{IJ}$.}
+  {}
+  {prop:jacobi-determinants}
+\ReaderAlias{sec:jacobi-hadamard}{I,J}{I,J,I^c,J^c}
+\ReaderSymbol{sec:jacobi-hadamard}{X_{\mathrm{eq}}}
+  {Complex-structure equilibrium}{Matrix}
+  {An equilibrium matrix in $\mathcal{E}_{2m}$ satisfying $X_{\mathrm{eq}}^2 = -c^2 I_{2m}$ ($c > 0$), not necessarily skew-symmetric.}
+  {}
+  {prop:hadamard-spectrum}
+\ReaderSymbol{sec:jacobi-hadamard}{c}
+  {Equilibrium scale}{Positive real}
+  {The positive constant $c > 0$ in $X_{\mathrm{eq}}^2 = -c^2 I_{2m}$.}
+  {}
+  {eq:eq-manifold}
+\ReaderSymbol{sec:jacobi-hadamard}{H_\circ}
+  {Hadamard equilibrium matrix}{Symmetric matrix}
+  {The real symmetric matrix $H_\circ(X_{\mathrm{eq}}) = -(X_{\mathrm{eq}} \circ X_{\mathrm{eq}}^T)$ with constant row sum $c^2$.}
+  {}
+  {eq:hadamard-matrix}
+\ReaderAlias{sec:jacobi-hadamard}{H_\circ}{H_\circ(X_{\mathrm{eq}})}
+\ReaderSymbol{sec:jacobi-hadamard}{\lambda_k}
+  {Hadamard eigenvalue}{Real number}
+  {The $k$-th eigenvalue of $H_\circ(X_{\mathrm{eq}})$ on $\1^\perp$, yielding transverse frequency $\omega_k = \sqrt{2(c^2 - \lambda_k)}$.}
+  {}
+  {prop:hadamard-spectrum}
+\ReaderSymbol{sec:jacobi-hadamard}{\omega_k}
+  {Transverse eigenfrequency}{Positive real}
+  {The $k$-th transverse oscillation frequency $\omega_k = \sqrt{2(c^2 - \lambda_k)}$ ($1 \le k \le 2m-1$) around $X_{\mathrm{eq}}$.}
+  {}
+  {eq:hadamard-freqs}
+\ReaderAlias{sec:jacobi-hadamard}{\omega_k}{\omega_1,\omega_2,\omega_3,\omega}
+\ReaderSymbol{sec:jacobi-hadamard}{L_{X_{\mathrm{eq}}}}
+  {Ambient linearization}{Linear operator}
+  {The Jacobian $L_{X_{\mathrm{eq}}}(Y) = \off(X_{\mathrm{eq}}Y + Y X_{\mathrm{eq}})$ of $\dot X = \off(X^2)$ at $X_{\mathrm{eq}}$.}
+  {}
+  {prop:hadamard-spectrum}
+\ReaderSymbol{sec:jacobi-hadamard}{\gamma_0}
+  {Elliptic periodic orbit}{Periodic orbit}
+  {The exact periodic orbit $\gamma_0(t) = (-ct\1, c^{-1}\1)$ of $H_{A_0}$ of period $T_0 = \pi/c$ mapping constantly to $X_{\mathrm{eq}}$.}
+  {}
+  {eq:gamma0}
+\ReaderAlias{sec:jacobi-hadamard}{\gamma_0}{\gamma_0(t)}
+\ReaderSymbol{sec:jacobi-hadamard}{T_0}
+  {Orbit period}{Positive real}
+  {The minimal period $T_0 = \pi/c$ of $\gamma_0(t)$ in $(\R/\pi\Z)^{2m}\times\R_{>0}^{2m}$.}
+  {}
+  {prop:hadamard-spectrum}
+\ReaderSymbol{sec:jacobi-hadamard}{\Sigma}
+  {Symplectic Poincaré section}{Symplectic submanifold}
+  {The $(4m-2)$-dimensional section $\{\theta_{2m}=0\} \cap \{H_{A_0}=H_0\}$ transverse to $\gamma_0$.}
+  {}
+  {prop:hadamard-spectrum}
+\ReaderUse{sec:jacobi-hadamard}{sec:intro}{t}
+\ReaderSymbol{sec:jacobi-hadamard}{I_{2m}}
+  {Identity matrix}{Matrix}
+  {The $2m\times 2m$ identity matrix.}
+  {}
+  {eq:eq-manifold}
+\ReaderAlias{sec:jacobi-hadamard}{I_{2m}}{I_4}
+\ReaderSymbol{sec:jacobi-hadamard}{v_k}
+  {Hadamard eigenvector}{Vector}
+  {An eigenvector of $H_\circ(X_{\mathrm{eq}})$ orthogonal to $\1$ with eigenvalue $\lambda_k < c^2$.}
+  {}
+  {prop:hadamard-spectrum}
+\ReaderAlias{sec:jacobi-hadamard}{v_k}{v}
+\ReaderSymbol{sec:jacobi-hadamard}{M_k}
+  {Diagonal eigenvector matrix}{Diagonal matrix}
+  {The diagonal matrix $M_k = \diag(v_k)$ used to build the $L_{X_{\mathrm{eq}}}$-invariant plane $\operatorname{span}\{e_k, f_k\}$.}
+  {}
+  {prop:hadamard-spectrum}
+\ReaderAlias{sec:jacobi-hadamard}{M_k}{M}
+\ReaderSymbol{sec:jacobi-hadamard}{e_k}
+  {Real modal vector}{Matrix}
+  {The tangent matrix $e_k = M_k X_{\mathrm{eq}} + X_{\mathrm{eq}} M_k \in V$ satisfying $L_{X_{\mathrm{eq}}}^2(e_k) = -\omega_k^2 e_k$.}
+  {}
+  {prop:hadamard-spectrum}
+\ReaderAlias{sec:jacobi-hadamard}{e_k}{e}
+\ReaderSymbol{sec:jacobi-hadamard}{f_k}
+  {Conjugate modal vector}{Matrix}
+  {The companion tangent matrix $f_k = \frac{2}{\omega_k}\off(X_{\mathrm{eq}} M_k X_{\mathrm{eq}}) \in V$ spanning the $\pm i\omega_k$ eigenspace with $e_k$.}
+  {}
+  {prop:hadamard-spectrum}
+\ReaderSymbol{sec:jacobi-hadamard}{a,b,c_0}
+  {Quaternion parameters}{Real numbers}
+  {Unit-sphere parameters $a^2 + b^2 + c_0^2 = 1$ defining $S_4(a,b,c_0) \in \Ort(4)\cap\so(4)$.}
+  {}
+  {eq:S4-model}
+\ReaderAlias{sec:jacobi-hadamard}{a,b,c_0}{a,b,c_0}
+\ReaderSymbol{sec:jacobi-hadamard}{S_4}
+  {Quaternion-circulant witness}{Skew-orthogonal matrix}
+  {The $4\times 4$ matrix $S_4(a,b,c_0) \in \Ort(4)\cap\so(4)$ with $a^2+b^2+c_0^2=1$; evaluated at the Pythagorean quadruple $(2/7,3/7,6/7)$.}
+  {}
+  {eq:S4-model}
+\ReaderAlias{sec:jacobi-hadamard}{S_4}{S_4(a,b,c_0)}
+
+% sec:zariski
+\ReaderUse{sec:zariski}{sec:intro}{n}
+\ReaderUse{sec:zariski}{sec:intro}{V}
+\ReaderUse{sec:zariski}{sec:intro}{N}
+\ReaderUse{sec:zariski}{sec:intro}{X}
+\ReaderUse{sec:zariski}{sec:intro}{\off}
+\ReaderUse{sec:zariski}{sec:intro}{A}
+\ReaderUse{sec:zariski}{sec:intro}{\GL_n(\R)}
+\ReaderUse{sec:zariski}{sec:intro}{\theta}
+\ReaderUse{sec:zariski}{sec:intro}{\rho}
+\ReaderUse{sec:zariski}{sec:intro}{\Phi_A}
+\ReaderUse{sec:zariski}{sec:intro}{\Omega_A}
+\ReaderUse{sec:zariski}{sec:intro}{\1}
+\ReaderUse{sec:zariski}{sec:foliation}{E_{ii}}
+\ReaderAlias{sec:zariski}{E_{ii}}{E_{kk},E_{jj}}
+\ReaderSymbol{sec:zariski}{V_k(X)}
+  {Momentum tangent column}{Matrix}
+  {The matrix $\off(E_{kk}X + XE_{kk}) = -2\partial\Phi_A/\partial\rho_k(0,\1)$ spanning the momentum directions of $D\Phi_A$.}
+  {}
+  {eq:dphi-cols}
+\ReaderAlias{sec:zariski}{V_k(X)}{V_j(X)}
+\ReaderSymbol{sec:zariski}{W_k(X)}
+  {Angle tangent column}{Matrix}
+  {The matrix $\off(X E_{kk} X) = -\partial\Phi_A/\partial\theta_k(0,\1)$ spanning the angular directions of $D\Phi_A$.}
+  {}
+  {eq:dphi-cols}
+\ReaderAlias{sec:zariski}{W_k(X)}{W_j(X)}
+\ReaderSymbol{sec:zariski}{C_n}
+  {Cyclic shift matrix}{Permutation matrix}
+  {The $n\times n$ matrix with $(C_n)_{i,i+1}=1$ (indices modulo $n$) and all other entries zero.}
+  {}
+  {eq:zariski-witness}
+\ReaderSymbol{sec:zariski}{E_{1,5}}
+  {Chord matrix unit}{Matrix}
+  {The $n\times n$ matrix with $1$ in entry $(1,5)$ and $0$ elsewhere; adding $\alpha E_{1,5}$ to $C_n$ breaks the alternating sign chain for all $n \ge 6$.}
+  {}
+  {eq:zariski-witness}
+\ReaderSymbol{sec:zariski}{\alpha}
+  {Chord weight}{Nonzero real}
+  {Any nonzero scalar $\alpha \ne 0$ weighting the chord $E_{1,5}$ in the full-rank witness $X = C_n + \alpha E_{1,5}$.}
+  {}
+  {eq:zariski-witness}
+\ReaderSymbol{sec:zariski}{a_k,b_k}
+  {Linear-dependence scalars}{Real numbers}
+  {Test coefficients in $\sum a_k V_k(X) + \sum b_k W_k(X) = 0$, shown to vanish identically in three steps.}
+  {}
+  {lem:zariski-full-rank}
+\ReaderAlias{sec:zariski}{a_k,b_k}{a_k,b_k,a_1,a_5,a_j}
+
+% sec:kam
+\ReaderUse{sec:kam}{sec:intro}{n}
+\ReaderUse{sec:kam}{sec:intro}{m}
+\ReaderUse{sec:kam}{sec:intro}{V}
+\ReaderUse{sec:kam}{sec:intro}{N}
+\ReaderUse{sec:kam}{sec:intro}{X}
+\ReaderUse{sec:kam}{sec:intro}{Z}
+\ReaderUse{sec:kam}{sec:intro}{\off}
+\ReaderUse{sec:kam}{sec:intro}{\diag}
+\ReaderUse{sec:kam}{sec:intro}{A}
+\ReaderUse{sec:kam}{sec:intro}{\GL_n(\R)}
+\ReaderUse{sec:kam}{sec:intro}{\theta}
+\ReaderUse{sec:kam}{sec:intro}{\rho}
+\ReaderUse{sec:kam}{sec:intro}{H_A}
+\ReaderUse{sec:kam}{sec:intro}{\Phi_A}
+\ReaderUse{sec:kam}{sec:intro}{\Omega_A}
+\ReaderUse{sec:kam}{sec:intro}{\1}
+\ReaderUse{sec:kam}{sec:intro}{\mathcal{Q}_n}
+\ReaderUse{sec:kam}{sec:intro}{\mathcal{K}_A}
+\ReaderUse{sec:kam}{sec:intro}{\mathcal{U}}
+\ReaderUse{sec:kam}{sec:intro}{\mathcal{W}}
+\ReaderUse{sec:kam}{sec:jacobi-hadamard}{S_4}
+\ReaderUse{sec:kam}{sec:jacobi-hadamard}{\omega_k}
+\ReaderUse{sec:kam}{sec:jacobi-hadamard}{\gamma_0}
+\ReaderSymbol{sec:kam}{I_0}
+  {Longitudinal action}{Positive real}
+  {The canonical action coordinate along the periodic orbit $\gamma_0$, equal to $n/2$ on $\gamma_0$ at $c=1$.}
+  {}
+  {lem:kolmogorov-schur}
+\ReaderSymbol{sec:kam}{I}
+  {Transverse action vector}{Vector}
+  {The $(2m-1)$-component vector of transverse canonical Birkhoff action coordinates around $\gamma_0$.}
+  {}
+  {lem:kolmogorov-schur}
+\ReaderSymbol{sec:kam}{B_{H=0}}
+  {Isoenergetic twist matrix}{Symmetric matrix}
+  {The symmetric frequency-derivative matrix $B_{H=0} = B^{\mathrm{can}} - \frac{1}{n}\omega\omega^T$ along the zero-energy shell $\{\bar H_{S^{-1}} = 0\}$.}
+  {}
+  {lem:kolmogorov-schur}
+\ReaderSymbol{sec:kam}{\bar H_{S^{-1}}}
+  {Truncated Birkhoff normal form}{Integrable Hamiltonian}
+  {The fourth-order integrable Birkhoff normal form~\eqref{eq:bnf-trunc} around the elliptic periodic orbit $\gamma_0$.}
+  {}
+  {eq:bnf-trunc}
+\ReaderAlias{sec:kam}{\bar H_{S^{-1}}}{\bar H^{(\ell)},H_0^{\mathrm{BNF}}}
+\ReaderSymbol{sec:kam}{R_5}
+  {Birkhoff normal form remainder}{Real-analytic function}
+  {The fifth- and higher-degree transverse remainder $R_5 = O(|I|^{5/2})$ in~\eqref{eq:bnf-H}, independent of $\varphi_0$.}
+  {}
+  {eq:bnf-H}
+\ReaderAlias{sec:kam}{R_5}{R_5^{(\ell)}}
+\ReaderSymbol{sec:kam}{K}
+  {Skew-symmetric integer generator}{Matrix}
+  {The $6\times 6$ integer skew-symmetric matrix with $\det(I_6 + K) = 56$ generating the rational Cayley orthogonal matrix $Q = (I_6 - K)(I_6 + K)^{-1}$.}
+  {}
+  {prop:building-blocks}
+\ReaderSymbol{sec:kam}{Q}
+  {Rational Cayley orthogonal matrix}{Orthogonal matrix}
+  {The exact rational matrix $Q = (I_6 - K)(I_6 + K)^{-1} \in \SO(6, \mathbb{Q})$ conjugating $J_6$ to $S_6$.}
+  {}
+  {prop:building-blocks}
+\ReaderSymbol{sec:kam}{J_6}
+  {Standard symplectic matrix}{Skew-orthogonal matrix}
+  {The block-diagonal $6\times 6$ matrix $\diag(J_2, J_2, J_2)$ with $J_2 = \bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$.}
+  {}
+  {prop:building-blocks}
+\ReaderSymbol{sec:kam}{\Psi_A}
+  {Parameter-dependent KAM diffeomorphism}{Diffeomorphism}
+  {The $C^1$-continuous near-identity diffeomorphism from P\"oschel's KAM theorem sending $\{\omega\} \times \T^n$ ($\omega \in \Omega_{\gamma,\tau}$) to invariant $n$-tori of $H_A$.}
+  {}
+  {sec:kam}
+\ReaderSymbol{sec:kam}{\Omega_{\gamma,\tau}}
+  {Diophantine frequency set}{Cantor set}
+  {The set of $(\gamma,\tau)$-Diophantine frequency vectors inside $\nabla H_0^{\mathrm{BNF}}(U_\varepsilon)$.}
+  {}
+  {sec:kam}
+\ReaderSymbol{sec:kam}{U_\varepsilon}
+  {Product action domain}{Compact set}
+  {The $\varepsilon$-scaled product action domain around the decoupled periodic orbits on which $H_0^{\mathrm{BNF}} + P_A$ satisfies P\"oschel's KAM smallness condition.}
+  {}
+  {sec:kam}
+\ReaderSymbol{sec:kam}{K_0}
+  {Compact positive-measure subset}{Compact set}
+  {A compact positive-measure subset of $\Psi_{A_*}^{-1}(O_0) \cap (\Omega_{\gamma,\tau}\times\T^n)$ transported continuously across $A \in W_0$.}
+  {}
+  {sec:kam}
+\ReaderSymbol{sec:kam}{\tilde{\mathcal{T}}}
+  {Lifted invariant torus}{Compact torus}
+  {A connected lift of an invariant $n$-torus $\mathcal{T}$ to the $2^n$-fold cover $(\R/2\pi\Z)^n \times \R_{>0}^n$ where $\Phi_A$ is single-valued.}
+  {}
+  {sec:kam}
+\ReaderSymbol{sec:kam}{G}
+  {Translation stabilizer}{Finite subgroup}
+  {The finite subgroup $\{\delta \in \T^n : \Phi_A(\cdot + \delta) = \Phi_A(\cdot)\}$ so that $\Phi_A$ embeds $\T^n/G \cong \T^{2m}$ into $V$.}
+  {}
+  {sec:kam}
+\ReaderSymbol{sec:kam}{B^{\mathrm{can}}}
+  {Canonical Birkhoff twist matrix}{Symmetric matrix}
+  {The $(2m-1)\times(2m-1)$ symmetric Hessian of the reduced canonical Birkhoff normal form at $I_0 = n/2$.}
+  {}
+  {eq:bnf-H}
+\ReaderSymbol{sec:kam}{\Delta_{\mathrm{Schur}}}
+  {Kolmogorov Schur factor}{Real number}
+  {The scalar factor $n - \omega^T(B^{\mathrm{can}})^{-1}\omega$ entering the $2m\times 2m$ Kolmogorov Hessian determinant~\eqref{eq:kolmogorov-det}.}
+  {}
+  {prop:building-blocks}
+\ReaderSymbol{sec:kam}{S_6}
+  {Six-dimensional witness}{Skew-orthogonal matrix}
+  {The deterministic $6\times 6$ orthogonal skew-symmetric matrix in $\Ort(6)\cap\so(6)$ (seed $123$ in \texttt{verification/verify.py}) serving as the $6$-DOF building block.}
+  {}
+  {prop:building-blocks}
+\ReaderSymbol{sec:kam}{S^{(\ell)}}
+  {Block witness}{Skew-orthogonal matrix}
+  {The $\ell$-th diagonal block witness ($S_4$ or $S_6$) in the block-diagonal decoupling matrix $A_0$.}
+  {}
+  {eq:block-A0}
+\ReaderSymbol{sec:kam}{H^{(\ell)}}
+  {Block Hamiltonian}{Real-analytic function}
+  {The $\ell$-th decoupled $4$-DOF or $6$-DOF canonical Hamiltonian in $H_{A_0} = \sum_{\ell=1}^r H^{(\ell)}$.}
+  {}
+  {eq:decoupled-H}
+\ReaderSymbol{sec:kam}{\mathcal{Z}}
+  {Rank-drop variety}{Real-analytic subvariety}
+  {The measure-zero proper real-analytic locus where $\rk(D_{(\theta,\rho)}\Phi_A) < 2n$ or $D\Phi$ fails to be surjective.}
+  {}
+  {sec:kam}
+\ReaderAlias{sec:kam}{\mathcal{Z}}{\mathcal{Z}_A}
+\ReaderSymbol{sec:kam}{F}
+  {Restricted foliation map}{Local diffeomorphism}
+  {The restriction $F(A,\theta,\rho) = \Phi_A(\theta,\rho)$ to the transverse product $\mathcal{W} \times \Omega$, which is a local diffeomorphism onto $V$.}
+  {}
+  {sec:kam}
+\ReaderUse{sec:kam}{sec:intro}{t}
+\ReaderUse{sec:kam}{sec:foliation}{\alpha}
+\ReaderSymbol{sec:kam}{r}
+  {Number of diagonal blocks}{Integer}
+  {The total number of $4$-DOF and $6$-DOF blocks in the decomposition $n = \sum_{\ell=1}^r n_\ell$.}
+  {}
+  {eq:block-A0}
+\ReaderSymbol{sec:kam}{n_\ell}
+  {Block size}{Integer}
+  {The size $n_\ell \in \{4, 6\}$ of the $\ell$-th diagonal block in $A_0$.}
+  {}
+  {eq:block-A0}
+\ReaderAlias{sec:kam}{n_\ell}{n_1,n_r}
+\ReaderSymbol{sec:kam}{c_\ell}
+  {Block scale constant}{Positive real}
+  {Positive scaling factor $c_\ell > 0$ on the $\ell$-th diagonal block of $A_0$.}
+  {}
+  {eq:block-A0}
+\ReaderAlias{sec:kam}{c_\ell}{c_1,c_r,c_\ell^{-1},c_1^{-1},c_r^{-1}}
+\ReaderSymbol{sec:kam}{\bar B}
+  {Compact action ball}{Compact set}
+  {A compact ball in action space $U$ on which $\det(D^2 H_{A_0})$ is bounded away from zero.}
+  {}
+  {sec:kam}
+\ReaderSymbol{sec:kam}{W_0}
+  {Parameter neighborhood in slice}{Open set}
+  {A small open neighborhood of $A_*$ inside the transverse affine slice $\mathcal{W}$.}
+  {}
+  {sec:kam}
+\ReaderSymbol{sec:kam}{O_0}
+  {Phase-space neighborhood}{Open set}
+  {A small open neighborhood of $(\theta_*,\rho_*)$ inside $\bar B \times \T^n$ on which $F$ is a diffeomorphism.}
+  {}
+  {sec:kam}
+\ReaderSymbol{sec:kam}{T^{H=0}_{00}}
+  {Isoenergetic diagonal twist entry}{Real number}
+  {The leading diagonal frequency-shift coefficient $\partial\omega_1/\partial(\varepsilon_1^2)|_{H=0}$ cross-checked against direct ODE integration.}
+  {}
+  {prop:building-blocks}
+\ReaderSymbol{sec:kam}{\mu_N}
+  {Ambient Lebesgue measure}{Measure}
+  {The $N$-dimensional Lebesgue measure on $V \cong \R^{n(n-1)}$; $\mu_{2n}$ denotes $2n$-dimensional Lebesgue measure on $\Omega_A$.}
+  {}
+  {sec:kam}
+\ReaderAlias{sec:kam}{\mu_N}{\mu_{2n},\mu_{4m}}
+
+% sec:conclusion
+\ReaderUse{sec:conclusion}{sec:intro}{n}
+\ReaderUse{sec:conclusion}{sec:intro}{m}
+\ReaderUse{sec:conclusion}{sec:intro}{V}
+\ReaderUse{sec:conclusion}{sec:intro}{X}
+\ReaderUse{sec:conclusion}{sec:intro}{\off}
+\ReaderUse{sec:conclusion}{sec:intro}{A}
+\ReaderUse{sec:conclusion}{sec:intro}{\GL_n(\R)}
+\ReaderUse{sec:conclusion}{sec:intro}{H_A}
+\ReaderUse{sec:conclusion}{sec:intro}{\Omega_A}
+\ReaderUse{sec:conclusion}{sec:intro}{\mathcal{Q}_n}
+\ReaderUse{sec:conclusion}{sec:kam}{\mu_N}
+\ReaderUse{sec:conclusion}{sec:foliation}{H_\gamma}
+\ReaderUse{sec:conclusion}{sec:foliation}{\gamma}
+
+% app:verification
+\ReaderUse{app:verification}{sec:intro}{n}
+\ReaderUse{app:verification}{sec:jacobi-hadamard}{S_4}
+\ReaderUse{app:verification}{sec:kam}{S_6}

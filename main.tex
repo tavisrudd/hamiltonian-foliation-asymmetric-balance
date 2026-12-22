@@ -1,0 +1,825 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+\input{reader-annotations}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\off}{off}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Ort}{O}
+\DeclareMathOperator{\so}{\mathfrak{so}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\1}{\mathbf{1}}
+
+\title{Global Canonical Hamiltonian Foliation and Positive-Measure Quasi-Periodicity in Asymmetric Structural Balance}
+\author{Tavis Rudd}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the asymmetric pure-influence ordinary differential equation of structural balance, $\dot X = \off(X^2)$ on the space $V$ of real $n\times n$ matrices with zero diagonal, admits an exact global family of semi-conjugate $n$-degree-of-freedom canonical Hamiltonian systems for every integer $n \ge 2$. Specifically, for every invertible $A \in \GL_n(\R)$, the real-analytic Hamiltonian
+\[
+  H_A(\theta,\rho) = -\sum_{i=1}^n \log\rho_i - 2\log\bigl|\det\bigl(\diag(\cos\theta)\,A + \diag(\sin\theta)\bigr)\bigr|
+\]
+on $(\R/2\pi\Z)^n \times \R_{>0}^n$ with the standard Darboux symplectic form $\sum_{i=1}^n d\theta_i \wedge d\rho_i$ is globally semi-conjugate to $\dot X = \off(X^2)$ via an explicit smooth map $\Phi_A$. As a consequence, we refute Conjecture~1(i) of Cisneros-Velarde, Friedkin, Proskurnikov, and Bullo (2021) for every even $n = 2m \ge 6$ by combining an analytic proof with a finite interval-arithmetic certificate (and, combined with the $n = 4$ refutation of Rudd (2026), for every even $n \ge 4$): the set of initial matrices in $V \cong \R^{n(n-1)}$ whose trajectories remain bounded, smooth, and quasi-periodic on embedded real-analytic invariant $2m$-tori for all time—neither reaching structural balance nor blowing up—has strictly positive $n(n-1)$-dimensional Lebesgue measure. This resolves the ``sufficiently large $n$'' clause left open at $n = 4$ and explains why all $\binom{2m}{m}$ degree-$m$ bipartition determinants are exact global first integrals of $\dot X = \off(X^2)$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\ReaderFocus{thm:global-hamiltonian-foliation}
+\ReaderCites{CFPB2021,Heider1946,CartwrightHarary1956,Kulakowski2005,Marvel2011,Traag2013}
+
+Let $n \ge 2$ be an integer and let
+\begin{equation}\label{eq:ambient-space}
+  V := \bigl\{ X \in \R^{n\times n} : X_{ii} = 0 \text{ for all } 1 \le i \le n \bigr\} \cong \R^{N}, \qquad N := n(n-1),
+\end{equation}
+be the space of real $n\times n$ appraisal matrices with zero diagonal. For any matrix $M \in \R^{n\times n}$, write $\off(M) := M - \diag(M_{11},\dots,M_{nn}) \in V$ for its off-diagonal projection. The \emph{pure-influence model} of continuous-time structural balance, introduced by Cisneros-Velarde, Friedkin, Proskurnikov, and Bullo~\cite{CFPB2021}, is the quadratic autonomous ODE
+\begin{equation}\label{eq:pure-influence}
+  \dot X = \off(X^2), \qquad X(0) \in V,
+\end{equation}
+together with its unit-Frobenius-sphere projection $Z(t) = X(t)/\|X(t)\|_F$, which after the positive time reparameterization $d\tau = \|X(t)\|_F\, dt$ satisfies
+\begin{equation}\label{eq:projected-model}
+  \frac{dZ}{d\tau} = \off(Z^2) - \langle Z, \off(Z^2) \rangle_F Z.
+\end{equation}
+An appraisal matrix $X \in V$ is \emph{structurally balanced} (in the sense of Heider~\cite{Heider1946} and Cartwright--Harary~\cite{CartwrightHarary1956}) when it lies in the open orthant $\operatorname{int}(O_s)$ of one of the closed orthants $O_s := \{X \in V : s_i s_j X_{ij} \ge 0 \text{ for all } i \ne j\}$ ($s \in \{\pm 1\}^n$), partitioning the $n$ agents into at most two mutually antagonistic factions.
+
+For symmetric initial matrices $X(0) = X(0)^T$, equation~\eqref{eq:pure-influence} is a gradient flow for the cubic dissonance potential $-\frac{1}{3}\tr(X^3)$~\cite{CFPB2021}, and almost every symmetric initial condition converges to structural balance~\cite{RuddSymmetric2026}, establishing Conjecture~1(ii) of~\cite{CFPB2021}. For asymmetric initial matrices $X(0) \in V$, however, the gradient structure disappears. Based on numerical experiments, Cisneros-Velarde et al.~\cite[Conjecture~1(i)]{CFPB2021} conjectured that under generic asymmetric initial conditions, $\lim_{t\to+\infty} Z(t) = Z^*$ for a \emph{sufficiently large $n$}, where $Z^*$ is scale-symmetric and structurally balanced, and that $X(t)$ reaches structural balance and diverges in finite time.
+
+In~\cite{RuddAsymmetric2026}, Conjecture~1(i) was refuted at $n=4$ via reversible Kolmogorov--Arnold--Moser (KAM) theory and nine explicit global polynomial invariants. Because Conjecture~1(i) explicitly qualifies its claim by ``for a sufficiently large $n$'', a refutation confined to $n=4$ leaves open whether non-convergence persists in higher dimensions.
+
+In this paper, we uncover an exact global canonical Hamiltonian structure hidden inside~\eqref{eq:pure-influence} for \emph{every} $n \ge 2$—even or odd—and use it to refute Conjecture~1(i) with strictly positive $N$-dimensional Lebesgue measure for \emph{every even} $n = 2m \ge 4$.
+
+\subsection{Main results}\label{sec:main-results}
+
+For $\theta = (\theta_1,\dots,\theta_n) \in (\R/2\pi\Z)^n$, write
+\[
+  C(\theta) := \diag(\cos\theta_1,\dots,\cos\theta_n), \qquad
+  S(\theta) := \diag(\sin\theta_1,\dots,\sin\theta_n).
+\]
+
+\begin{theorem}[Global Canonical Hamiltonian Semi-Conjugacy]\label{thm:global-hamiltonian-foliation}
+\uses{eq:ambient-space,eq:pure-influence}
+Let $n \ge 2$ be any integer and let $A \in \GL_n(\R)$ be any invertible $n\times n$ matrix. On the open domain
+\begin{equation}\label{eq:omega-domain}
+  \Omega_A := \bigl\{ (\theta,\rho) \in (\R/2\pi\Z)^n \times \R_{>0}^n : \det\bigl(C(\theta)A + S(\theta)\bigr) \ne 0 \bigr\}
+\end{equation}
+equipped with the standard canonical Darboux symplectic form $\omega = \sum_{i=1}^n d\theta_i \wedge d\rho_i$ (using the sign convention $\iota_{X_H}\omega = dH$), define the real-analytic Hamiltonian
+\begin{equation}\label{eq:hamiltonian}
+  H_A(\theta,\rho) := -\sum_{i=1}^n \log \rho_i \;-\; 2\log\bigl|\det\bigl(C(\theta)A + S(\theta)\bigr)\bigr|.
+\end{equation}
+Its Hamiltonian vector field is
+\begin{equation}\label{eq:hamilton-ode}
+  \dot\theta_i = -\frac{1}{\rho_i}, \qquad
+  \dot\rho_i = 2\Bigl(\bigl(-S(\theta)A + C(\theta)\bigr)\bigl(C(\theta)A + S(\theta)\bigr)^{-1}\Bigr)_{ii} \qquad (1 \le i \le n).
+\end{equation}
+Define the smooth map $\Phi_A : \Omega_A \to V$ entrywise for $i \ne j$ by the two coinciding formulas
+\begin{equation}\label{eq:phi-map}
+  \bigl(\Phi_A(\theta,\rho)\bigr)_{ij}
+  := \frac{1}{\sqrt{\rho_i\rho_j}}\,\frac{\bigl((C(\theta)A + S(\theta))^{-1}\bigr)_{ij}}{\cos\theta_i}
+   = -\frac{1}{\sqrt{\rho_i\rho_j}}\,\frac{\bigl(A(C(\theta)A + S(\theta))^{-1}\bigr)_{ij}}{\sin\theta_i}.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $\Phi_A$ is single-valued and real-analytic on all of $\Omega_A$, and satisfies the $\pi$-shift equivariance $\Phi_A(\theta + \pi e_i, \rho) = D_i \Phi_A(\theta,\rho) D_i$ where $D_i = \diag(1,\dots,-1,\dots,1)$ flips the $i$-th sign (in particular, $\Phi_A$ descends to $((\R/2\pi\Z)^n/\langle\pi\1\rangle)\times\R_{>0}^n$, while $H_A$ and~\eqref{eq:hamilton-ode} are $\pi$-periodic in each $\theta_i$ separately).
+  \item $\Phi_A$ is an exact semi-conjugacy from~\eqref{eq:hamilton-ode} to~\eqref{eq:pure-influence}: for every solution $(\theta(t),\rho(t))$ of~\eqref{eq:hamilton-ode} in $\Omega_A$, the matrix $X(t) := \Phi_A(\theta(t),\rho(t))$ satisfies $\dot X = \off(X^2)$ identically.
+  \item Every invertible $X_0 \in V \cap \GL_n(\R)$ lies in the image of $\Phi_{X_0^{-1}}$ via $\Phi_{X_0^{-1}}(0,\1) = X_0$.
+\end{enumerate}
+\end{theorem}
+\ReaderInteractive{foliation}
+
+To our knowledge, this global canonical Hamiltonian foliation (more precisely, a parameterized family of overlapping canonical Hamiltonian leaves, generically immersed for $n \ge 6$; see Section~\ref{sec:lit}) of the pure-influence ODE $\dot X = \off(X^2)$ has not previously been identified. Passing to the dense canonical chart $q_i = \tan\theta_i$, $r_i = \rho_i\cos^2\theta_i > 0$ transforms~\eqref{eq:hamiltonian} into
+\begin{equation}\label{eq:rational-hamiltonian}
+  H_A(q,r) = -\sum_{i=1}^n \log r_i - 2\log\bigl|\det\bigl(A + \diag(q)\bigr)\bigr|,
+\end{equation}
+and reduces the proof of Theorem~\ref{thm:global-hamiltonian-foliation} to a five-line matrix differentiation (Section~\ref{sec:foliation}).
+
+For even $n = 2m$, the map $\Phi_A$ simultaneously explains the global conservation of all $\binom{2m}{m}$ balanced bipartition determinants (Proposition~\ref{prop:jacobi-determinants}), identifies $2m-1$ pairs of transverse frequencies whenever $-c^2 < \lambda_k < c^2$ together with an exact global $S^1$ symmetry on the complex-structure equilibrium manifold $\mathcal{E}_{2m}$ (Proposition~\ref{prop:hadamard-spectrum}), and feeds directly into classical Kolmogorov KAM theory to refute Conjecture~1(i) in the measure-theoretic (``almost every'') sense for arbitrarily large even $n$.
+
+\begin{theorem}[All-Even-$n$ Positive-Measure Refutation of CFPB Conjecture~1(i)]\label{thm:all-even-n-refutation}
+\uses{thm:global-hamiltonian-foliation,lem:zariski-full-rank,lem:kolmogorov-schur,prop:building-blocks}
+\ReaderCites{CFPB2021,Kolmogorov1954,Arnold1963,Poschel1982,Poschel2001,BHS1996}
+For every even integer $n = 2m \ge 6$, there exists a subset $\mathcal{Q}_n \subset V \cong \R^{n(n-1)}$ of strictly positive $n(n-1)$-dimensional Lebesgue measure such that for every initial condition $X(0) \in \mathcal{Q}_n$:
+\begin{enumerate}
+  \item the solution $X(t)$ of~\eqref{eq:pure-influence} exists smoothly for all $t \in \R$ and lies on an embedded real-analytic invariant $2m$-dimensional torus in $V$ on which the flow is quasi-periodic with Diophantine frequencies;
+  \item both $\|X(t)\|_F$ and $\|X(t)\|_F^{-1}$ remain uniformly bounded for all $t \in \R$; and
+  \item the projected trajectory $Z(t) = X(t)/\|X(t)\|_F$ of~\eqref{eq:projected-model} neither converges as $t \to \pm\infty$ nor enters any structurally balanced closed orthant $O_s$.
+\end{enumerate}
+In particular, Conjecture~1(i) of Cisneros-Velarde et al.~\cite{CFPB2021} is false for every even $n \ge 6$.
+\end{theorem}
+\ReaderInteractive{decoupling}
+
+\begin{corollary}\label{cor:all-even-n-ge-4}
+\uses{thm:all-even-n-refutation}
+Combined with the $n = 4$ refutation of~\cite{RuddAsymmetric2026}, Conjecture~1(i) of Cisneros-Velarde et al.~\cite{CFPB2021} fails with strictly positive $n(n-1)$-dimensional Lebesgue measure for every even integer $n = 2m \ge 4$.
+\end{corollary}
+
+To our knowledge, this provides the first positive-measure refutation of Conjecture~1(i) of Cisneros-Velarde et al.~\cite{CFPB2021} for arbitrarily large $n$ (specifically, every even $n \ge 4$), generalizing the $n = 4$ refutation of~\cite{RuddAsymmetric2026}.
+
+\subsection{Strategy of proof and trust boundary}\label{sec:strategy}
+
+The proof of Theorem~\ref{thm:all-even-n-refutation} separates cleanly into four stages, the first three entirely computer-free and the fourth combining a finite interval-arithmetic certificate with block-diagonal decoupling:
+\begin{enumerate}
+  \item \emph{Global Hamiltonian semi-conjugacy and log-homogeneity} (Section~\ref{sec:foliation}): Theorem~\ref{thm:global-hamiltonian-foliation} is proved in five lines in the $(q,r)$ chart, and Euler log-homogeneity $H_A(\theta,\alpha\rho) = H_A(\theta,\rho) - n\log\alpha$ (Proposition~\ref{prop:euler-homogeneity}) fixes the longitudinal-transverse coupling of the action-angle Hessian.
+  \item \emph{Exact invariants, $S^1$ symmetry, and transverse spectrum} (Section~\ref{sec:jacobi-hadamard}): For even $n=2m$, Jacobi's complementary minor identity shows that $\det(\Phi_A(\theta,\rho)_{IJ}) = \pm e^{H_A/2}\det(A_{J^c I^c})$ for every balanced bipartition $I \sqcup J$ (Proposition~\ref{prop:jacobi-determinants}). At any equilibrium $X_{\mathrm{eq}} \in \mathcal{E}_{2m}$, the symmetric Hadamard matrix $H_\circ = -(X_{\mathrm{eq}} \circ X_{\mathrm{eq}}^T)$ yields $2m-1$ pairs of transverse frequencies $\omega_k = \sqrt{2(c^2 - \lambda_k)}$ whenever all $2m-1$ nontrivial eigenvalues satisfy $-c^2 < \lambda_k < c^2$, and at $A_0 = c X_{\mathrm{eq}}^{-1}$ the Hamiltonian $H_{A_0}$ enjoys an exact global $S^1$ symmetry $\theta \mapsto \theta + s\1$ with exact Noether integral $I_0 = \frac{1}{2}\sum_{i=1}^{2m}\rho_i$ (Proposition~\ref{prop:hadamard-spectrum}).
+  \item \emph{Zariski-open full rank} (Section~\ref{sec:zariski}): A three-line linear-algebraic witness $X = C_n + \alpha E_{1,5}$ proves that $\rk(D_{(\theta,\rho)}\Phi_A) = 2n$ on a Zariski-open dense subset for every $n \ge 6$ (Lemma~\ref{lem:zariski-full-rank}), which is sharp for even $n$ since $\rk(D_{(\theta,\rho)}\Phi_A) \le 7$ identically at $n=4$ (Remark~\ref{rem:n4-rank}).
+  \item \emph{Explicit rational building blocks ($n=4, 6$) and block-diagonal Kolmogorov decoupling} (Section~\ref{sec:kam}): Using the Schur-complement identity from Euler log-homogeneity (Lemma~\ref{lem:kolmogorov-schur}), we certify $|k|_1 \le 4$ Poincar\'e non-resonance and strictly positive Kolmogorov Hessian determinant $\det(D^2 \bar H_{S^{-1}}(n/2,0)) > 0$ for two explicit exact rational skew-orthogonal witnesses: the Pythagorean $S_4(\frac{2}{7},\frac{3}{7},\frac{6}{7})$ and a rational Cayley $S_6$ with $\det(I_6+K) = 56$ (Proposition~\ref{prop:building-blocks}, computed in \texttt{verification/verify.py}). Writing every even $n = 2m \ge 8$ as $4k$ or $4k+6$ decouples $H_{A_0}$ at a block-diagonal $A_0$ into uncoupled $4$- and $6$-DOF blocks whose truncated Birkhoff normal form $H_0^{\mathrm{BNF}}$ has strictly positive Kolmogorov Hessian determinant. Invoking P\"oschel's KAM theorem~\cite[Theorem~A]{Poschel1982} (yielding $C^1$ near-identity diffeomorphisms $\Psi_A$ on $U_\varepsilon\times\T^n$, continuous in $A$) on an action domain $U_\varepsilon$ (choosing $\varepsilon > 0$ small first, then an open neighborhood $\mathcal{U} \ni A_0$), lifting tori to $(\R/2\pi\Z)^n \times \R_{>0}^n$, and applying Fubini's theorem over a transverse $(N-2n)$-dimensional slice $\mathcal{W} \subset \mathcal{U}$ yields strictly positive $N$-dimensional Lebesgue measure in $V$.
+\end{enumerate}
+
+\ReaderFigure{Schematic of the global canonical Hamiltonian semi-conjugacy: each invertible parameter matrix A defines an n-degree-of-freedom canonical phase space mapped by the semi-conjugacy into the zero-diagonal matrix space V. Isoenergetic shells map into bipartition-determinant level sets, while varying A across a transverse slice sweeps out a set of strictly positive ambient Lebesgue measure of embedded quasi-periodic KAM tori.}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=black, rounded corners=2pt, align=center, inner sep=6pt, font=\small},
+  dashedbox/.style={draw=black, dashed, rounded corners=2pt, align=center, inner sep=5pt, font=\footnotesize},
+  arr/.style={->, thick},
+  darr/.style={->, thick, dashed}
+]
+  \node[box, minimum width=3.9cm] (chart) at (0, 2.2)
+    {Canonical chart $(q,r)$\\[-1pt]
+     {\footnotesize $q_i=\tan\theta_i,\; r_i=\rho_i\cos^2\theta_i$}\\[-1pt]
+     {\footnotesize $H_A = -\sum\log r_i - 2\log|\det(A+D_q)|$}};
+
+  \node[box, minimum width=3.9cm, line width=1pt] (omega) at (0, 0)
+    {Symplectic leaf $(\Omega_A,\omega)$\\[-1pt]
+     {\footnotesize $\Omega_A \subset (\R/2\pi\Z)^n \times \R_{>0}^n$ ($2n$-dim)}\\[-1pt]
+     {\footnotesize Cantor set $\mathcal{K}_A^{(\gamma)} \subset \Omega_A/(\pi\Z)^n$}};
+
+  \node[box, minimum width=4.4cm, line width=1pt] (ambient) at (6.8, 0)
+    {Ambient space $V \cong \R^{n(n-1)}$\\[-1pt]
+     {\footnotesize $\dot X = \off(X^2)$}\\[-1pt]
+     {\footnotesize positive $N$-dim measure $\mathcal{Q}_n$}};
+
+  \node[dashedbox, minimum width=4.4cm] (detlevel) at (6.8, 2.2)
+    {Determinant shell $\mathcal{M}_c$ ($n=2m$)\\[-1pt]
+     {\footnotesize $\det(X_{IJ}) = \pm e^{H_0/2}\det(A_{J^c I^c})$}};
+
+  \node[box, minimum width=4.0cm] (slice) at (0, -2.1)
+    {Transverse slice $\mathcal{W} \subset \mathcal{U} \subset \GL_{2m}(\R)$\\[-1pt]
+     {\footnotesize $\dim\mathcal{W} = N - 2n$, near block-diag $A_0$}};
+
+  \draw[arr] (chart) -- node[right, font=\footnotesize] {symplectomorphism on $\Omega_A^\circ$} (omega);
+  \draw[arr] (omega) -- node[above, font=\footnotesize] {$\Phi_A$ (exact semi-conjugacy)} node[below, font=\footnotesize] {$\rk D\Phi_A = 2n$ ($n \ge 6$)} (ambient);
+  \draw[darr] (omega.north east) -- node[above, sloped, font=\footnotesize] {$\{H_A = H_0\}$} (detlevel.south west);
+  \draw[darr] (detlevel) -- node[right, font=\footnotesize] {$\subset$} (ambient);
+  \draw[arr] (slice.east) -| node[pos=0.25, below, font=\footnotesize] {local diffeo $F(A,\theta,\rho)=\Phi_A(\theta,\rho)$ + Fubini} (ambient.south);
+\end{tikzpicture}
+\caption{Architecture of the global canonical Hamiltonian semi-conjugacy (Theorem~\ref{thm:global-hamiltonian-foliation}) and the positive-measure KAM transfer (Theorem~\ref{thm:all-even-n-refutation}). Solid arrows denote exact smooth maps; dashed arrows denote the even-dimensional Jacobi determinant confinement (Proposition~\ref{prop:jacobi-determinants}).}
+\label{fig:foliation-architecture}
+\end{figure}
+
+\subsection{Relation to classical Hamiltonian, Riccati, and structural-balance literature}\label{sec:lit}
+\ReaderCites{Heider1946,CartwrightHarary1956,Kulakowski2005,Marvel2011,Traag2013,CFPB2021,Radon1927,Toda1967,RS1986,Kolmogorov1954,Arnold1963,Poschel1982,Poschel2001,BHS1996,RuddSymmetric2026,RuddAsymmetric2026,RuddStochastic2026}
+
+Continuous-time models of structural balance trace back to Ku\l{}akowski, Gawro\'nski, and Gronek~\cite{Kulakowski2005}, who proposed the unprojected matrix Riccati equation $\dot X = X^2$. Marvel, Kleinberg, Kleinberg, and Strogatz~\cite{Marvel2011} solved the symmetric equation $\dot X = X^2$ in closed form via $X(t) = (X(0)^{-1} - t I)^{-1}$, and Traag, Van Dooren, and De Leenheer~\cite{Traag2013} analyzed asymmetric generalizations $\dot X = X^2$ and $\dot X = X X^T$ using Radon's lemma~\cite{Radon1927}, which lifts an unprojected matrix Riccati ODE to a linear flow generated by a constant $2n\times 2n$ Hamiltonian matrix.
+
+Cisneros-Velarde et al.~\cite{CFPB2021} removed the diagonal self-appraisals to obtain the pure-influence model~\eqref{eq:pure-influence}, $\dot X = \off(X^2)$, restoring Heider's original assumption of no self-loops. Removing the diagonal destroys the linearizability of $\dot X = X^2$: the inverse $X(t)^{-1}$ no longer evolves linearly in $t$, because $\frac{d}{dt}(X^{-1}) = -I + X^{-1}\diag(X^2)X^{-1}$ acquires a nonlinear diagonal-projection correction. Theorem~\ref{thm:global-hamiltonian-foliation} shows that, rather than destroying geometric structure altogether, this diagonal projection replaces the linearizable Riccati flow by an exact parameterized family of $n$-DOF \emph{nonlinear canonical Hamiltonian} systems~\eqref{eq:rational-hamiltonian}.
+
+Note that in differential-geometric terms, the images $\im(\Phi_A) \subset V$ form a parameterized family of \emph{overlapping} canonical Hamiltonian leaves (generically immersed for $n \ge 6$) rather than a disjoint foliation. Indeed, in the rational chart~\eqref{eq:rational-hamiltonian}, the $2n$-parameter gauge action $\tilde A = D A D + \diag(u)$ ($D = \diag(d_1,\dots,d_n)$ with $d_i > 0$, $u \in \R^n$) acts canonically via $(\tilde q, \tilde r) = (D^2 q - u, D^{-2} r)$, which gives $\tilde A + \diag(\tilde q) = D(A + \diag(q))D$, preserves $\Phi_A$ on matching sign sectors, and shifts the Hamiltonian by the constant $H_{\tilde A}(\tilde q,\tilde r) = H_A(q,r) - 2\sum_{i=1}^n \log d_i$. Modulo this $2n$-parameter gauge symmetry, for $n \ge 3$ there remain $n^2 - 2n > 0$ parameters, so an $n$-parameter family of leaves $A(d) = (X_0 + \diag(d))^{-1}$ (defined on the neighborhood $\{d : \det(X_0+\diag(d)) \ne 0\}$ of $0$) passes through every $X_0 \in V \cap \GL_n(\R)$, sharing the same tangent space at $X_0$ (generically $2n$-dimensional for $n \ge 6$ and of dimension at most $7$ at $n = 4$; shifting $X_0$ by $\diag(d)$ translates $W_k$ by $d_k V_k$ in~\eqref{eq:dphi-cols}) while generally differing at second order.
+
+From the standpoint of classical Hamiltonian mechanics and integrable systems, the rational-chart Hamiltonian $H_A(q,r) = -\sum_{i=1}^n \log r_i - 2\log|\det(A + \diag(q))|$ is structurally distinct from classical Toda~\cite{Toda1967} and Ruijsenaars--Schneider~\cite{RS1986} lattices (whose kinetic energies are exponential or hyperbolic in the momenta): here the kinetic term $-\sum \log r_i$ is logarithmic, yielding the multiplicative conserved quantity $(\prod_{i=1}^n r_i)|\det(A+\diag(q))|^2 = e^{-H_A}$, while the Hamilton equations $\dot q_i = -1/r_i$, $\dot r_i = 2((A + \diag(q))^{-1})_{ii}$ drive the momenta by the diagonal entries of the inverse matrix $(A + \diag(q))^{-1}$. Unlike Toda or Ruijsenaars--Schneider systems, $H_A$ is expected to be generically non-integrable for $n \ge 4$ (at $n=2$ it is explicitly integrable; see Remark~\ref{rem:n2-and-odd}), yet its exact Euler log-homogeneity and block-diagonal decoupling make it directly amenable to classical Kolmogorov--Arnold--Moser theory~\cite{Kolmogorov1954,Arnold1963,Poschel1982,Poschel2001,BHS1996}. Whereas our $n=4$ refutation~\cite{RuddAsymmetric2026} relied on reversible KAM theory~\cite{BHS1996} and nine ad hoc invariants, the canonical semi-conjugacy~\eqref{eq:hamiltonian} eliminates the need for time-reversal symmetry altogether and proves positive-measure quasi-periodicity for every even dimension $n = 2m \ge 6$.
+
+Finally, Theorem~\ref{thm:all-even-n-refutation} stands in sharp contrast with the stochastic counterpart of~\eqref{eq:pure-influence}: in~\cite{RuddStochastic2026}, adding isotropic noise to the projected flow breaks the Hamiltonian structure and drives almost every trajectory to structural balance. Thus the positive-measure quasi-periodic barrier established here is a genuinely deterministic Hamiltonian phenomenon.
+
+\section{Global Canonical Hamiltonian Semi-Conjugacy}\label{sec:foliation}
+\ReaderPartOf{thm:global-hamiltonian-foliation}
+
+We prove Theorem~\ref{thm:global-hamiltonian-foliation} and establish the exact Euler log-homogeneity that governs the Kolmogorov Hessian in Section~\ref{sec:kam}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:global-hamiltonian-foliation}]
+\uses{eq:omega-domain,eq:hamiltonian,eq:hamilton-ode,eq:phi-map,eq:rational-hamiltonian}
+(1) Set $M(\theta) := C(\theta)A + S(\theta)$. Since $M(\theta)M(\theta)^{-1} = I_n$, for every $i \ne j$ the $(i,j)$-entry of this identity reads
+\[
+  \cos\theta_i\,\bigl(A M(\theta)^{-1}\bigr)_{ij} + \sin\theta_i\,\bigl(M(\theta)^{-1}\bigr)_{ij} = 0.
+\]
+Wherever $\cos\theta_i \sin\theta_i \ne 0$, dividing gives $(M(\theta)^{-1})_{ij}/\cos\theta_i = -(A M(\theta)^{-1})_{ij}/\sin\theta_i$. Because $\cos\theta_i$ and $\sin\theta_i$ never vanish simultaneously and both are $2\pi$-periodic, $\Phi_A$ is single-valued and real-analytic on all of $\Omega_A \subset (\R/2\pi\Z)^n \times \R_{>0}^n$. Shifting $\theta \mapsto \theta + \pi e_k$ multiplies row $k$ of $M(\theta)$ by $-1$, so $M(\theta + \pi e_k) = D_k M(\theta)$ and $M(\theta + \pi e_k)^{-1} = M(\theta)^{-1} D_k$, where $D_k = \diag(1,\dots,-1,\dots,1)$. Dividing row $i$ by $\cos(\theta_i + \pi\delta_{ik}) = (D_k)_{ii}\cos\theta_i$ multiplies row $i$ by $(D_k)_{ii}$ and column $j$ by $(D_k)_{jj}$, giving $\Phi_A(\theta + \pi e_k, \rho) = D_k \Phi_A(\theta,\rho) D_k$. In particular, shifting all angles simultaneously by $\pi\1$ conjugates $\Phi_A$ by $-I_n$ and leaves $\Phi_A$ invariant, whereas $H_A$ and~\eqref{eq:hamilton-ode} are $\pi$-periodic in each $\theta_k$ separately.
+
+Next compute the Hamilton equations of~\eqref{eq:hamiltonian} with respect to $\omega = \sum_{i=1}^n d\theta_i \wedge d\rho_i$. Immediately,
+\[
+  \dot\theta_i = \frac{\partial H_A}{\partial \rho_i} = -\frac{1}{\rho_i}.
+\]
+By Jacobi's formula $d\log|\det M| = \tr(M^{-1} dM)$ and the fact that $\partial M/\partial\theta_i = E_{ii}(-S(\theta)A + C(\theta))$, we obtain
+\[
+  \dot\rho_i = -\frac{\partial H_A}{\partial \theta_i}
+  = 2\,\tr\!\bigl(M(\theta)^{-1} E_{ii}(-S(\theta)A + C(\theta))\bigr)
+  = 2\Bigl((-S(\theta)A + C(\theta))M(\theta)^{-1}\Bigr)_{ii},
+\]
+confirming~\eqref{eq:hamilton-ode}.
+
+(2) To prove $\dot\Phi_A = \off(\Phi_A^2)$, it suffices by real-analyticity to verify it on the dense open chart $\Omega_A^\circ := \{(\theta,\rho) \in \Omega_A : \cos\theta_i \ne 0 \text{ for all } i\}$. On each connected sign sector of $\Omega_A^\circ$, let $\sigma_i := \operatorname{sgn}(\cos\theta_i) \in \{\pm 1\}$ (locally constant) and $D_\sigma := \diag(\sigma_1,\dots,\sigma_n)$. Introduce the coordinates
+\begin{equation}\label{eq:qr-chart}
+  q_i := \tan\theta_i, \qquad r_i := \rho_i\cos^2\theta_i > 0 \qquad (1 \le i \le n).
+\end{equation}
+Since $dq_i = \sec^2\theta_i\, d\theta_i$ and $dr_i = \cos^2\theta_i\, d\rho_i - 2\rho_i\cos\theta_i\sin\theta_i\, d\theta_i$, we have $dq_i \wedge dr_i = d\theta_i \wedge d\rho_i$; hence~\eqref{eq:qr-chart} is an exact canonical transformation. Moreover, $C(\theta)A + S(\theta) = C(\theta)(A + \diag(q))$ and $\rho_i\cos^2\theta_i = r_i$, so the factors of $\cos^2\theta_i$ cancel inside~\eqref{eq:hamiltonian}:
+\begin{align*}
+  H_A(\theta,\rho)
+  &= -\sum_{i=1}^n \log\frac{r_i}{\cos^2\theta_i} - 2\sum_{i=1}^n \log|\cos\theta_i| - 2\log\bigl|\det(A + \diag(q))\bigr| \\
+  &= -\sum_{i=1}^n \log r_i - 2\log\bigl|\det(A + \diag(q))\bigr|,
+\end{align*}
+recovering~\eqref{eq:rational-hamiltonian}. Set $Y(q) := (A + \diag(q))^{-1}$ and $D_p(r) := \diag(r_1^{-1},\dots,r_n^{-1})$. In the canonical $(q,r)$ coordinates, Hamilton's equations~\eqref{eq:hamilton-ode} become
+\begin{equation}\label{eq:qr-ode}
+  \dot q_i = -\frac{1}{r_i}, \qquad \dot r_i = 2 Y_{ii}(q) \qquad (1 \le i \le n),
+\end{equation}
+and since $\sqrt{\rho_i\rho_j}\,\cos\theta_i\cos\theta_j = \sigma_i\sigma_j\sqrt{r_i r_j}$, the first formula in~\eqref{eq:phi-map} reads, for $i \ne j$,
+\[
+  \bigl(\Phi_A\bigr)_{ij}
+  = \frac{1}{\sqrt{\rho_i\rho_j}}\,\frac{\bigl((A + \diag(q))^{-1} C(\theta)^{-1}\bigr)_{ij}}{\cos\theta_i}
+  = \sigma_i\sigma_j\,\frac{Y_{ij}}{\sqrt{r_i r_j}}
+  = \bigl(D_\sigma D_p^{1/2} Y D_p^{1/2} D_\sigma\bigr)_{ij}.
+\]
+Setting $\widetilde{\Phi}_A := \off(D_p^{1/2} Y D_p^{1/2}) = D_p^{1/2}(Y - \diag(Y))D_p^{1/2}$, we have $\Phi_A = D_\sigma \widetilde{\Phi}_A D_\sigma$. Differentiating along~\eqref{eq:qr-ode} gives
+\[
+  \dot Y = -Y \diag(\dot q) Y = Y D_p Y, \qquad
+  \frac{d}{dt}\bigl(D_p^{1/2}\bigr) = -\frac{1}{2} D_p^{3/2} \diag(\dot r) = -D_p^{1/2}\diag(Y) D_p.
+\]
+By the product rule (using that diagonal matrices commute),
+\begin{align*}
+  \frac{d}{dt}\bigl(D_p^{1/2} Y D_p^{1/2}\bigr)
+  &= D_p^{1/2}\bigl(Y D_p Y - \diag(Y) D_p Y - Y D_p \diag(Y)\bigr) D_p^{1/2} \\
+  &= D_p^{1/2}\bigl((Y - \diag(Y)) D_p (Y - \diag(Y)) - \diag(Y)^2 D_p\bigr) D_p^{1/2} \\
+  &= \widetilde{\Phi}_A^2 - \diag(Y)^2 D_p^2.
+\end{align*}
+Projecting off the diagonal annihilates $-\diag(Y)^2 D_p^2$, giving $\dot{\widetilde{\Phi}}_A = \off(\widetilde{\Phi}_A^2)$. Because $D_\sigma$ is locally constant diagonal with $D_\sigma^2 = I_n$, conjugating by $D_\sigma$ yields $\dot\Phi_A = D_\sigma\off(\widetilde{\Phi}_A^2)D_\sigma = \off(D_\sigma \widetilde{\Phi}_A^2 D_\sigma) = \off(\Phi_A^2)$ on every sign sector of $\Omega_A^\circ$, and hence on all of $\Omega_A$ by real-analyticity.
+
+(3) If $X_0 \in V \cap \GL_n(\R)$ and $A = X_0^{-1}$, then $C(0)A + S(0) = A$ is invertible, so $(0,\1) \in \Omega_A$ and $(\Phi_A(0,\1))_{ij} = (A^{-1})_{ij} = (X_0)_{ij}$ for all $i \ne j$, hence $\Phi_{X_0^{-1}}(0,\1) = X_0$.
+\end{proof}
+
+\begin{proposition}[Exact Euler Log-Homogeneity]\label{prop:euler-homogeneity}
+\uses{thm:global-hamiltonian-foliation,eq:hamiltonian}
+For every $A \in \GL_n(\R)$ and every scalar $\alpha > 0$, the Hamiltonian~\eqref{eq:hamiltonian} satisfies
+\begin{equation}\label{eq:euler-rho}
+  H_A(\theta, \alpha\rho) = H_A(\theta,\rho) - n\log\alpha \qquad \text{for all } (\theta,\rho) \in \Omega_A.
+\end{equation}
+Consequently, on any $S_\alpha$-invariant family of invariant $n$-tori ($\alpha$ near $1$) where $H_A$ is expressed in canonical action-angle coordinates $(I,\varphi) \in \R^n \times \T^n$ defined by line integrals $I_j = \frac{1}{2\pi}\oint_{\gamma_j} \sum_{i=1}^n \rho_i\, d\theta_i$ around independent $1$-cycles $\gamma_1,\dots,\gamma_n$ transported continuously by $S_\alpha$ (with $\omega = \sum_{j=1}^n d\varphi_j \wedge dI_j$), $H_A$ is log-homogeneous of degree $-n$:
+\begin{equation}\label{eq:euler-action}
+  H_A(\alpha I) = H_A(I) - n\log\alpha \qquad (\alpha > 0),
+\end{equation}
+and therefore satisfies the Euler identities
+\begin{equation}\label{eq:euler-identities}
+  I \cdot \nabla H_A(I) = -n, \qquad \bigl(D^2 H_A(I)\bigr) I = -\nabla H_A(I).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Identity~\eqref{eq:euler-rho} is immediate from~\eqref{eq:hamiltonian}. Under the dilation $S_\alpha(\theta,\rho) := (\theta,\alpha\rho)$, the Liouville $1$-form $\lambda = \sum_{i=1}^n \rho_i\, d\theta_i$ (which satisfies $\omega = -d\lambda$) pulls back as $S_\alpha^*\lambda = \alpha\lambda$, and $S_\alpha$ maps every solution $(\theta(t),\rho(t))$ of~\eqref{eq:hamilton-ode} to the rescaled solution $(\theta(t/\alpha), \alpha\rho(t/\alpha))$, hence maps every invariant $n$-torus $\mathcal{T}$ of $H_A$ onto an invariant $n$-torus $S_\alpha(\mathcal{T})$. Thus $I_j(S_\alpha(\mathcal{T})) = \alpha I_j(\mathcal{T})$ for every $j=1,\dots,n$, yielding~\eqref{eq:euler-action}. Differentiating~\eqref{eq:euler-action} with respect to $\alpha$ at $\alpha=1$ gives $I \cdot \nabla H_A(I) = -n$; taking the gradient with respect to $I$ gives $(D^2 H_A(I))I + \nabla H_A(I) = 0$.
+\end{proof}
+
+\begin{remark}[The cases $n=2$ and $n=1$]\label{rem:n2-and-odd}
+\uses{thm:global-hamiltonian-foliation}
+At $n=2$, $\off(X^2) \equiv 0$ identically on $V$. Correspondingly, for $A = \bigl(\begin{smallmatrix}0 & 1\\ -1 & 0\end{smallmatrix}\bigr)$, $H_A(\theta,\rho) = -\log(\rho_1\rho_2) - 2\log|\cos(\theta_1-\theta_2)|$ depends only on $\psi := \theta_1 - \theta_2$. In canonical center-of-mass and relative coordinates $(\Phi, \psi) := (\frac{1}{2}(\theta_1+\theta_2), \theta_1-\theta_2)$ and $(P, I) := (\rho_1+\rho_2, \frac{1}{2}(\rho_1-\rho_2))$ (so $\rho_1 d\theta_1 + \rho_2 d\theta_2 = P d\Phi + I d\psi$), $H_A = -\log\bigl((\frac{P^2}{4} - I^2)\cos^2\psi\bigr)$ conserves $P$. For any energy $E$ with $P > 2e^{-E/2}$, setting $a := 2e^{-E/2}/P \in (0,1)$, the radial action over one libration cycle is
+\[
+  J(P, E) := \frac{1}{2\pi}\oint I\, d\psi
+  = \frac{P}{2\pi}\int_{-\arccos a}^{\arccos a} \sqrt{1 - \frac{a^2}{\cos^2\psi}}\, d\psi
+  = \frac{P}{2}(1 - a) = \frac{P}{2} - e^{-E/2}
+\]
+(differentiating the integral with respect to $a$ gives $-\pi$, and it vanishes at $a=1$). Inverting gives $H_A(P, J) = -2\log(\frac{P}{2} - J)$ identically, whose Hessian has rank~$1$. Thus $2\times 2$ blocks are explicitly integrable and degenerate, and cannot serve as Kolmogorov building blocks.
+
+At $n=1$ (or for a $1\times 1$ diagonal block $(\gamma)$ inside an odd-dimensional block-diagonal $A_0$), the $1$-DOF Hamiltonian $H_\gamma(\theta,\rho) = -\log\rho - 2\log|\gamma\cos\theta + \sin\theta|$ satisfies $\dot\theta = -1/\rho = -e^{H_0}(\gamma\cos\theta + \sin\theta)^2$. On the chart $\cos\theta \ne 0$ with $q = \tan\theta$, $\dot q = -e^{H_0}(q + \gamma)^2$ solves explicitly to $q(t) + \gamma = (e^{H_0}t + C)^{-1}$ (crossing $\cos\theta = 0$ smoothly at $t = -C e^{-H_0}$): because the right-hand side has a double zero, trajectories approach the singular locus $\gamma\cos\theta + \sin\theta = 0$ algebraically as $t^{-1}$ in infinite time ($t \to \pm\infty$, with $\rho(t) \sim e^{-H_0}(1+\gamma^2)t^2 \to +\infty$) rather than closing into a compact periodic orbit. Consequently, $1\times 1$ blocks cannot provide compact KAM building blocks for odd $n \ge 5$ (see Section~\ref{sec:conclusion}).
+\end{remark}
+
+\section{Bipartition Determinant Invariants and the Equilibrium Spectrum}\label{sec:jacobi-hadamard}
+\ReaderFocus{prop:jacobi-determinants}
+
+We now specialize to even $n = 2m \ge 4$ and derive two structural consequences of Theorem~\ref{thm:global-hamiltonian-foliation}: the global conservation of all $\binom{2m}{m}$ balanced bipartition determinants, and the transverse spectrum and exact global $S^1$ symmetry on the complex-structure equilibrium manifold $\mathcal{E}_{2m}$.
+
+\begin{proposition}[Jacobi Bipartition-Determinant Identity]\label{prop:jacobi-determinants}
+\uses{thm:global-hamiltonian-foliation,eq:hamiltonian,eq:phi-map}
+Let $n = 2m \ge 2$ be even and let $I \sqcup J = \{1,\dots,2m\}$ be any balanced bipartition ($|I| = |J| = m$, with indices ordered increasingly). For every $A \in \GL_{2m}(\R)$ and every $(\theta,\rho) \in \Omega_A \subset (\R/2\pi\Z)^{2m}\times\R_{>0}^{2m}$, the $m\times m$ off-diagonal submatrix $\Phi_A(\theta,\rho)_{IJ}$ satisfies
+\begin{equation}\label{eq:jacobi-det}
+  \det\bigl(\Phi_A(\theta,\rho)_{IJ}\bigr) = (-1)^m \operatorname{sgn}\!\bigl(\det(C(\theta)A + S(\theta))\bigr)\, e^{H_A(\theta,\rho)/2}\,\det(A_{J^c I^c}).
+\end{equation}
+In particular:
+\begin{enumerate}
+  \item Every balanced bipartition determinant $X \mapsto \det(X_{IJ})$ is an exact global first integral of~\eqref{eq:pure-influence} on $V$.
+  \item Every $H_0 \in \R$ is a regular value of $H_A$ (since $\partial_{\rho_i} H_A = -1/\rho_i \ne 0$), and each connected component of the smooth $(4m-1)$-dimensional isoenergetic shell $\{H_A = H_0\} \subset \Omega_A$ maps under $\Phi_A$ into a single determinant level set $\mathcal{M}_c := \{X \in V : \det(X_{IJ}) = c_{IJ}\ \forall I \sqcup J\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By continuity it suffices to verify~\eqref{eq:jacobi-det} on $\Omega_A^\circ = \{\cos\theta_i \ne 0\ \forall i\}$. Set $M := C(\theta)A + S(\theta)$. Because $I \cap J = \emptyset$, no diagonal entry of $M^{-1}$ appears in $(M^{-1})_{IJ}$, so~\eqref{eq:phi-map} gives
+\[
+  \det\bigl(\Phi_A(\theta,\rho)_{IJ}\bigr)
+  = \Bigl(\prod_{i=1}^{2m} \rho_i^{-1/2}\Bigr) \Bigl(\prod_{i\in I} (\cos\theta_i)^{-1}\Bigr) \det\bigl((M^{-1})_{IJ}\bigr).
+\]
+By Jacobi's complementary minor identity applied to $M$, since $\sum_{i\in I} i + \sum_{j\in J} j = \sum_{k=1}^{2m} k = m(2m+1) \equiv m \pmod 2$,
+\[
+  \det\bigl((M^{-1})_{IJ}\bigr) = (-1)^m\,\frac{\det(M_{J^c I^c})}{\det M}.
+\]
+Because $J^c = I$ and $I^c = J$ are disjoint, the diagonal matrix $S(\theta)$ vanishes identically on the $(J^c, I^c)$-submatrix of $M = C(\theta)A + S(\theta)$, so $M_{J^c I^c} = C(\theta)_{II} A_{J^c I^c}$ and therefore $\det(M_{J^c I^c}) = (\prod_{i\in I}\cos\theta_i)\det(A_{J^c I^c})$. The factors $\prod_{i\in I}\cos\theta_i$ cancel identically, leaving
+\begin{align*}
+  \det\bigl(\Phi_A(\theta,\rho)_{IJ}\bigr)
+  &= (-1)^m \operatorname{sgn}(\det M)\Bigl(\prod_{i=1}^{2m} \rho_i^{-1/2}\Bigr)\frac{\det(A_{J^c I^c})}{|\det M|} \\
+  &= (-1)^m \operatorname{sgn}(\det M)\, e^{H_A(\theta,\rho)/2}\det(A_{J^c I^c}).
+\end{align*}
+Since $H_A$ and $\operatorname{sgn}(\det M)$ are constant along every trajectory of~\eqref{eq:hamilton-ode} in $\Omega_A$, the polynomial Lie derivative of $\det(X_{IJ})$ along $\off(X^2)$ vanishes on $V \cap \GL_{2m}(\R)$, which is dense in $V$ (as even $2m$ admits invertible zero-diagonal matrices, e.g.\ block-diagonal $\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$). Hence the Lie derivative vanishes identically on $V$.
+\end{proof}
+
+Next consider the \emph{complex-structure equilibrium manifold} of~\eqref{eq:pure-influence} at even $n = 2m$:
+\begin{equation}\label{eq:eq-manifold}
+  \mathcal{E}_{2m} := \bigl\{ X \in V : X^2 = -c^2 I_{2m} \text{ for some } c > 0 \bigr\}.
+\end{equation}
+Every $X_{\mathrm{eq}} \in \mathcal{E}_{2m}$ is an equilibrium of~\eqref{eq:pure-influence} because $\off(-c^2 I_{2m}) = 0$. Note that $\mathcal{E}_{2m}$ contains skew-orthogonal matrices $c\,\Ort(2m) \cap \so(2m)$, their invertible diagonal conjugates $D S D^{-1}$, and general non-skew solutions of $X^2 = -c^2 I_{2m}$ with zero diagonal.
+
+\begin{proposition}[Generalized Hadamard Spectrum, Exact $S^1$ Symmetry, and Elliptic Periodic Orbit]\label{prop:hadamard-spectrum}
+\uses{thm:global-hamiltonian-foliation,eq:eq-manifold}
+Let $X_{\mathrm{eq}} \in \mathcal{E}_{2m}$ satisfy $X_{\mathrm{eq}}^2 = -c^2 I_{2m}$ ($c > 0$), and define the Hadamard-product matrix
+\begin{equation}\label{eq:hadamard-matrix}
+  H_\circ(X_{\mathrm{eq}}) := -\bigl(X_{\mathrm{eq}} \circ X_{\mathrm{eq}}^T\bigr), \qquad \text{i.e., } \bigl(H_\circ\bigr)_{ij} = -(X_{\mathrm{eq}})_{ij}(X_{\mathrm{eq}})_{ji}.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $H_\circ(X_{\mathrm{eq}})$ is real symmetric with constant row sum $c^2$ (so $H_\circ \1 = c^2 \1$). Whenever $H_\circ(X_{\mathrm{eq}})$ is entrywise nonnegative—in particular, for every skew-orthogonal matrix $cS \in c\,\Ort(2m)\cap\so(2m)$ and every diagonal conjugate $D(cS)D^{-1}$—all eigenvalues of $H_\circ(X_{\mathrm{eq}})$ satisfy $|\lambda_k| \le c^2$.
+  \item Let $L_{X_{\mathrm{eq}}}(Y) := \off(X_{\mathrm{eq}} Y + Y X_{\mathrm{eq}})$ be the linearization of~\eqref{eq:pure-influence} at $X_{\mathrm{eq}}$ on $V$. For every eigenvector $v_k \perp \1$ of $H_\circ(X_{\mathrm{eq}})$ with $-c^2 < \lambda_k < c^2$ and $M_k := \diag(v_k)$, the vectors $e_k := M_k X_{\mathrm{eq}} + X_{\mathrm{eq}} M_k$ and $f_k := \frac{2}{\omega_k}\off(X_{\mathrm{eq}} M_k X_{\mathrm{eq}})$ are nonzero and span a $2$-dimensional $L_{X_{\mathrm{eq}}}$-invariant subspace with purely imaginary eigenvalues $\pm i\omega_k$, where
+  \begin{equation}\label{eq:hadamard-freqs}
+    \omega_k = \sqrt{2(c^2 - \lambda_k)}.
+  \end{equation}
+  \item At $A_0 := c X_{\mathrm{eq}}^{-1} = -c^{-1} X_{\mathrm{eq}}$, the Hamiltonian $H_{A_0}$ is strictly invariant under the global $S^1$ translation $\theta \mapsto \theta + s\1$ ($s \in \R$), so $I_0 := \frac{1}{2}\sum_{i=1}^{2m} \rho_i$ is an exact global first integral of~\eqref{eq:hamilton-ode}. Moreover,
+  \begin{equation}\label{eq:gamma0}
+    \gamma_0(t) := (-c t\,\1,\; c^{-1}\1) \in \Omega_{A_0}
+  \end{equation}
+  is an exact periodic orbit of~\eqref{eq:hamilton-ode} of period $T_0 = \pi/c$ on $(\R/\pi\Z)^{2m}\times\R_{>0}^{2m}$ (period $2\pi/c$ on $(\R/2\pi\Z)^{2m}\times\R_{>0}^{2m}$) that maps constantly to $\Phi_{A_0}(\gamma_0(t)) \equiv X_{\mathrm{eq}}$. When all nontrivial eigenvalues satisfy $\lambda_k < c^2$ ($1 \le k \le 2m-1$, excluding $\lambda_{2m} = c^2$ on $\1$), its transverse Floquet multipliers over time $T_0 = \pi/c$ on the $(4m-2)$-dimensional symplectic Poincar\'e section $\Sigma = \{\theta_{2m} \equiv 0 \pmod\pi\} \cap \{H_{A_0} = 2m\log c\}$ are precisely $e^{\pm i\pi\omega_k / c}$ ($1 \le k \le 2m-1$).
+\end{enumerate}
+\end{proposition}
+\ReaderInteractive{spectrum}
+
+\begin{proof}
+(1) Symmetry of $H_\circ$ is immediate from $(H_\circ)_{ij} = -(X_{\mathrm{eq}})_{ij}(X_{\mathrm{eq}})_{ji} = (H_\circ)_{ji}$. Its $i$-th row sum is $\sum_{j=1}^{2m} -(X_{\mathrm{eq}})_{ij}(X_{\mathrm{eq}})_{ji} = -(X_{\mathrm{eq}}^2)_{ii} = c^2$, so $H_\circ \1 = c^2 \1$. When all entries of $H_\circ$ are nonnegative, Gershgorin's circle theorem (or Perron--Frobenius) implies $|\lambda_k| \le c^2$ for every eigenvalue. For any $X_{\mathrm{eq}} = D(cS)D^{-1}$ with $S^T = -S$, $(H_\circ)_{ij} = c^2 S_{ij}^2 \ge 0$.
+
+(2) For any diagonal matrix $M = \diag(v)$, we have $e := M X_{\mathrm{eq}} + X_{\mathrm{eq}} M \in V$ (since $X_{\mathrm{eq}}$ has zero diagonal) and
+\[
+  L_{X_{\mathrm{eq}}}(e)
+  = \off(X_{\mathrm{eq}} M X_{\mathrm{eq}} + X_{\mathrm{eq}}^2 M + M X_{\mathrm{eq}}^2 + X_{\mathrm{eq}} M X_{\mathrm{eq}})
+  = 2\,\off(X_{\mathrm{eq}} M X_{\mathrm{eq}}),
+\]
+because $X_{\mathrm{eq}}^2 M + M X_{\mathrm{eq}}^2 = -2c^2 M$ is diagonal. Since $(X_{\mathrm{eq}} M X_{\mathrm{eq}})_{ii} = \sum_j (X_{\mathrm{eq}})_{ij} v_j (X_{\mathrm{eq}})_{ji} = -(H_\circ v)_i$, we have $\off(X_{\mathrm{eq}} M X_{\mathrm{eq}}) = X_{\mathrm{eq}} M X_{\mathrm{eq}} + \diag(H_\circ v)$. Applying $L_{X_{\mathrm{eq}}}$ a second time gives
+\begin{align*}
+  L_{X_{\mathrm{eq}}}^2(e)
+  &= 2\,\off\!\bigl(X_{\mathrm{eq}}^2 M X_{\mathrm{eq}} + X_{\mathrm{eq}} M X_{\mathrm{eq}}^2 + X_{\mathrm{eq}}\diag(H_\circ v) + \diag(H_\circ v)X_{\mathrm{eq}}\bigr) \\
+  &= 2\bigl(-c^2(M X_{\mathrm{eq}} + X_{\mathrm{eq}} M) + \diag(H_\circ v)X_{\mathrm{eq}} + X_{\mathrm{eq}}\diag(H_\circ v)\bigr).
+\end{align*}
+When $H_\circ v_k = \lambda_k v_k$, this simplifies to $L_{X_{\mathrm{eq}}}^2(e_k) = -2(c^2 - \lambda_k) e_k = -\omega_k^2 e_k$. To see that $e_k \ne 0$ whenever $\lambda_k > -c^2$, note that if $e_k = 0$ then $X_{\mathrm{eq}} M_k = -M_k X_{\mathrm{eq}}$, so $X_{\mathrm{eq}} M_k X_{\mathrm{eq}} = -M_k X_{\mathrm{eq}}^2 = c^2 M_k$, whose diagonal gives $-(H_\circ v_k)_i = c^2 (v_k)_i$, i.e.\ $\lambda_k = -c^2$. Thus $-c^2 < \lambda_k < c^2$ guarantees $e_k \ne 0$, and since $L_{X_{\mathrm{eq}}}(e_k) = \omega_k f_k$ and $L_{X_{\mathrm{eq}}}(f_k) = -\omega_k e_k$ with $\omega_k > 0$, $\operatorname{span}\{e_k, f_k\}$ is $2$-dimensional with eigenvalues $\pm i\omega_k$.
+
+(3) Write $S := c^{-1} X_{\mathrm{eq}}$, so $S^2 = -I_{2m}$ and $A_0 = -S = S^{-1}$. For any $\theta \in (\R/2\pi\Z)^{2m}$ and $s \in \R$, the trigonometric addition identities give
+\[
+  C(\theta + s\1)(-S) + S(\theta + s\1)
+  = \bigl(C(\theta)(-S) + S(\theta)\bigr)\bigl(\cos(s) I_{2m} + \sin(s) S\bigr).
+\]
+Since $S^2 = -I_{2m}$, the eigenvalues of $\cos(s)I_{2m} + \sin(s)S$ occur in conjugate pairs $e^{\pm is}$ ($m$ pairs), so $\det(\cos(s)I_{2m} + \sin(s)S) = 1$ identically. Hence $H_{A_0}(\theta + s\1, \rho) = H_{A_0}(\theta, \rho)$ for all $s \in \R$, and Noether's theorem gives $\frac{d}{dt}\bigl(\frac{1}{2}\sum_{i=1}^{2m}\rho_i\bigr) = -\frac{1}{2}\frac{d}{ds}\big|_{s=0} H_{A_0}(\theta + s\1, \rho) = 0$.
+
+Along $\theta = s\1$, $M(s\1) = -\cos(s)S + \sin(s)I_{2m}$ has exact inverse $M(s\1)^{-1} = \cos(s)S + \sin(s)I_{2m}$. Consequently, the product $(-S(s\1)A_0 + C(s\1))M(s\1)^{-1}$ equals $(\sin(s)S + \cos(s)I_{2m})(\cos(s)S + \sin(s)I_{2m})$, which has zero diagonal (as $S$ has zero diagonal and $S^2 + I_{2m} = 0$). Thus~\eqref{eq:hamilton-ode} reduces along $\gamma_0(t) = (-ct\1, c^{-1}\1)$ to $\dot\theta_i = -c$ and $\dot\rho_i = 0$, with $\Phi_{A_0}(\gamma_0(t)) = c\,\off(\cos(-ct) S)/\cos(-ct) = c S = X_{\mathrm{eq}}$ for $\cos(ct) \ne 0$ and hence for all $t$ by continuity. Linearizing~\eqref{eq:hamilton-ode} around $\gamma_0$ in transverse perturbations $(\delta\theta, \delta\rho) \perp \1$ yields $\delta\dot\theta = c^2\delta\rho$ and $\delta\dot\rho = -2(I_{2m} - c^{-2}H_\circ)\delta\theta$, i.e.\ $\delta\ddot\theta = -2(c^2 I_{2m} - H_\circ)\delta\theta$, whose eigenfrequencies are $\omega_k = \sqrt{2(c^2 - \lambda_k)}$ and whose time-$T_0$ Floquet multipliers on $\Sigma$ are $e^{\pm i\omega_k T_0} = e^{\pm i\pi\omega_k/c}$.
+\end{proof}
+
+\begin{remark}[Hyperbolic non-skew equilibria and degenerate bipartite equilibria]\label{rem:hyperbolic-and-bipartite}
+Both hypotheses in Proposition~\ref{prop:hadamard-spectrum}(1)--(2) are sharp. For general non-skew $X_{\mathrm{eq}} \in \mathcal{E}_{2m}$ without $H_\circ \ge 0$, eigenvalues $\lambda_k > c^2$ occur and produce real hyperbolic eigenvalues of $L_{X_{\mathrm{eq}}}$: for example, at $n=4$ with $B = \bigl(\begin{smallmatrix}1 & 1\\ 1 & 2\end{smallmatrix}\bigr)$, the matrix $X_{\mathrm{eq}} = \bigl(\begin{smallmatrix}0 & B\\ -B^{-1} & 0\end{smallmatrix}\bigr) \in \mathcal{E}_4$ ($c=1$) has $H_\circ$ eigenvalues $\{-3,-1,1,3\}$ and $L_{X_{\mathrm{eq}}}$ has real eigenvalues $\pm 2$. Likewise, at the bipartite skew-orthogonal matrix $X_{\mathrm{eq}} = \bigl(\begin{smallmatrix}0 & I_2\\ -I_2 & 0\end{smallmatrix}\bigr) \in \mathcal{E}_4$, the eigenvector $v_k = (1,1,-1,-1)^T$ has $\lambda_k = -1 = -c^2$ and $e_k = 0$.
+\end{remark}
+
+To our knowledge, the family of $\binom{2m}{m}$ bipartition determinant invariants and the generalized Hadamard spectrum on $\mathcal{E}_{2m}$ have not previously been established for $\dot X = \off(X^2)$.
+
+\begin{example}[Model case $n = 4$ and the Pythagorean witness]\label{ex:n4-model}
+\uses{prop:hadamard-spectrum,eq:hadamard-freqs}
+For $n = 4$, every $S_4 \in \Ort(4) \cap \so(4)$ in the positive-Pfaffian component takes the quaternion-circulant form
+\begin{equation}\label{eq:S4-model}
+  S_4(a,b,c_0) = \begin{pmatrix}
+    0 & a & b & c_0 \\
+    -a & 0 & c_0 & -b \\
+    -b & -c_0 & 0 & a \\
+    -c_0 & b & -a & 0
+  \end{pmatrix}, \qquad a^2 + b^2 + c_0^2 = 1
+\end{equation}
+(the opposite-Pfaffian component is obtained by conjugating with $\diag(1,1,1,-1)$). The Hadamard matrix $H_\circ = S_4^{\circ 2}$ is a Klein-four circulant with eigenvalues $1$, $2a^2-1$, $2b^2-1$, and $2c_0^2-1$, so Proposition~\ref{prop:hadamard-spectrum} gives the closed-form transverse frequencies
+\[
+  \omega_1 = 2\sqrt{b^2+c_0^2}, \qquad \omega_2 = 2\sqrt{a^2+c_0^2}, \qquad \omega_3 = 2\sqrt{a^2+b^2}.
+\]
+Choosing the rational point $(a,b,c_0) = (\frac{2}{7}, \frac{3}{7}, \frac{6}{7})$ on $S^2$ arising from the Pythagorean quadruple $(2,3,6,7)$ ($2^2 + 3^2 + 6^2 = 7^2$) produces the explicit witness
+\[
+  (\omega_1, \omega_2, \omega_3) = \Bigl(\frac{6\sqrt{5}}{7},\; \frac{4\sqrt{10}}{7},\; \frac{2\sqrt{13}}{7}\Bigr) \approx (1.916630,\; 1.807016,\; 1.030158),
+\]
+which is free of all Poincar\'e resonances of order $1 \le |k|_1 \le 4$ ($\min\operatorname{dist}((k\cdot\omega)/2, \Z) = 0.011528$) and serves as our $4$-DOF building block in Proposition~\ref{prop:building-blocks}.
+\end{example}
+
+\section{Zariski-Open Full Rank of the Foliation Map}\label{sec:zariski}
+\ReaderFocus{lem:zariski-full-rank}
+
+To transfer a positive-$2n$-dimensional Cantor set of KAM tori on each leaf $\Omega_A$ to a set of strictly positive $N$-dimensional Lebesgue measure in $V \cong \R^{n(n-1)}$, we must show that $\Phi_A$ is a local immersion (rank $2n$) on a dense open set of parameters $A$ and phase points $(\theta,\rho)$.
+
+\begin{lemma}[Zariski-Open Full Rank]\label{lem:zariski-full-rank}
+\uses{thm:global-hamiltonian-foliation,eq:phi-map}
+For every integer $n \ge 6$, the partial differential $D_{(\theta,\rho)}\Phi_A$ has full rank $2n$ on a Zariski-open dense subset of
+$\{(A,\theta,\rho) \in \GL_n(\R)\times (\R/2\pi\Z)^n\times \R_{>0}^n : (\theta,\rho) \in \Omega_A\}$.
+\end{lemma}
+\ReaderInteractive{zariski}
+
+\begin{proof}
+On the dense open chart $\Omega_A^\circ = \{\cos\theta_i \ne 0\ \forall i\}$ with $q_i = \tan\theta_i$, scaling row $(i,j)$ of $D_{(\theta,\rho)}\Phi_A$ by $\sqrt{\rho_i\rho_j}\cos\theta_i\cos\theta_j$ and column $\partial_{\rho_k}$ by $\rho_k$ removes all dependence on $\rho \in \R_{>0}^n$ and $\sec\theta_i$ (using $\partial_{\theta_k} = (1+q_k^2)\partial_{q_k}$ and $\partial_{\theta_k}\sec\theta_i = \delta_{ik}q_k\sec\theta_i$), leaving entries rational in $(A, q) \in \R^{n^2}\times\R^n$ with denominator dividing $(\det(A+\diag(q)))^2$. Clearing denominators in the $2n\times 2n$ minors and multiplying by a suitable power of $\prod_{i=1}^n \cos\theta_i$ yields polynomials in $(A, \cos\theta, \sin\theta)$ whose nonvanishing locus is Zariski-open in $\{(A,\theta,\rho)\in\GL_n(\R)\times(S^1)^n\times\R_{>0}^n : (\theta,\rho)\in\Omega_A\}$ and lies inside $\Omega_A^\circ$. Exhibiting a single invertible $X \in V \cap \GL_n(\R)$ at which $D_{(\theta,\rho)}\Phi_{X^{-1}}(0,\1)$ has rank $2n$ therefore proves that at least one such polynomial is not identically zero on the irreducible algebraic variety $\R^{n^2} \times \{(c,s)\in\R^{2n}: c_i^2+s_i^2=1\}$. Because both connected components $\GL_n^\pm(\R)$ are Zariski-dense in $\R^{n^2}$ and every nonempty open subset of $(S^1)^n$ is Zariski-dense in $\{(c,s): c_i^2+s_i^2=1\}$, its nonvanishing locus is Euclidean-dense in every connected component of $\{(A,\theta,\rho) : (\theta,\rho)\in\Omega_A\}$ (including both connected components of $\GL_n(\R)$).
+
+For any $X \in V \cap \GL_n(\R)$ and $A = X^{-1}$, differentiating~\eqref{eq:phi-map} at $(\theta,\rho) = (0,\1)$ with $E_{kk}$ the $k$-th diagonal matrix unit yields
+\begin{equation}\label{eq:dphi-cols}
+\begin{aligned}
+  \frac{\partial \Phi_A}{\partial \rho_k}(0,\1) &= -\frac{1}{2}\,\off(E_{kk} X + X E_{kk}) =: -\frac{1}{2} V_k(X), \\
+  \frac{\partial \Phi_A}{\partial \theta_k}(0,\1) &= -\off(X E_{kk} X) =: -W_k(X).
+\end{aligned}
+\end{equation}
+Let $C_n$ be the $n\times n$ cyclic shift matrix with $(C_n)_{i, i+1} = 1$ (indices modulo $n$) and all other entries zero, and fix any $\alpha \ne 0$. Set
+\begin{equation}\label{eq:zariski-witness}
+  X := C_n + \alpha E_{1,5} \in V.
+\end{equation}
+Since $n \ge 6$, the chord $(1,5)$ is strictly off-diagonal and distinct from all cyclic edges $(k, k+1)$. Expanding $\det(C_n + \alpha E_{1,5})$ along row $1$ shows that the complementary $(1,5)$-minor has an identically zero fourth row (because row $4$ of $C_n$ has its sole nonzero entry in column $5$), so $\det(X) = \det(C_n) = (-1)^{n-1} \ne 0$; hence $X \in V \cap \GL_n(\R)$.
+
+Suppose $\sum_{k=1}^n a_k V_k(X) + \sum_{k=1}^n b_k W_k(X) = 0$ for scalars $a_k, b_k \in \R$. We evaluate three disjoint sets of matrix entries (indices modulo $n$):
+\begin{enumerate}
+  \item \emph{Distance-$2$ entries $(k-1, k+1)$ ($1 \le k \le n$):} Because $n \ge 6$, $(k-1, k+1)$ is neither a cyclic edge $(i, i+1)$ nor the chord $(1,5)$, so every $V_j(X)$ vanishes at $(k-1, k+1)$. In $W_j(X) = \off(X E_{jj} X)$, the entry $(k-1, k+1)$ equals $X_{k-1,j} X_{j,k+1}$, which is $1$ for $j = k$ and $0$ for all $j \ne k$ (since $X_{k-1,j} \ne 0$ forces $j = k$ or $(k-1,j)=(1,5)$, and $X_{5,k+1} \ne 0$ only for $k+1 = 6$, i.e.\ $k=5$, where $k-1 = 4 \ne 1$). Hence $b_k = 0$ for all $1 \le k \le n$.
+  \item \emph{Cyclic edges $(k, k+1)$ ($1 \le k \le n$):} With all $b_k = 0$, the remaining sum $\sum_{j=1}^n a_j V_j(X)$ has $(k, k+1)$-entry $(a_k + a_{k+1}) X_{k, k+1} = a_k + a_{k+1} = 0$. Therefore $a_k = (-1)^{k-1} a_1$ for all $1 \le k \le n$.
+  \item \emph{Chord entry $(1,5)$:} The $(1,5)$-entry of $\sum_{j=1}^n a_j V_j(X)$ is $\alpha(a_1 + a_5) = \alpha(a_1 + (-1)^4 a_1) = 2\alpha a_1 = 0$. Since $\alpha \ne 0$, this forces $a_1 = 0$, and hence $a_k = 0$ for all $k$.
+\end{enumerate}
+Thus the $2n$ columns~\eqref{eq:dphi-cols} are linearly independent at $X = C_n + \alpha E_{1,5}$, completing the proof.
+\end{proof}
+
+\ReaderFigure{Directed graph of the Zariski full-rank witness drawn for n = 6. Solid cycle arrows enforce alternating momentum coefficients; dashed two-step paths isolate each angular coefficient to zero; the bold dotted chord from vertex 1 to vertex 5 breaks the alternating sign chain and forces all 2n coefficients to vanish.}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  v/.style={circle, draw=black, fill=white, inner sep=1.8pt, minimum size=18pt, font=\small}
+]
+  \def\R{2.1}
+  \foreach \k/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+    \node[v] (n\k) at (\ang:\R) {$\k$};
+  }
+  % Solid cyclic edges (k, k+1)
+  \foreach \i/\j in {1/2, 2/3, 3/4, 4/5, 5/6, 6/1} {
+    \draw[->, thick] (n\i) to[bend left=14] (n\j);
+  }
+  % One illustrative dashed two-step entry (k-1, k+1) = (6,2)
+  \draw[->, dashed, line width=0.8pt] (n6) to[bend left=10] node[above, font=\scriptsize] {$(6,2)$ isolates $b_1$} (n2);
+  % Bold dotted chord (1,5)
+  \draw[->, line width=1.4pt, densely dotted] (n1) to[bend right=12] node[left, font=\scriptsize, xshift=-2pt] {$\alpha E_{1,5}$: $a_1+a_5=2a_1=0$} (n5);
+
+  % Legend box on the right
+  \node[align=left, font=\footnotesize, anchor=west] at (2.7, 0.2) {
+    \textbf{Three-step elimination ($n \ge 6$):}\\[4pt]
+    \tikz[baseline=-0.5ex]{\draw[->, dashed, line width=0.8pt] (0,0)--(0.55,0);} \; $(k{-}1, k{+}1) \implies b_k = 0$\\[3pt]
+    \tikz[baseline=-0.5ex]{\draw[->, thick] (0,0)--(0.55,0);} \; $(k, k{+}1) \implies a_k = (-1)^{k-1}a_1$\\[3pt]
+    \tikz[baseline=-0.5ex]{\draw[->, line width=1.4pt, densely dotted] (0,0)--(0.55,0);} \; $(1,5) \implies 2\alpha a_1 = 0 \implies a_k = 0$
+  };
+\end{tikzpicture}
+\caption{Incidence structure of the invertible witness $X = C_n + \alpha E_{1,5}$ in Lemma~\ref{lem:zariski-full-rank} (illustrated at $n=6$). The three disjoint entry classes separate the $2n$ columns of $D_{(\theta,\rho)}\Phi_A(0,\1)$ for every $n \ge 6$.}
+\label{fig:zariski-witness}
+\end{figure}
+
+\begin{remark}[Sharpness at $n = 4$]\label{rem:n4-rank}
+The hypothesis $n \ge 6$ in Lemma~\ref{lem:zariski-full-rank} is sharp for even $n$: at $n = 4$, $\rk(D_{(\theta,\rho)}\Phi_A) \le 7 = 2n - 1$ identically on $\Omega_A$ (confirmed numerically in \texttt{verification/verify.py}, Part~5). Indeed, the six $2\times 2$ bipartition determinants $G : V \to \R^6$ on $V \cong \R^{12}$ have generic Jacobian rank $6$ (so $\{\rk DG = 6\}$ is Zariski-open and dense in $V$). Since $A \mapsto \Phi_A(0,\1) = \off(A^{-1})$ is a submersion onto an open dense subset of $V$, the preimage of $\{\rk DG = 6\}$ under $(A,\theta,\rho) \mapsto \Phi_A(\theta,\rho)$ is dense in $\{(A,\theta,\rho) : (\theta,\rho)\in\Omega_A\}$. By Proposition~\ref{prop:jacobi-determinants}, $\Phi_A$ sends $\Omega_A$ into the preimage of the $1$-dimensional line $\R\cdot(\det(A_{J^c I^c}))_{I\sqcup J}$, which has codimension $5$ (dimension $7$) wherever $\rk DG = 6$; hence all $8\times 8$ minors of $D_{(\theta,\rho)}\Phi_A$ vanish on a dense open set and therefore identically by continuity. For $n = 4$, the positive-$12$-dimensional measure refutation of Conjecture~1(i) is established directly on the $6$-dimensional reduced determinant level sets $\mathcal{M}_c$ in~\cite{RuddAsymmetric2026}.
+\end{remark}
+
+\section{Positive-Measure Quasi-Periodicity for Every Even \texorpdfstring{$n \ge 4$}{n >= 4}}\label{sec:kam}
+\ReaderPartOf{thm:all-even-n-refutation}
+\ReaderFocus{thm:all-even-n-refutation}
+\ReaderCites{Kolmogorov1954,Arnold1963,Poschel1982,Poschel2001}
+
+We now assemble the proof of Theorem~\ref{thm:all-even-n-refutation}. First we express the $2m\times 2m$ Kolmogorov Hessian determinant of the truncated Birkhoff normal form $\bar H_{S^{-1}}$ around $\gamma_0$ in terms of both the fixed-$I_0$ canonical twist matrix $B^{\mathrm{can}}$ and the isoenergetic twist matrix $B_{H=0}$.
+
+\begin{lemma}[Kolmogorov Hessian via Euler Log-Homogeneity]\label{lem:kolmogorov-schur}
+\uses{prop:euler-homogeneity,prop:hadamard-spectrum,eq:euler-identities}
+Let $n = 2m \ge 4$ be even and let $S \in \Ort(2m) \cap \so(2m)$ ($c=1$) have transverse frequencies $\omega = (\omega_1,\dots,\omega_{2m-1})$ free of all Poincar\'e resonances of order $1 \le |k|_1 \le 4$:
+\begin{equation}\label{eq:non-resonance}
+  \frac{k \cdot \omega}{2} \notin \Z \qquad \text{for all } k \in \Z^{2m-1} \text{ with } 1 \le |k|_1 \le 4.
+\end{equation}
+Using the exact global $S^1$ symmetry $\theta \mapsto \theta + s\1$ of $H_{S^{-1}}$ (Proposition~\ref{prop:hadamard-spectrum}(3)), let $I_0 = \frac{1}{2}\sum_{i=1}^n \rho_i$ be the exact longitudinal action (equal to $n/2$ on $\gamma_0$) and let $(I, \varphi) \in \R_{\ge 0}^{2m-1} \times \T^{2m-1}$ be canonical fourth-order Birkhoff normal form coordinates for the reduced autonomous $(2m-1)$-DOF Hamiltonian, so that
+\begin{equation}\label{eq:bnf-H}
+  H_{S^{-1}}(I_0, I, \varphi) = \bar H_{S^{-1}}(I_0, I) + R_5(I_0, I, \varphi),
+\end{equation}
+where $R_5 = O(|I|^{5/2})$ is independent of $\hat\varphi_0$ and the truncated integrable normal form is
+\begin{equation}\label{eq:bnf-trunc}
+  \bar H_{S^{-1}}(I_0, I) := -n\log\frac{2 I_0}{n} + \frac{n}{2 I_0}\,\omega \cdot I + \frac{1}{2}\Bigl(\frac{n}{2 I_0}\Bigr)^2 I^T B^{\mathrm{can}} I,
+\end{equation}
+with $B^{\mathrm{can}} = (B^{\mathrm{can}})^T \in \R^{(2m-1)\times(2m-1)}$ the symmetric canonical twist matrix at fixed $I_0 = n/2$. Define the isoenergetic twist matrix $B_{H=0} := B^{\mathrm{can}} - \frac{1}{n}\omega\omega^T$ (the frequency derivative $\partial\Omega/\partial I$ restricted to the zero-energy shell $\{\bar H_{S^{-1}} = 0\}$). Then at $(I_0, I) = (n/2, 0)$,
+\begin{equation}\label{eq:kolmogorov-det}
+  \det\bigl(D^2 \bar H_{S^{-1}}(n/2, 0)\bigr)
+  = \frac{4}{n}\det\bigl(B_{H=0}\bigr)
+  = \frac{4}{n^2}\det\bigl(B^{\mathrm{can}}\bigr)\,\Bigl(n - \omega^T (B^{\mathrm{can}})^{-1}\omega\Bigr),
+\end{equation}
+where the second equality holds whenever $\det(B^{\mathrm{can}}) \ne 0$.
+\end{lemma}
+
+\begin{proof}
+Note first that~\eqref{eq:non-resonance} automatically implies $-1 < \lambda_k < 1$, pairwise distinct $\omega_k > 0$, and $k\cdot\omega \ne 0$ for $1 \le |k|_1 \le 4$. Because $H_{S^{-1}}$ is strictly invariant under $\theta \mapsto \theta + s\1$ (Proposition~\ref{prop:hadamard-spectrum}(3)), on the tubular neighborhood $\{[\theta]\in(\R/\pi\Z)^n : |\theta_i - \theta_n| < \pi/2\}$ of $\gamma_0$ the map $[\theta] \mapsto (\tilde\varphi_0, \psi) \in (\R/2\pi\Z) \times (-\pi/2,\pi/2)^{n-1}$ given by $\tilde\varphi_0 := \frac{2}{n}\sum_{i=1}^n \theta_i$ and $\psi_i := \theta_i - \theta_n$ ($1 \le i \le n-1$) is well-defined and real-analytic; setting $I_0 := \frac{1}{2}\sum_{i=1}^n \rho_i$ and $\eta_i := \rho_i - \frac{2}{n}I_0$ ($1 \le i \le n-1$) gives $\sum_{i=1}^n \rho_i\, d\theta_i = I_0\, d\tilde\varphi_0 + \sum_{i=1}^{n-1}\eta_i\, d\psi_i$ identically, and $H_{S^{-1}}$ is independent of $\tilde\varphi_0$. Writing $\tilde\eta := \frac{n}{2I_0}\eta$, Euler log-homogeneity~\eqref{eq:euler-rho} gives $H_{S^{-1}} = -n\log\frac{2I_0}{n} + H_{\mathrm{red}}(\psi, \tilde\eta)$, where $H_{\mathrm{red}}$ is the autonomous $(2m-1)$-DOF slice Hamiltonian at $I_0 = n/2$. By~\eqref{eq:non-resonance}, there exists a real-analytic canonical fourth-order Birkhoff transformation on a contractible ball in transverse coordinates $(\psi, \tilde\eta) \mapsto (\tilde x, \tilde y)$ (restricting $I_0$ and $(\tilde x,\tilde y)$ so that $\rho_i > 0$), with $\tilde I_j = \frac{1}{2}(\tilde x_j^2 + \tilde y_j^2)$ and $\sum_{j=1}^{n-1}\tilde I_j\, d\varphi_j = \frac{1}{2}\sum_{j=1}^{n-1}(\tilde x_j\, d\tilde y_j - \tilde y_j\, d\tilde x_j)$ smooth across $\tilde I_j = 0$, satisfying $\sum_{i=1}^{n-1}\tilde\eta_i\, d\psi_i = \sum_{j=1}^{n-1}\tilde I_j\, d\varphi_j + dG(\tilde x, \tilde y)$ for a single-valued real-analytic function $G$, and putting $H_{\mathrm{red}} = \omega\cdot\tilde I + \frac{1}{2}\tilde I^T B^{\mathrm{can}}\tilde I + O(|\tilde I|^{5/2})$. Setting $I_j := \frac{2I_0}{n}\tilde I_j$ and $\hat\varphi_0 := \tilde\varphi_0 + \frac{2}{n}G(\tilde x, \tilde y)$ yields the exact identity
+\[
+  \sum_{i=1}^n \rho_i\, d\theta_i
+  = I_0\, d\tilde\varphi_0 + \frac{2I_0}{n}\Bigl(\sum_{j=1}^{n-1}\tilde I_j\, d\varphi_j + dG(\tilde x,\tilde y)\Bigr)
+  = I_0\, d\hat\varphi_0 + \sum_{j=1}^{n-1} I_j\, d\varphi_j,
+\]
+proving global canonicity of $(I_0, I, \hat\varphi_0, \varphi)$ on the tubular neighborhood and yielding~\eqref{eq:bnf-H}--\eqref{eq:bnf-trunc} with $R_5 = O(|I|^{5/2})$ as $|I| \to 0$ uniformly on compact subsets of $I_0 > 0$, independent of $\hat\varphi_0$.
+
+Differentiating~\eqref{eq:bnf-trunc} twice at $(I_0, I) = (n/2, 0)$ yields the block Hessian
+\[
+  D^2 \bar H_{S^{-1}}\!\Bigl(\frac{n}{2}, 0\Bigr) = \begin{pmatrix}
+    \dfrac{4}{n} & -\dfrac{2}{n}\omega^T \\[8pt]
+    -\dfrac{2}{n}\omega & B^{\mathrm{can}}
+  \end{pmatrix}.
+\]
+Taking the Schur complement with respect to the top-left entry $\frac{4}{n}$ gives
+\[
+  \det\bigl(D^2 \bar H_{S^{-1}}(n/2, 0)\bigr)
+  = \frac{4}{n}\det\!\Bigl(B^{\mathrm{can}} - \frac{1}{n}\omega\omega^T\Bigr)
+  = \frac{4}{n}\det(B_{H=0}).
+\]
+When $\det(B^{\mathrm{can}}) \ne 0$, taking the Schur complement with respect to $B^{\mathrm{can}}$ gives $\det(B^{\mathrm{can}})(\frac{4}{n} - \frac{4}{n^2}\omega^T(B^{\mathrm{can}})^{-1}\omega) = \frac{4}{n^2}\det(B^{\mathrm{can}})(n - \omega^T(B^{\mathrm{can}})^{-1}\omega)$. Finally, along $\{\bar H_{S^{-1}} = 0\}$ with $u := \frac{n}{2I_0}$, equation~\eqref{eq:bnf-trunc} gives $0 = n\log u + u\,\omega\cdot I + O(|I|^2)$, so $u = 1 - \frac{1}{n}\omega\cdot I + O(|I|^2)$ and hence the transverse frequencies along $\{\bar H_{S^{-1}} = 0\}$ satisfy $\partial\bar H_{S^{-1}}/\partial I = u\omega + u^2 B^{\mathrm{can}} I = \omega + (B^{\mathrm{can}} - \frac{1}{n}\omega\omega^T)I + O(|I|^2) = \omega + B_{H=0}I + O(|I|^2)$.
+\end{proof}
+
+\begin{lemma}[Ambient Normal-Form Bridge]\label{lem:ambient-bnf-bridge}
+\uses{prop:hadamard-spectrum,lem:kolmogorov-schur}
+Under the hypotheses of Lemma~\ref{lem:kolmogorov-schur}, let $S \in \Ort(2m)\cap\so(2m)$ with orthonormal eigenvectors $v_1,\dots,v_{2m-1} \perp \1$ of $H_\circ = S^{\circ 2}$, and let $z_k := e_k - i f_k \in V_\C$ ($1 \le k \le 2m-1$) be the complex eigenvectors of $L_S$ with eigenvalues $+i\omega_k$ from Proposition~\ref{prop:hadamard-spectrum}(2) (with $z_{k+2m-1} := \bar z_k$). Then:
+\begin{enumerate}
+  \item $\Phi_{S^{-1}}$ is strictly $S^1$-invariant: $\Phi_{S^{-1}}(\theta + s\1, \rho) \equiv \Phi_{S^{-1}}(\theta, \rho)$ on $\Omega_{S^{-1}}$. Hence locally near $S$, the image $\mathcal{N}_S := \Phi_{S^{-1}}(\{H_{S^{-1}} = 0\})$ is a smooth flow-invariant $(4m-2)$-dimensional center manifold of~\eqref{eq:pure-influence} at $S$, parameterized locally by $\{\sum\theta_i = 0\} \cap \{H_{S^{-1}} = 0\}$.
+  \item $L_S$ is skew-symmetric with respect to the Hermitian Frobenius inner product $\langle U, W\rangle_F := \tr(U^* W)$ on $V_\C$, so the vectors $z_1,\dots,z_{4m-2}$ are pairwise orthogonal and $P_c(Y) := \sum_{a=1}^{4m-2} P_c(Y)_a z_a$ with coordinates $P_c(Y)_a := \langle z_a, Y\rangle_F / \|z_a\|_F^2$ is the exact spectral projection onto $\bigoplus_a \C z_a$ along $\bigoplus_{\mu \ne \pm i\omega_k} E_\mu$.
+  \item Writing $\theta = \sum_{k=1}^{2m-1}\frac{2i}{\omega_k}(\zeta_k - \bar\zeta_k)v_k$ and $\rho - \1 = \delta r + c_\parallel(\zeta)\1$ with $\delta r := -2\sum_{k=1}^{2m-1}(\zeta_k + \bar\zeta_k)v_k$ on $\{H_{S^{-1}} = 0\}$, the constraint $H_{S^{-1}} = 0$ fixes $c_\parallel(\zeta) = \frac{1}{n}(\frac{1}{2}\delta r^T \delta r + \theta^T(I - H_\circ)\theta) + O(|\zeta|^3)$. Expanding $\Phi_{S^{-1}}(\theta,\rho) = S + \sum_a \zeta_a z_a + \sum_{p,q} X^{(2)}_{pq}\zeta_p\zeta_q + O(|\zeta|^3)$ yields $H_\perp(\zeta,\zeta) := (I - P_c)\sum_{p,q} X^{(2)}_{pq}\zeta_p\zeta_q$, where the quadratic jet $X^{(2)}$ is the degree-$2$ part of $(\rho_i\rho_j)^{-1/2} Q(\theta)_{ij}$ with $Q(\theta) = S - S D_\theta S + S D_\theta S D_\theta S + \frac{1}{2}(S D_\theta^2 + D_\theta^2 S) + O(|\theta|^3)$ and $(\rho_i\rho_j)^{-1/2} = 1 - \frac{1}{2}(\delta r_i + \delta r_j) + \frac{3}{8}(\delta r_i^2 + \delta r_j^2) + \frac{1}{4}\delta r_i\delta r_j - c_\parallel + O(|\zeta|^3)$. Reparameterizing $\mathcal{N}_S$ as a graph over $\tilde\zeta := P_c(X - S) = \zeta + O(|\zeta|^2)$ and eliminating the quadratic term $F_2(\tilde\zeta) := P_c Q(\sum\tilde\zeta_a z_a, \sum\tilde\zeta_b z_b)$ (where $Q(U,W) := \frac{1}{2}\off(UW + WU)$) via $\tilde\zeta = w + h_2(w)$ with $h_2[p,q,a] = F_2[p,q,a]/(\lambda_p + \lambda_q - \lambda_a)$ puts the flow on $\mathcal{N}_S$ into the third-order Poincar\'e--Dulac normal form $\dot w_j = i\omega_j w_j + \sum_{k=1}^{2m-1} (i\beta_{jk})|w_k|^2 w_j + O(|w|^4)$.
+  \item The canonical transverse actions satisfy $I_k = \frac{8}{\omega_k}|w_k|^2 + O(|w|^3)$, and the isoenergetic twist matrix $B_{H=0}$ of Lemma~\ref{lem:kolmogorov-schur} is given identically by $(B_{H=0})_{jk} = \frac{\omega_k}{8}\beta_{jk}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) From $M(\theta + s\1) = M(\theta)(\cos s\, I + \sin s\, S)$ (Proposition~\ref{prop:hadamard-spectrum}(3)), we have $M(\theta + s\1)^{-1} = (\cos s\, I - \sin s\, S)M(\theta)^{-1}$. Dividing the $(i,j)$-entry ($i \ne j$) by $\cos(\theta_i + s)$ and using the identity $\cos\theta_i(A M(\theta)^{-1})_{ij} = -\sin\theta_i(M(\theta)^{-1})_{ij}$ (with $A = -S$) yields
+\[
+  \frac{\bigl(M(\theta+s\1)^{-1}\bigr)_{ij}}{\cos(\theta_i+s)}
+  = \frac{\cos s\,(M(\theta)^{-1})_{ij} + \sin s\,(A M(\theta)^{-1})_{ij}}{\cos\theta_i\cos s - \sin\theta_i\sin s}
+  = \frac{(M(\theta)^{-1})_{ij}}{\cos\theta_i},
+\]
+proving $\Phi_{S^{-1}}(\theta + s\1, \rho) \equiv \Phi_{S^{-1}}(\theta,\rho)$ on $\Omega_{S^{-1}}^\circ$ and hence on $\Omega_{S^{-1}}$ by continuity.
+
+(2) Since $S^T = -S$, for all $U, W \in V_\C$ we have $\langle U, L_S(W)\rangle_F = \tr(U^*(SW + WS)) = -\tr((US + SU)^* W) = -\langle L_S(U), W\rangle_F$, so $L_S$ is skew-Hermitian and its eigenspaces for distinct eigenvalues $\pm i\omega_k$ are pairwise orthogonal.
+
+(3)--(4) Expanding $H_{S^{-1}}(\theta,\1+\delta r+c_\parallel\1) = -\sum\log(1+\delta r_i+c_\parallel) - 2\log|\det(-C(\theta)S+S(\theta))| = 0$ to second order gives $-n c_\parallel + \frac{1}{2}\delta r^T\delta r + \theta^T(I-H_\circ)\theta = O(|\zeta|^3)$, fixing $c_\parallel$, while expanding $\sec\theta_i((-C(\theta)S+S(\theta))^{-1})_{ij}\sec\theta_j$ to second order gives $Q(\theta)$ and hence $X^{(2)}_{pq}$. Passing to the graph coordinate $\tilde\zeta := P_c(X - S) = \zeta + O(|\zeta|^2)$ satisfies $P_c(X - S - \tilde\xi) \equiv 0$ (where $\tilde\xi := \sum_a \tilde\zeta_a z_a$), so $X = S + \tilde\xi + H_\perp(\tilde\zeta,\tilde\zeta) + O(|\tilde\zeta|^3)$ has no $P_c$-component in its higher-order terms; substituting into~\eqref{eq:pure-influence} and applying $P_c$ gives $\dot{\tilde\zeta} = \Lambda\tilde\zeta + F_2(\tilde\zeta) + 2P_c Q(\tilde\xi, H_\perp(\tilde\zeta,\tilde\zeta)) + O(|\tilde\zeta|^4)$. Substituting $\tilde\zeta = w + h_2(w)$ eliminates $F_2$ and produces the cubic resonant term $DF_2(w)[h_2(w)] + 2P_c Q(\xi, H_\perp(w,w))$ (since $\dot w = \Lambda w + O(|w|^3)$, $Dh_2(w)[\dot w]$ contributes no cubic term). On $\{H_{S^{-1}} = 0\}$, $I_k = \frac{2I_0}{n}\tilde I_k = \tilde I_k(1 + O(|I|))$, and at linear order $\delta\theta_k = \frac{2i}{\omega_k}(\zeta_k - \bar\zeta_k)$, $\delta\rho_k = -2(\zeta_k + \bar\zeta_k)$ satisfy $I_k = \frac{1}{2\omega_k}((\delta\rho_k)^2 + \omega_k^2(\delta\theta_k)^2) + O(|\zeta|^3) = \frac{8}{\omega_k}|w_k|^2 + O(|w|^3)$. Defining complex canonical normal-form variables $u_j := -\sqrt{\frac{\omega_j}{8}I_j}\,e^{i\varphi_j} = \tilde\zeta_j + O(|\tilde\zeta|^2)$ transforms the flow on $\{H_{S^{-1}} = 0\}$ to $\dot u_j = i\omega_j u_j + i\sum_k \frac{8}{\omega_k}(B_{H=0})_{jk}|u_k|^2 u_j + O(|u|^4)$. Because $k\cdot\omega \ne 0$ for all $1 \le |k|_1 \le 4$, the third-order Poincar\'e--Dulac normal form is unique up to diagonal phase rotations, forcing $(B_{H=0})_{jk} = \frac{\omega_k}{8}\beta_{jk}$ identically.
+\end{proof}
+
+\begin{proposition}[Explicit Rational $n=4$ and $n=6$ Building Blocks]\label{prop:building-blocks}
+\uses{lem:kolmogorov-schur,lem:ambient-bnf-bridge,ex:n4-model}
+Consider the following two explicit exact rational skew-orthogonal matrices:
+\begin{enumerate}
+  \item For $n = 4$: the Pythagorean witness $S_4 := S_4(\frac{2}{7}, \frac{3}{7}, \frac{6}{7}) \in \Ort(4, \mathbb{Q})\cap\so(4, \mathbb{Q})$ of Example~\ref{ex:n4-model}.
+  \item For $n = 6$: the rational Cayley witness $S_6 := Q J_6 Q^T \in \Ort(6, \mathbb{Q})\cap\so(6, \mathbb{Q})$, where $J_6 = \diag\bigl(\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr), \bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr), \bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)\bigr)$ and $Q := (I_6 - K)(I_6 + K)^{-1} \in \SO(6, \mathbb{Q})$ ($\det(I_6 + K) = 56$) is generated by the skew-symmetric integer matrix $K$ with nonzero upper-triangular entries $K_{12}=K_{13}=K_{35}=K_{56}=1$ and $K_{24}=K_{46}=2$.
+\end{enumerate}
+Both $S_4$ and $S_6$ satisfy the $|k|_1 \le 4$ Poincar\'e non-resonance condition~\eqref{eq:non-resonance} and have strictly positive Kolmogorov Hessian determinants~\eqref{eq:kolmogorov-det} (with $\Delta_{\mathrm{Schur}} := n - \omega^T(B^{\mathrm{can}})^{-1}\omega$), certified rigorously by outward-rounded $50$-digit interval arithmetic (intervals of width $< 10^{-40}$ around every tabulated value):
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Witness & $\min_{|k|_1 \le 4}\operatorname{dist}(\tfrac{k\cdot\omega}{2},\Z)$ & $\det(B_{H=0})$ & $\det(B^{\mathrm{can}})$ & $\Delta_{\mathrm{Schur}}$ & $\det(D^2 \bar H_{S^{-1}}(n/2,0))$ \\
+\midrule
+$S_4(\frac{2}{7},\frac{3}{7},\frac{6}{7})$ & $1.153\times 10^{-2}$ & $+1.073\times 10^{-2}$ & $+1.184\times 10^{-1}$ & $+0.3623$ & $+1.073\times 10^{-2}$ \\
+Cayley $S_6$ & $3.238\times 10^{-3}$ & $+1.141\times 10^{-6}$ & $-8.551\times 10^{-5}$ & $-0.08004$ & $+7.605\times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+For each witness $S \in \{S_4, S_6\}$, \texttt{verification/verify.py} (Part~4) constructs $S$ in exact rational arithmetic (\texttt{fractions.Fraction}, confirming $S^T = -S$, $\diag(S) = 0$, and $S^2 = -I_n$ identically), computes high-precision eigenpairs of the exact rational matrix $H_\circ = S^{\circ 2}$, and converts them to guaranteed outward-rounded interval enclosures in \texttt{mpmath.iv} ($50$-digit precision) via Weyl's eigenvalue bound and the Davis--Kahan eigenvector bound. Propagating these intervals through the exhaustive $|k|_1 \le 4$ resonance check and the third-order Birkhoff normal form on $\{H_{S^{-1}} = 0\}$ yields certified strictly positive lower bounds for both the resonance gaps and $\det(D^2 \bar H_{S^{-1}}(n/2,0)) = \frac{4}{n}\det(B_{H=0})$ (interval widths $< 10^{-40}$ for all five tabulated quantities). As an independent numerical cross-check, the script verifies the diagonal isoenergetic twist entry $T^{H=0}_{00}$ against high-order DOP853 integration of~\eqref{eq:hamilton-ode} over $T=800$ (relative error $< 4\times 10^{-5}$ for both witnesses).
+\end{proof}
+
+\ReaderFigure{Block-diagonal decoupling diagram: every even dimension at least 8 decomposes into blocks of size 4 and at most one block of size 6, splitting the Hamiltonian into independent 4-DOF and 6-DOF canonical blocks with strictly positive Kolmogorov Hessian determinant. Perturbing into an open neighborhood preserves positive-measure tori on every leaf, and Fubini over a transverse slice yields positive ambient measure in V.}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  blk/.style={draw=black, fill=black!7, minimum size=0.85cm, font=\scriptsize, align=center},
+  blk6/.style={draw=black, fill=black!16, minimum size=1.15cm, font=\scriptsize, align=center},
+  box/.style={draw=black, rounded corners=2pt, align=center, inner sep=5pt, font=\footnotesize}
+]
+  % Left: Block-diagonal matrix A_0
+  \draw[thick] (-0.25, 1.55) -- (-0.4, 1.55) -- (-0.4, -1.55) -- (-0.25, -1.55);
+  \draw[thick] (3.05, 1.55) -- (3.2, 1.55) -- (3.2, -1.55) -- (3.05, -1.55);
+  \node[blk] (b1) at (0.25, 1.0) {$S_4^{-1}$};
+  \node[blk] (b2) at (1.15, 0.1) {$S_4^{-1}$};
+  \node[blk6] (b3) at (2.25, -0.95) {$S_4^{-1}$\\or $S_6^{-1}$};
+  \node[font=\footnotesize] at (2.2, 0.95) {$0$};
+  \node[font=\footnotesize] at (0.4, -0.95) {$0$};
+  \node[font=\footnotesize, below=4pt] at (1.4, -1.6) {$A_0 = \diag(\dots)$ ($2m = 4k$ or $4k{+}6$)};
+
+  % Middle: Product KAM tori
+  \node[box, minimum width=3.4cm] (prod) at (6.3, 0.55)
+    {Decoupled BNF\\[-1pt]
+     $H_0^{\mathrm{BNF}} = \sum_{\ell} \bar H^{(\ell)}$\\[-1pt]
+     $\det D^2 H_0^{\mathrm{BNF}} > 0$};
+
+  \node[box, minimum width=3.4cm, line width=0.9pt] (kam) at (6.3, -1.15)
+    {Small $\varepsilon$, then $\mathcal{U} \ni A_0$\\[-1pt]
+     P\"oschel KAM $\implies$\\[-1pt]
+     $\Psi_A$ on $U_\varepsilon{\times}\T^n$ ($C^0$ in $A$)};
+
+  % Right: Fubini in V
+  \node[box, minimum width=2.8cm, line width=1pt] (fub) at (10.7, -0.3)
+    {Slice $\mathcal{W} \subset \mathcal{U}$\\[-1pt]
+     + full rank $2n$\\[-1pt]
+     $\implies \mu_N(\mathcal{Q}_{2m}) > 0$};
+
+  \draw[->, thick] (3.35, 0.55) -- (prod.west);
+  \draw[->, thick] (prod.south) -- (kam.north);
+  \draw[->, thick] (kam.east) -- (fub.west);
+\end{tikzpicture}
+\caption{Block-diagonal Kolmogorov decoupling for all even $n = 2m \ge 8$. Each $4$-DOF and $6$-DOF block carries a strictly positive Kolmogorov Hessian determinant (Proposition~\ref{prop:building-blocks}); product tori persist via P\"oschel's KAM theorem across an open neighborhood $\mathcal{U} \subset \GL_{2m}(\R)$ and push forward to positive $N$-dimensional Lebesgue measure in $V$ via Lemma~\ref{lem:zariski-full-rank} and Fubini's theorem.}
+\label{fig:block-decoupling}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-even-n-refutation}]
+\uses{thm:global-hamiltonian-foliation,lem:zariski-full-rank,lem:kolmogorov-schur,prop:building-blocks}
+Let $n = 2m \ge 6$ be even. Write $n$ as a sum of $4$'s and at most one $6$:
+\[
+  n = \underbrace{4 + \dots + 4}_{k \text{ times}} \quad (m = 2k \text{ even}), \qquad\text{or}\qquad
+  n = \underbrace{4 + \dots + 4}_{k \text{ times}} + 6 \quad (m = 2k + 3 \ge 3 \text{ odd}),
+\]
+with $r := k$ blocks ($r \ge 2$) in the first case and $r := k + 1$ blocks ($r \ge 1$) in the second. Let $n_1,\dots,n_r \in \{4,6\}$ be the block sizes ($\sum_{\ell=1}^r n_\ell = n$), let $S^{(\ell)} \in \{S_4, S_6\}$ be the corresponding explicit rational witness from Proposition~\ref{prop:building-blocks}, and define the block-diagonal invertible matrix
+\begin{equation}\label{eq:block-A0}
+  A_0 := \diag\bigl((S^{(1)})^{-1},\dots,(S^{(r)})^{-1}\bigr) \in \GL_n(\R).
+\end{equation}
+Because the determinant of a block-diagonal matrix is the product of its block determinants, the Hamiltonian~\eqref{eq:hamiltonian} at $A = A_0$ splits identically into a sum of $r$ uncoupled canonical Hamiltonians:
+\begin{equation}\label{eq:decoupled-H}
+  H_{A_0}(\theta,\rho) = \sum_{\ell=1}^r H_{(S^{(\ell)})^{-1}}\bigl(\theta^{(\ell)}, \rho^{(\ell)}\bigr),
+\end{equation}
+acting on disjoint canonical coordinate blocks.
+
+\emph{Step 1: Decoupled Birkhoff normal form and quantitative KAM persistence.}
+Applying Lemma~\ref{lem:kolmogorov-schur} to each block yields real-analytic canonical Birkhoff coordinates $(I^{(\ell)}, \varphi^{(\ell)}) = (I_0^{(\ell)}, I_\perp^{(\ell)}, \hat\varphi_0^{(\ell)}, \varphi_\perp^{(\ell)})$ in a tubular neighborhood of $\gamma_0^{(\ell)}$ on $(\R/\pi\Z)^{n_\ell}\times\R_{>0}^{n_\ell}$ in which $H_{(S^{(\ell)})^{-1}} = \bar H^{(\ell)}(I^{(\ell)}) + R_5^{(\ell)}(I^{(\ell)}, \varphi_\perp^{(\ell)})$ with $R_5^{(\ell)} = O(|I_\perp^{(\ell)}|^{5/2})$. Define the genuine integrable product Hamiltonian
+\[
+  H_0^{\mathrm{BNF}}(I) := \sum_{\ell=1}^r \bar H^{(\ell)}\bigl(I^{(\ell)}\bigr)
+\]
+and write $H_A = H_0^{\mathrm{BNF}} + P_A$, where $P_A := \sum_{\ell=1}^r R_5^{(\ell)} + (H_A - H_{A_0})$. By Proposition~\ref{prop:building-blocks}, at $I_* := (\frac{n_1}{2}, 0, \dots, \frac{n_r}{2}, 0)$ the block-diagonal Hessian satisfies
+\[
+  \det\bigl(D^2 H_0^{\mathrm{BNF}}(I_*)\bigr) = \prod_{\ell=1}^r \det\bigl(D^2 \bar H^{(\ell)}(n_\ell/2, 0)\bigr) > 0.
+\]
+We fix parameters in the strict order $s > 0$, $\tau > n - 1$, $\kappa > 0$, $\varepsilon > 0$, and $\mathcal{U} \ni A_0$. For small $\varepsilon > 0$, consider the compact product action domain
+\[
+  U_\varepsilon := \prod_{\ell=1}^r \Bigl(\bigl[\tfrac{n_\ell}{2}-\varepsilon,\; \tfrac{n_\ell}{2}+\varepsilon\bigr] \times [\varepsilon,\; 2\varepsilon]^{n_\ell - 1}\Bigr).
+\]
+By the inverse function theorem, $\nabla H_0^{\mathrm{BNF}}$ is a real-analytic diffeomorphism on a neighborhood of $U_\varepsilon$ for all sufficiently small $\varepsilon > 0$, with $D^2 H_0^{\mathrm{BNF}}$ and $(D^2 H_0^{\mathrm{BNF}})^{-1}$ uniformly bounded as $\varepsilon \to 0$. On the complex neighborhood $D_{\varepsilon, s}$ defined by $|I_0^{(\ell)} - \frac{n_\ell}{2}| \le \frac{5}{4}\varepsilon$, $|I_{\perp,j}^{(\ell)} - \frac{3}{2}\varepsilon| \le \frac{3}{4}\varepsilon$, and $|\operatorname{Im}\varphi| \le s$, the transverse square-root variables $\sqrt{2 I_{\perp,j}^{(\ell)}}$ are holomorphic of size $O(\sqrt{\varepsilon})$ and bounded away from zero, and by analytic continuation of Proposition~\ref{prop:hadamard-spectrum}(3) ($\det(\cos z\, I + \sin z\, S^{(\ell)}) = 1$ for all $z \in \C$) we have $\det(C(\theta)A_0 + S(\theta)) = 1 + O_s(\varepsilon)$ in $\C$ and $\rho_i = 1 + O_s(\sqrt{\varepsilon})$ on $D_{\varepsilon,s}$. Using the principal branch of $\log\det(C(\theta)A + S(\theta))$ (which agrees with $\log|\det|$ on real points near $A_0$), $H_{A_0}$ and $R_5^{(\ell)}$ extend holomorphically to $D_{\varepsilon, s}$ with $\sup_{D_{\varepsilon,s}}|\sum_\ell R_5^{(\ell)}| = O_s(\varepsilon^{5/2})$, and the Birkhoff image of $U_\varepsilon \times \T^n$ lies in the interior of a fixed compact subset $K \subset \Omega_{A_0}/(\pi\Z)^n$.
+
+Set $\gamma := \kappa \varepsilon$ and let $\Omega_{\gamma,\tau} \subset \nabla H_0^{\mathrm{BNF}}(U_\varepsilon)$ be the set of $(\gamma,\tau)$-Diophantine frequencies at distance at least $\gamma$ from $\partial(\nabla H_0^{\mathrm{BNF}}(U_\varepsilon))$. Rescaling $\hat\omega := (\omega - \omega_*)/\varepsilon$ (with $\omega_* := \nabla H_0^{\mathrm{BNF}}(I_*)$), the rescaled image $\widehat W_\varepsilon$ converges in $C^1$ as $\varepsilon \to 0$ to the parallelepiped $D^2 H_0^{\mathrm{BNF}}(I_*)([-1,1]^r\times[1,2]^{n-r})$ (so its $\kappa$-boundary collar has relative measure $O(\kappa)$ uniformly in $\varepsilon$), while every resonant strip $\{|k\cdot\omega| < \kappa\varepsilon/|k|^\tau\}$ has rescaled width $2\kappa/|k|^{\tau+1}$ regardless of the offset $\varepsilon^{-1}(k\cdot\omega_*)$ (including inter-block resonances when identical $S_4$ blocks occur); summing over $k \in \Z^n\setminus\{0\}$ gives $\mu_n(\Omega_{\gamma,\tau}) / \mu_n(\nabla H_0^{\mathrm{BNF}}(U_\varepsilon)) > \frac{1}{2}$ uniformly in $\varepsilon > 0$ once $\kappa > 0$ is chosen sufficiently small.
+
+To apply P\"oschel's KAM theorem~\cite[Theorem~A]{Poschel1982} (see also~\cite{Arnold1963,Poschel2001,BHS1996}) cleanly at fixed domain size, perform the canonical rescaling $J := (I - I_\varepsilon)/\varepsilon$ (with $I_\varepsilon$ the center of $U_\varepsilon$) and $\tilde K_A(J, \varphi) := \varepsilon^{-2} H_A(I_\varepsilon + \varepsilon J, \varphi) = \tilde K_0(J) + \tilde P_A(J, \varphi)$ on the fixed-size complex strip $D_{1, s}$. In frequency-parameterized form $e(\tilde\omega) + \langle\tilde\omega, y\rangle + \frac{1}{2}y^T M(\tilde\omega) y + O(\varepsilon|y|^3)$ with $\tilde\omega := \nabla_J\tilde K_0(J) = \varepsilon^{-1}\nabla H_0^{\mathrm{BNF}}(I)$, the matrices $D_J^2 \tilde K_0$ and $(D_J^2 \tilde K_0)^{-1}$ are $\Theta(1)$, the rescaled Diophantine constant is $\tilde\gamma := \gamma/\varepsilon = \kappa = \Theta(1)$, and the growing constant offset $\omega_*/\varepsilon$ enters only through the linear term $\langle\tilde\omega, y\rangle$ (which contributes only via the Diophantine small divisors $|k\cdot\tilde\omega| \ge \tilde\gamma|k|^{-\tau}$ and $\partial_{\tilde\omega}$-derivatives), leaving the KAM smallness threshold $\delta_{\mathrm{KAM}} = \Theta(\kappa^2)$ independent of $\varepsilon$. Meanwhile $\sup_{D_{1,s}} |\varepsilon^{-2}\sum_\ell R_5^{(\ell)}| = O_s(\varepsilon^{1/2}) \to 0$ as $\varepsilon \to 0$. Fix $\varepsilon > 0$ small enough that $\max(\sup_{D_{\varepsilon,s}}|\sum_\ell R_5^{(\ell)}|, \varepsilon^{5/2}) \le \frac{1}{2}\varepsilon^2 \delta_{\mathrm{KAM}}$ and the near-identity KAM conjugacy stays inside $K$, and then choose an open neighborhood $\mathcal{U} \subset \GL_n(\R)$ of $A_0$ so small that $K \subset \Omega_A/(\pi\Z)^n$, $H_A$ is holomorphic on $D_{\varepsilon,s}$, and $\sup_{D_{\varepsilon,s}} |H_A - H_{A_0}| \le \varepsilon^{5/2}$ for all $A \in \mathcal{U}$. Writing $\widetilde{\Omega}_{\gamma,\tau} := (\nabla H_0^{\mathrm{BNF}})^{-1}(\Omega_{\gamma,\tau}) \subset U_\varepsilon$, by~\cite[Theorem~A]{Poschel1982}, uniform-in-$A$ Whitney $C^1$ convergence of the KAM iteration on the $A$-independent Cantor set $\widetilde{\Omega}_{\gamma,\tau} \times \T^n$ composed with a fixed bounded linear Whitney extension operator to $U_\varepsilon \times \T^n$ (whose norm depends only on $n$; cf.~\cite{BHS1996}) yields, for every $A \in \mathcal{U}$, a $C^1$ diffeomorphism $\tilde\Psi_A$ on $U_\varepsilon \times \T^n$ that is $C^1$-near-identity in the rescaled $(J,\varphi)$ coordinates, depending continuously in $C^0$ on $A \in \mathcal{U}$. Composing with the unit-determinant symplectic Birkhoff chart into $(\theta,\rho)$-space yields a $C^1$ diffeomorphism $\Psi_A : U_\varepsilon \times \T^n \to \operatorname{int}(K) \subset \Omega_A/(\pi\Z)^n$ (satisfying $|\det D\Psi_A| = |\det D\tilde\Psi_A| \ge \frac{1}{2}$ everywhere on $U_\varepsilon \times \T^n$, and continuous in $C^0$ in $A$) such that for every $I \in \widetilde{\Omega}_{\gamma,\tau}$ the image $\Psi_A(\{I\}\times\T^n)$ is a real-analytic invariant $n$-torus of~\eqref{eq:hamilton-ode} on $(\R/\pi\Z)^n \times \R_{>0}^n$ carrying linear flow with Diophantine frequency vector $\omega = \nabla H_0^{\mathrm{BNF}}(I) \in \Omega_{\gamma,\tau}$. Set $\mathcal{K}_A^{(\gamma)} := \Psi_A(\widetilde{\Omega}_{\gamma,\tau} \times \T^n)$.
+
+\emph{Step 2: Transverse slice and positive $N$-dimensional measure.}
+By Lemma~\ref{lem:zariski-full-rank}, the locus where $\rk(D_{(\theta,\rho)}\Phi_A) < 2n$ is a proper real-analytic subvariety of $\{(A,\theta,\rho)\in\mathcal{U}\times(\R/2\pi\Z)^n\times\R_{>0}^n : (\theta,\rho)\in\Omega_A\}$. At $(\theta,\rho) = (0,\1)$, the differential of $A \mapsto \Phi_A(0,\1) = \off(A^{-1})$ is $dA \mapsto -\off(A^{-1} dA\, A^{-1})$, which is surjective onto $V$ at every $A \in \GL_n(\R)$ (as $A \mapsto \off(A^{-1})$ is a submersion onto the open dense subset $\off(\GL_n(\R)) \subset V$). By the same polynomial clearing of denominators in $(A, \cos\theta, \sin\theta)$, the total differential $D_{(A,\theta,\rho)}\Phi_A$ is surjective on a Zariski-open dense subset. Let $\mathcal{Z}$ be the union of these two rank-drop loci together with the codimension-$1$ locus $\{\prod_{i=1}^n \cos\theta_i = 0\}$; $\mathcal{Z}$ is invariant under $\theta \mapsto \theta + \pi e_k$ (hence descends to $(\R/\pi\Z)^n \times \R_{>0}^n$) and has $(n^2 + 2n)$-dimensional Lebesgue measure zero.
+
+By Fubini's theorem, for almost every $A \in \mathcal{U}$ the slice $\mathcal{Z}_A := \{(\theta,\rho) : (A,\theta,\rho) \in \mathcal{Z}\}$ has $2n$-dimensional Lebesgue measure zero. Fix such $A_* \in \mathcal{U}$; since $\mathcal{Z}_{A_*} \cup \Psi_{A_*}(\partial U_\varepsilon \times \T^n)$ has measure zero, we may choose a Lebesgue density point $(\bar\theta_*,\rho_*) = \Psi_{A_*}(I^*, \varphi_*)$ of $\mathcal{K}_{A_*}^{(\gamma)}$ lying outside $\mathcal{Z}_{A_*} \cup \Psi_{A_*}(\partial U_\varepsilon \times \T^n)$ (so $I^* \in \operatorname{int}(U_\varepsilon)$), and lift it to a point $(\theta_*,\rho_*) \in \Omega_{A_*}$. Choose an $(N - 2n)$-dimensional linear subspace $L \subset \R^{n\times n}$ such that $D_A\Phi_{A_*}(\theta_*,\rho_*)(L)$ is complementary to $\im(D_{(\theta,\rho)}\Phi_{A_*}(\theta_*,\rho_*))$ in $V$, and set $\mathcal{W} := (A_* + L) \cap \mathcal{U}$. Choose a small open ball $W_0 \subset \mathcal{W}$ around $A_*$ (hence $\sigma$-compact) and a small open neighborhood $O_0 \subset (\R/2\pi\Z)^n \times \R_{>0}^n$ of $(\theta_*,\rho_*)$ such that $O_0 \subset \Omega_A$ for all $A \in W_0$, the $2^n$-fold cover $(\R/2\pi\Z)^n \times \R_{>0}^n \to (\R/\pi\Z)^n \times \R_{>0}^n$ restricts to a diffeomorphism from $O_0$ onto its image $\bar O_0$ (so $\Psi_A$ lifts locally to $O_0$ on $\Psi_A^{-1}(\bar O_0)$ and $\Phi_A$ is single-valued on $O_0$), and the restricted map
+\[
+  F : W_0 \times O_0 \longrightarrow V, \qquad F(A,\theta,\rho) := \Phi_A(\theta,\rho),
+\]
+is a real-analytic diffeomorphism onto an open neighborhood of $X_* := \Phi_{A_*}(\theta_*,\rho_*)$ in $V$.
+
+Since $(\bar\theta_*,\rho_*)$ is a density point of $\mathcal{K}_{A_*}^{(\gamma)} = \Psi_{A_*}(\widetilde{\Omega}_{\gamma,\tau} \times \T^n)$ and $\bar O_0$ is open, $\Psi_{A_*}^{-1}(\bar O_0) \cap (\widetilde{\Omega}_{\gamma,\tau} \times \T^n)$ has strictly positive $2n$-dimensional Lebesgue measure; by inner regularity of Lebesgue measure, choose a compact subset $K_0 \subset \Psi_{A_*}^{-1}(\bar O_0) \cap (\widetilde{\Omega}_{\gamma,\tau} \times \T^n)$ with $\mu_{2n}(K_0) > 0$. By joint continuity of $(A, z) \mapsto \Psi_A(z)$, after shrinking the open ball $W_0$ if necessary we have $\Psi_A(K_0) \subset \mathcal{K}_A^{(\gamma)} \cap \bar O_0$ (which lifts diffeomorphically into $O_0$, still denoted $\Psi_A(K_0)$) for all $A \in W_0$. Because $W_0$ is a countable union of compact balls and $K_0$ is compact, $E := \{(A, \Psi_A(z)) : A \in W_0,\; z \in K_0\} \subset W_0 \times O_0$ is an $F_\sigma$ (hence Borel measurable) set with $\mu_{2n}(\Psi_A(K_0)) = \int_{K_0} |\det D\Psi_A|\, dz \ge \frac{1}{2}\mu_{2n}(K_0) > 0$ for every $A \in W_0$. Define $\mathcal{Q}_n := F(E) \subset V$. By Fubini's theorem and the change-of-variables formula for the diffeomorphism $F$ (with $dA$ the $(N-2n)$-dimensional Lebesgue measure on $A_* + L$ induced from $\R^{n\times n}$),
+\[
+  \mu_N(\mathcal{Q}_n) = \int_{W_0} \int_{\Psi_A(K_0)} |\det DF(A,\theta,\rho)|\, d\theta\,d\rho\,dA > 0.
+\]
+
+\emph{Step 3: Embeddedness of invariant tori and non-convergence.}
+Let $X(0) = \Phi_A(\theta_0,\rho_0) \in \mathcal{Q}_n$ with $(\theta_0,\rho_0) \in \Psi_A(K_0)$ lying on a real-analytic invariant $n$-torus $\mathcal{T} \subset (\R/\pi\Z)^n \times \R_{>0}^n$ with Diophantine frequency vector $\omega \in \Omega_{\gamma,\tau}$. Lift $\mathcal{T}$ to a connected component $\tilde{\mathcal{T}}$ of its preimage in the $2^n$-fold cover $(\R/2\pi\Z)^n \times \R_{>0}^n$; because $\Omega_A$ is invariant under $\theta \mapsto \theta + \pi e_k$, we have $\tilde{\mathcal{T}} \subset \Omega_A$. Because $\Psi_A$ is near-identity, $\mathcal{T}$ is homotopic to the unperturbed Birkhoff torus, whose longitudinal block cycles have $\Z/2\Z$-independent winding vectors $\1_{n_1},\dots,\1_{n_r}$ in $(\R/\pi\Z)^n$ while transverse cycles have zero winding; hence $\tilde{\mathcal{T}} \to \mathcal{T}$ is a $2^r$-fold cover and $\tilde{\mathcal{T}}$ is a compact real-analytic invariant $n$-torus of~\eqref{eq:hamilton-ode} carrying linear flow with frequency vector $\tilde\omega$ obtained from $\omega$ by halving the $r$ longitudinal components. Since $k\cdot\tilde\omega = \frac{1}{2}(\tilde k\cdot\omega)$ for an integer vector $\tilde k$ with $|\tilde k| \le 2|k|$, $\tilde\omega$ remains Diophantine (with the same $\tau$ and reduced constant $\hat\gamma := \gamma/2^{\tau+1} > 0$).
+
+By Theorem~\ref{thm:global-hamiltonian-foliation} and Picard--Lindel\"of uniqueness, $X(t) = \Phi_A(\theta(t),\rho(t))$ is the unique solution of~\eqref{eq:pure-influence}, exists smoothly for all $t \in \R$, and stays inside the compact set $\Phi_A(\tilde{\mathcal{T}})$, so $\|X(t)\|_F$ is uniformly bounded above. For each fixed $t \in \R$, the local ambient flow $\phi_t^X$ is a diffeomorphism on a ($t$-dependent) open neighborhood of the compact set $\Phi_A(\tilde{\mathcal{T}})$, and the semi-conjugacy identity $D\Phi_A(\psi_t(p))\circ D\psi_t(p) = D\phi_t^X(\Phi_A(p))\circ D\Phi_A(p)$ implies that $\rk(D\Phi_A|_{T\tilde{\mathcal{T}}})$ is constant along every orbit in $\tilde{\mathcal{T}}$. Since $\tilde{\mathcal{T}}$ meets $O_0$ where $D_{(\theta,\rho)}\Phi_A$ has full rank $2n$, we have $\rk(D\Phi_A(\theta_0,\rho_0)|_{T\tilde{\mathcal{T}}}) = n$. For any $q \in \tilde{\mathcal{T}}$, if $\rk(D\Phi_A(q)|_{T_q\tilde{\mathcal{T}}}) = k < n$, then by lower semicontinuity of rank the closed set $\{p \in \tilde{\mathcal{T}} : \rk(D\Phi_A(p)|_{T_p\tilde{\mathcal{T}}}) \le k\}$ would contain the entire orbit of $q$, which is dense in $\tilde{\mathcal{T}}$ by minimality of the Diophantine flow—contradicting rank $n$ at $(\theta_0,\rho_0)$. Thus $D\Phi_A|_{T\tilde{\mathcal{T}}}$ has full rank $n$ everywhere on $\tilde{\mathcal{T}}$.
+
+In linear angle coordinates $\varphi \in \T^n = \R^n/(2\pi\Z)^n$ on $\tilde{\mathcal{T}}$, if $\Phi_A(\varphi_1) = \Phi_A(\varphi_2)$ then uniqueness of solutions to~\eqref{eq:pure-influence} gives $\Phi_A(\varphi_1 + t\tilde\omega) = \Phi_A(\varphi_2 + t\tilde\omega)$ for all $t \in \R$, and hence by density of the orbit $\Phi_A(\varphi + (\varphi_2 - \varphi_1)) = \Phi_A(\varphi)$ identically on $\T^n$. The translation stabilizer $G := \{\delta \in \T^n : \Phi_A(\cdot + \delta) = \Phi_A(\cdot)\}$ is therefore a closed subgroup of $\T^n$ with trivial Lie algebra (as $\Phi_A|_{\tilde{\mathcal{T}}}$ is an immersion), hence finite. The preimage of $G$ in $\R^n$ is a finite-index superlattice of $2\pi\Z^n$ (isomorphic to $2\pi\Z^n$), so $\T^n/G \cong \T^{2m}$ and $\Phi_A$ descends to a continuous injective real-analytic immersion from the compact manifold $\T^{2m}$ into the Hausdorff space $V$—hence a real-analytic embedding—carrying linear flow whose frequency vector $\hat\omega$ is an invertible integer-matrix multiple of $\tilde\omega$ and therefore remains Diophantine.
+
+Because $X(t)$ is non-constant and $0 \in V$ is an equilibrium of~\eqref{eq:pure-influence}, uniqueness of ODE solutions guarantees $0 \notin \Phi_A(\tilde{\mathcal{T}})$, so $\|X(t)\|_F^{-1}$ is also uniformly bounded on $\R$. In particular, the reparameterization $\tau(t) = \int_0^t \|X(s)\|_F\, ds$ is a global diffeomorphism of $\R$, so non-convergence of $Z(t)$ as $t \to \pm\infty$ is equivalent to non-convergence of $Z(\tau)$ as $\tau \to \pm\infty$ for~\eqref{eq:projected-model}. Next, $Z(t) = X(t)/\|X(t)\|_F$ cannot be constant: if $Z(t) \equiv Z_0$, then $X(t) = c(t)Z_0$ would satisfy $\dot c Z_0 = c^2\off(Z_0^2)$, forcing $\off(Z_0^2) = \lambda Z_0$ with $\lambda = \langle Z_0, \off(Z_0^2)\rangle_F$; either $\lambda = 0$ (constant $X(t)$, contradiction) or $c(t) = (c(0)^{-1} - \lambda t)^{-1}$ blows up in forward or backward finite time (contradiction). Because $Z(t)$ is non-constant and quasi-periodic (hence recurrent), $\lim_{t\to\pm\infty} Z(t)$ does not exist. Finally, for any sign vector $s \in \{\pm 1\}^n$, set $Y_{ij} := s_i s_j X_{ij}$ ($i \ne j$); then $\dot Y_{ij} = \sum_{k\ne i,j} Y_{ik} Y_{kj} \ge 0$ on $O_s = \{Y_{ij} \ge 0\}$. Perturbing to $\dot Y_{ij}^\delta = \sum_{k\ne i,j} Y_{ik}^\delta Y_{kj}^\delta + \delta$ ($\delta > 0$) makes the vector field strictly inward-pointing on $\partial O_s$; for any fixed $T > t_0$, continuous dependence guarantees that $Y^\delta$ exists on $[t_0, T]$ for sufficiently small $\delta > 0$ and stays in $O_s$ whenever $Y(t_0) \in O_s$. Letting $\delta \to 0^+$ shows that the closed orthant $O_s$ is positively invariant under~\eqref{eq:pure-influence} and that every coordinate $Y_{ij}(t)$ is bounded and monotonically non-decreasing on $[t_0, \infty)$; hence $\lim_{t\to+\infty} Y(t)$ exists, recurrence identifies this limit with $Y(t_0)$, and monotonicity forces $Y(t) \equiv Y(t_0)$ (constant $X(t)$), a contradiction. Since $O_s$ is a cone, $Z(t) \in O_s \iff X(t) \in O_s$, so $Z(t)$ never enters $O_s$.
+\end{proof}
+
+\section{Conclusion and Open Problems}\label{sec:conclusion}
+
+The asymmetric pure-influence ODE $\dot X = \off(X^2)$ was introduced to remove self-appraisals from the linearizable Riccati model $\dot X = X^2$. Theorem~\ref{thm:global-hamiltonian-foliation} reveals that this diagonal projection does not merely break linearizability: it replaces the Riccati flow by an exact parameterized family of $n$-DOF canonical Hamiltonian systems~\eqref{eq:hamiltonian} for every $n \ge 2$. Combining this semi-conjugacy with Jacobi's complementary minor identity, the exact $S^1$ symmetry on $\mathcal{E}_{2m}$, a three-line Zariski full-rank witness, and block-diagonal Kolmogorov decoupling refutes Conjecture~1(i) of Cisneros-Velarde et al.~\cite{CFPB2021} with strictly positive $n(n-1)$-dimensional Lebesgue measure for every even $n \ge 4$ (Theorem~\ref{thm:all-even-n-refutation}).
+
+Three natural problems remain open:
+\begin{enumerate}
+  \item \emph{Odd dimensions $n \ge 3$:} Theorem~\ref{thm:global-hamiltonian-foliation} holds for every odd $n \ge 3$ as well, but the block-diagonal decoupling in Theorem~\ref{thm:all-even-n-refutation} cannot append a $1\times 1$ block because $H_\gamma$ approaches its singular locus $\gamma\cos\theta + \sin\theta = 0$ algebraically as $t \to \pm\infty$ ($\rho(t) = \Theta(t^2) \to +\infty$) and admits no compact periodic orbit (Remark~\ref{rem:n2-and-odd}). Does $H_A$ admit an elliptic periodic orbit with non-degenerate Birkhoff twist for some $A \in \GL_3(\R)$ or $A \in \GL_5(\R)$? A single $n = 5$ building block would immediately extend Theorem~\ref{thm:all-even-n-refutation} to all integers $n \ge 5$ via $4k + 5$ decompositions.
+  \item \emph{Asymptotic measure fraction:} While $\mu_N(\mathcal{Q}_{2m}) > 0$ for every $m \ge 2$, numerical simulations in~\cite{CFPB2021} indicate that the Gaussian or uniform-sphere measure of the non-convergent quasi-periodic set decreases rapidly with $n$. Quantifying the asymptotic decay rate of the bounded-orbit measure on the unit sphere as $n \to \infty$ remains open.
+  \item \emph{Arnold diffusion on a single leaf:} For $n \ge 6$, each isoenergetic shell $\{H_A = H_0\}$ has dimension $2n - 1 \ge 11$, so $n$-dimensional KAM tori no longer separate the energy shell. Determining whether trajectories in the complementary resonant web of a single leaf $\Omega_A$ drift to the blow-up boundary $\det(C(\theta)A + S(\theta)) = 0$ via Arnold diffusion is an open dynamical question.
+\end{enumerate}
+
+\appendix
+\section{Computational Verification}\label{app:verification}
+
+The structural theorems (Theorem~\ref{thm:global-hamiltonian-foliation}, Propositions~\ref{prop:euler-homogeneity}--\ref{prop:hadamard-spectrum}, and Lemmas~\ref{lem:zariski-full-rank}--\ref{lem:ambient-bnf-bridge}) are proved analytically in the text; only the two finite building-block certificates in Proposition~\ref{prop:building-blocks} (the explicit rational $n=4$ Pythagorean witness $S_4$ and rational Cayley $n=6$ witness $S_6$) rely on computation, certified rigorously via exact rational construction (\texttt{fractions.Fraction}) and outward-rounded $50$-digit interval arithmetic (\texttt{mpmath.iv}) without formal kernel verification. All certificates and numerical cross-checks are documented in \texttt{verification/README.md} and replayed in roughly eight seconds via {\small\texttt{uv run --no-project --with numpy --with scipy --with mpmath python3 verification/verify.py}}. The SHA-256 digest of \texttt{verification/\allowbreak MANIFEST.sha256} is {\small\texttt{51ad9b30\allowbreak f8daa299\allowbreak 0da13f7b\allowbreak 8a135c7d\allowbreak 45fc7555\allowbreak 8c16d176\allowbreak 7d759afc\allowbreak 698d8637}}.
+
+\input{disclosure}
+
+\begin{thebibliography}{99}
+
+\bibitem{Arnold1963}
+V.~I. Arnold,
+\emph{Proof of a theorem of A.~N. Kolmogorov on the invariance of quasi-periodic motions under small perturbations of the Hamiltonian},
+Russian Math. Surveys \textbf{18} (1963), no.~5, 9--36.
+
+\bibitem{BHS1996}
+H.~W. Broer, G.~B. Huitema, and M.~B. Sevryuk,
+\emph{Quasi-Periodic Motions in Families of Dynamical Systems: Order amidst Chaos},
+Lecture Notes in Mathematics, vol.~1645, Springer, Berlin, 1996.
+
+\bibitem{CartwrightHarary1956}
+D.~Cartwright and F.~Harary,
+\emph{Structural balance: a generalization of Heider's theory},
+Psychol. Rev. \textbf{63} (1956), no.~5, 277--293.
+
+\bibitem{CFPB2021}
+P.~Cisneros-Velarde, N.~E. Friedkin, A.~V. Proskurnikov, and F.~Bullo,
+\emph{Structural balance via gradient flows over signed graphs},
+IEEE Trans. Automat. Control \textbf{66} (2021), no.~7, 3169--3183.
+
+\bibitem{Heider1946}
+F.~Heider,
+\emph{Attitudes and cognitive organization},
+J. Psychol. \textbf{21} (1946), no.~1, 107--112.
+
+\bibitem{Kolmogorov1954}
+A.~N. Kolmogorov,
+\emph{On conservation of conditionally periodic motions for a small change in Hamilton's function},
+Dokl. Akad. Nauk SSSR \textbf{98} (1954), 527--530.
+
+\bibitem{Kulakowski2005}
+K.~Ku\l{}akowski, P.~Gawro\'nski, and P.~Gronek,
+\emph{The Heider balance: a continuous approach},
+Internat. J. Modern Phys. C \textbf{16} (2005), no.~5, 707--716.
+
+\bibitem{Marvel2011}
+S.~A. Marvel, J.~Kleinberg, R.~D. Kleinberg, and S.~H. Strogatz,
+\emph{Continuous-time model of structural balance},
+Proc. Natl. Acad. Sci. USA \textbf{108} (2011), no.~5, 1771--1776.
+
+\bibitem{Poschel1982}
+J.~P\"oschel,
+\emph{Integrability of Hamiltonian systems on Cantor sets},
+Comm. Pure Appl. Math. \textbf{35} (1982), no.~5, 653--696.
+
+\bibitem{Poschel2001}
+J.~P\"oschel,
+\emph{A lecture on the classical KAM theorem},
+Smooth Ergodic Theory and its Applications (Seattle, WA, 1999),
+Proc. Sympos. Pure Math., vol.~69, Amer. Math. Soc., Providence, RI, 2001, pp.~707--732.
+
+\bibitem{Radon1927}
+J.~Radon,
+\emph{Zum Problem von Lagrange},
+Abh. Math. Sem. Univ. Hamburg \textbf{6} (1927), 273--299.
+
+\bibitem{RuddSymmetric2026}
+T.~Rudd,
+\emph{Almost Every Symmetric Start Reaches Structural Balance},
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.25402666}.
+
+\bibitem{RuddAsymmetric2026}
+T.~Rudd,
+\emph{Periodic Orbits and Non-Convergence in Asymmetric Pure-Influence Structural Balance},
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.25510250}.
+
+\bibitem{RuddStochastic2026}
+T.~Rudd,
+\emph{Stochastic Collapse to Structural Balance in Asymmetric Pure-Influence Dynamics},
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.25511806}.
+
+\bibitem{RS1986}
+S.~N.~M. Ruijsenaars and H.~Schneider,
+\emph{A new class of integrable systems and its relation to solitons},
+Ann. Physics \textbf{170} (1986), no.~2, 370--405.
+
+\bibitem{Toda1967}
+M.~Toda,
+\emph{Vibration of a chain with nonlinear interaction},
+J. Phys. Soc. Japan \textbf{22} (1967), no.~2, 431--436.
+
+\bibitem{Traag2013}
+V.~A. Traag, P.~Van~Dooren, and P.~De~Leenheer,
+\emph{Dynamical models explaining social balance and evolution of cooperation},
+PLoS ONE \textbf{8} (2013), no.~4, e60063.
+
+\end{thebibliography}
+
+\end{document}

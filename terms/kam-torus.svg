@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150">
+  <style>
+    text { font-family: 'STIX Two Text', serif; font-size: 13px; fill: var(--ink); }
+    .muted { fill: var(--muted); font-size: 11px; }
+  </style>
+  <!-- Torus outline -->
+  <ellipse cx="160" cy="72" rx="112" ry="48" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+  <path d="M110 72 Q160 96 210 72" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+  <path d="M122 76 Q160 58 198 76" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+  <!-- Quasi-periodic winding curve -->
+  <path d="M52 72 C75 30, 125 26, 155 56 C185 86, 225 112, 264 72 C240 34, 195 28, 165 56 C135 84, 92 114, 64 82" fill="none" stroke="var(--blue)" stroke-width="2"/>
+  <circle cx="155" cy="56" r="3.5" fill="var(--rust)"/>
+  <text x="160" y="138" text-anchor="middle" class="muted">Diophantine winding on an invariant 2m-torus (det D²H ≠ 0)</text>
+</svg>

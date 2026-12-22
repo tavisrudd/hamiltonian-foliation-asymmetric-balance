@@ -1,0 +1,92 @@
+{
+ "context": "In 1946 [Heider](source:heider) formulated structural balance for signed social ties. [Marvel et al. in 2011](source:marvel) and [Traag et al. in 2013](source:traag) analyzed the unprojected matrix Riccati ODE \\(\\dot X = X^2\\), which linearizes via Radon's lemma. In 2021 [Cisneros-Velarde et al.](source:cfpb) removed self-appraisals to obtain the pure-influence ODE \\(\\dot X = \\off(X^2)\\) and conjectured (Conjecture 1(i)) that generic asymmetric starts converge to balance for sufficiently large \\(n\\). This paper discovers an exact global [parameterized family of canonical Hamiltonian systems](term:darboux-foliation) semi-conjugate to \\(\\dot X = \\off(X^2)\\) for all \\(n \\ge 2\\) and uses classical [KAM theory](term:kam-torus) to refute Conjecture 1(i) with positive Lebesgue measure for every even \\(n = 2m \\ge 6\\) (and, with the \\(n = 4\\) companion paper, all even \\(n \\ge 4\\)).",
+ "figure": {
+  "title": "Explore the foliation, spectrum, and block decoupling",
+  "text": "Switch between the canonical Hamiltonian leaf, the \\(S_4(a,b,c_0)\\) Floquet multiplier wheel, the three-step Zariski full-rank witness \\(C_n + \\alpha E_{1,5}\\), and the \\(4k\\) / \\(4k+6\\) block-diagonal decoupling for even \\(n\\)."
+ },
+ "results": [
+  [
+   "thm:global-hamiltonian-foliation",
+   "Global canonical n-DOF Hamiltonian semi-conjugacy for all n ≥ 2."
+  ],
+  [
+   "thm:all-even-n-refutation",
+   "Positive-measure KAM refutation of CFPB Conjecture 1(i) for every even n ≥ 6."
+  ]
+ ],
+ "matters": [
+  "Removing the diagonal breaks the linearizable Riccati structure of \\(\\dot X = X^2\\), yet leaves behind an exact canonical Hamiltonian foliation with logarithmic kinetic energy and resolvent-driven momenta. For every even \\(n = 2m \\ge 4\\), block-diagonal decoupling closes the \"for a sufficiently large \\(n\\)\" loophole left open by the \\(n = 4\\) refutation."
+ ],
+ "related": [
+  {
+   "paper": "asymmetric-pure-influence-balance",
+   "relation": "The n = 4 refutation via reversible KAM and nine polynomial invariants."
+  },
+  {
+   "paper": "structural-balance-almost-every-start",
+   "relation": "Symmetric Conjecture 1(ii): almost every symmetric start reaches balance."
+  },
+  {
+   "paper": "stochastic-collapse-social-balance",
+   "relation": "Adding isotropic noise breaks the foliation and drives almost sure collapse to balance."
+  }
+ ],
+ "sources": {
+  "heider": {
+   "url": "https://doi.org/10.1080/00223980.1946.9917275",
+   "title": "Attitudes and Cognitive Organization",
+   "citation": "F. Heider, J. Psychol. 21 (1946), 107–112",
+   "text": "Introduces structural balance for signed interpersonal relations without self-loops."
+  },
+  "marvel": {
+   "url": "https://doi.org/10.1073/pnas.1013213108",
+   "title": "Continuous-Time Model of Structural Balance",
+   "citation": "S. A. Marvel, J. Kleinberg, R. D. Kleinberg, S. H. Strogatz, PNAS 108(5) (2011), 1771–1776",
+   "text": "Solves the symmetric unprojected Riccati equation dX/dt = X^2 in closed form."
+  },
+  "traag": {
+   "url": "https://doi.org/10.1371/journal.pone.0060063",
+   "title": "Dynamical Models Explaining Social Balance and Evolution of Cooperation",
+   "citation": "V. A. Traag, P. Van Dooren, P. De Leenheer, PLOS ONE 8(4) (2013), e60063",
+   "text": "Analyzes unprojected asymmetric Riccati flows using Radon's linear 2n × 2n Hamiltonian matrix."
+  },
+  "cfpb": {
+   "url": "https://doi.org/10.1109/TAC.2020.3018435",
+   "title": "Structural Balance via Gradient Flows Over Signed Graphs",
+   "citation": "P. Cisneros-Velarde, N. E. Friedkin, A. V. Proskurnikov, F. Bullo, IEEE TAC 66(7) (2021), 3169–3183",
+   "text": "Introduces the zero-diagonal pure-influence model dX/dt = off(X^2) and states Conjecture 1(i)–(ii)."
+  }
+ },
+ "terms": {
+  "darboux-foliation": {
+   "title": "Global canonical Hamiltonian semi-conjugacy",
+   "text": "For each invertible matrix \\(A \\in \\GL_n(\\R)\\), with \\(C(\\theta) = \\operatorname{diag}(\\cos\\theta)\\) and \\(S(\\theta) = \\operatorname{diag}(\\sin\\theta)\\), the open phase space \\(\\Omega_A \\subset (\\R/2\\pi\\Z)^n \\times \\R_{>0}^n\\) carries the standard Darboux symplectic form \\(\\omega = \\sum d\\theta_i \\wedge d\\rho_i\\) and the real-analytic Hamiltonian \\(H_A(\\theta,\\rho) = -\\sum \\log\\rho_i - 2\\log|\\det(C(\\theta)A + S(\\theta))|\\), semi-conjugate to \\(\\dot X = \\off(X^2)\\) via \\(\\Phi_A\\).",
+   "pictures": [
+    {
+     "image": "terms/darboux-foliation.svg",
+     "alt": "Schematic showing a 2n-dimensional canonical Darboux leaf mapped by Phi_A into the zero-diagonal matrix space V",
+     "caption": "Each parameter matrix \\(A\\) defines a canonical leaf \\((\\Omega_A, \\omega)\\) mapped smoothly into \\(V\\)."
+    }
+   ],
+   "more": {
+    "text": "Hamiltonian mechanics on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hamiltonian_mechanics"
+   }
+  },
+  "kam-torus": {
+   "title": "Kolmogorov–Arnold–Moser (KAM) torus",
+   "text": "An invariant \\(2m\\)-dimensional torus carrying quasi-periodic motion with Diophantine frequencies. When the action-angle Hessian \\(\\det(D^2 H_0^{\\mathrm{BNF}})\\) is nonzero, classical KAM theory guarantees that a positive-measure Cantor set of these tori survives small real-analytic perturbations of the decoupled normal form \\(H_0^{\\mathrm{BNF}}\\) (including small perturbations of \\(A\\) around \\(A_0\\)).",
+   "pictures": [
+    {
+     "image": "terms/kam-torus.svg",
+     "alt": "A smooth torus carrying a dense quasi-periodic winding trajectory",
+     "caption": "A non-degenerate KAM torus persists under small perturbations of \\(A\\) and stays bounded for all time."
+    }
+   ],
+   "more": {
+    "text": "KAM theorem on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Arnold%E2%80%93Moser_theorem"
+   }
+  }
+ }
+}

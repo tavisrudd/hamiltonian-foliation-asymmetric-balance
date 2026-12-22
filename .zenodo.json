@@ -1,0 +1,23 @@
+{
+  "title": "Global Canonical Hamiltonian Foliation and Positive-Measure Quasi-Periodicity in Asymmetric Structural Balance",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "We prove that the asymmetric pure-influence ordinary differential equation of structural balance, dX/dt = off(X^2) on real n x n matrices with zero diagonal, admits an exact global parameterized family of semi-conjugate n-degree-of-freedom canonical Hamiltonian systems for every n >= 2. As a consequence, we refute Conjecture 1(i) of Cisneros-Velarde, Friedkin, Proskurnikov, and Bullo (2021) with strictly positive n(n-1)-dimensional Lebesgue measure for every even n = 2m >= 6 by a self-contained argument combining an analytic proof with a finite interval-arithmetic certificate (and, combined with the n = 4 refutation, for every even n >= 4), resolving the 'sufficiently large n' clause left open at n = 4.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "structural balance",
+    "Hamiltonian systems",
+    "KAM theory",
+    "symplectic foliation",
+    "quasi-periodic orbits",
+    "matrix Riccati equations",
+    "signed networks"
+  ],
+  "notes": "MSC 2020: 37J40, 37J06, 34C27, 91D30."
+}
