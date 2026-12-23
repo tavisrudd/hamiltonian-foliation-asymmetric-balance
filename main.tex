@@ -61,7 +61,7 @@ on $(\R/2\pi\Z)^n \times \R_{>0}^n$ with the standard Darboux symplectic form $\
 
 \section{Introduction}\label{sec:intro}
 \ReaderFocus{thm:global-hamiltonian-foliation}
-\ReaderCites{CFPB2021,Heider1946,CartwrightHarary1956,Kulakowski2005,Marvel2011,Traag2013}
+\ReaderCites{CFPB2021,Heider1946,CartwrightHarary1956,RuddSymmetric2026,RuddAsymmetric2026}
 
 Let $n \ge 2$ be an integer and let
 \begin{equation}\label{eq:ambient-space}
@@ -130,7 +130,7 @@ and reduces the proof of Theorem~\ref{thm:global-hamiltonian-foliation} to a fiv
 For even $n = 2m$, the map $\Phi_A$ simultaneously explains the global conservation of all $\binom{2m}{m}$ balanced bipartition determinants (Proposition~\ref{prop:jacobi-determinants}), identifies $2m-1$ pairs of transverse frequencies whenever $-c^2 < \lambda_k < c^2$ together with an exact global $S^1$ symmetry on the complex-structure equilibrium manifold $\mathcal{E}_{2m}$ (Proposition~\ref{prop:hadamard-spectrum}), and feeds directly into classical Kolmogorov KAM theory to refute Conjecture~1(i) in the measure-theoretic (``almost every'') sense for arbitrarily large even $n$.
 
 \begin{theorem}[All-Even-$n$ Positive-Measure Refutation of CFPB Conjecture~1(i)]\label{thm:all-even-n-refutation}
-\uses{thm:global-hamiltonian-foliation,lem:zariski-full-rank,lem:kolmogorov-schur,prop:building-blocks}
+\uses{eq:pure-influence,eq:projected-model,thm:global-hamiltonian-foliation,prop:hadamard-spectrum,lem:zariski-full-rank,lem:kolmogorov-schur,prop:building-blocks}
 \ReaderCites{CFPB2021,Kolmogorov1954,Arnold1963,Poschel1982,Poschel2001,BHS1996}
 For every even integer $n = 2m \ge 6$, there exists a subset $\mathcal{Q}_n \subset V \cong \R^{n(n-1)}$ of strictly positive $n(n-1)$-dimensional Lebesgue measure such that for every initial condition $X(0) \in \mathcal{Q}_n$:
 \begin{enumerate}
@@ -144,6 +144,7 @@ In particular, Conjecture~1(i) of Cisneros-Velarde et al.~\cite{CFPB2021} is fal
 
 \begin{corollary}\label{cor:all-even-n-ge-4}
 \uses{thm:all-even-n-refutation}
+\ReaderCites{CFPB2021,RuddAsymmetric2026}
 Combined with the $n = 4$ refutation of~\cite{RuddAsymmetric2026}, Conjecture~1(i) of Cisneros-Velarde et al.~\cite{CFPB2021} fails with strictly positive $n(n-1)$-dimensional Lebesgue measure for every even integer $n = 2m \ge 4$.
 \end{corollary}
 
@@ -164,52 +165,53 @@ The proof of Theorem~\ref{thm:all-even-n-refutation} separates cleanly into four
 \centering
 \begin{tikzpicture}[
   >=Stealth,
+  scale=0.86, transform shape,
   box/.style={draw=black, rounded corners=2pt, align=center, inner sep=6pt, font=\small},
-  dashedbox/.style={draw=black, dashed, rounded corners=2pt, align=center, inner sep=5pt, font=\footnotesize},
+  dashedbox/.style={draw=black, dashed, rounded corners=2pt, align=center, inner sep=8pt, font=\footnotesize},
   arr/.style={->, thick},
   darr/.style={->, thick, dashed}
 ]
-  \node[box, minimum width=3.9cm] (chart) at (0, 2.2)
-    {Canonical chart $(q,r)$\\[-1pt]
-     {\footnotesize $q_i=\tan\theta_i,\; r_i=\rho_i\cos^2\theta_i$}\\[-1pt]
+  \node[box, inner sep=8pt, minimum width=4.5cm] (chart) at (0, 3.3)
+    {Canonical chart $(q,r)$\\[3.5pt]
+     {\footnotesize $q_i=\tan\theta_i,\; r_i=\rho_i\cos^2\theta_i$}\\[3.5pt]
      {\footnotesize $H_A = -\sum\log r_i - 2\log|\det(A+D_q)|$}};
 
-  \node[box, minimum width=3.9cm, line width=1pt] (omega) at (0, 0)
-    {Symplectic leaf $(\Omega_A,\omega)$\\[-1pt]
-     {\footnotesize $\Omega_A \subset (\R/2\pi\Z)^n \times \R_{>0}^n$ ($2n$-dim)}\\[-1pt]
+  \node[box, inner sep=8pt, minimum width=4.5cm, line width=1pt] (omega) at (0, 0)
+    {Symplectic leaf $(\Omega_A,\omega)$\\[3.5pt]
+     {\footnotesize $\Omega_A \subset (\R/2\pi\Z)^n \times \R_{>0}^n$ ($2n$-dim)}\\[3.5pt]
      {\footnotesize Cantor set $\mathcal{K}_A^{(\gamma)} \subset \Omega_A/(\pi\Z)^n$}};
 
-  \node[box, minimum width=4.4cm, line width=1pt] (ambient) at (6.8, 0)
-    {Ambient space $V \cong \R^{n(n-1)}$\\[-1pt]
-     {\footnotesize $\dot X = \off(X^2)$}\\[-1pt]
+  \node[box, inner sep=8pt, minimum width=4.6cm, line width=1pt] (ambient) at (9.8, 0)
+    {Ambient space $V \cong \R^{n(n-1)}$\\[3.5pt]
+     {\footnotesize $\dot X = \off(X^2)$}\\[3.5pt]
      {\footnotesize positive $N$-dim measure $\mathcal{Q}_n$}};
 
-  \node[dashedbox, minimum width=4.4cm] (detlevel) at (6.8, 2.2)
-    {Determinant shell $\mathcal{M}_c$ ($n=2m$)\\[-1pt]
+  \node[dashedbox, minimum width=4.6cm] (detlevel) at (9.8, 3.3)
+    {Determinant shell $\mathcal{M}_c$ ($n=2m$)\\[3.5pt]
      {\footnotesize $\det(X_{IJ}) = \pm e^{H_0/2}\det(A_{J^c I^c})$}};
 
-  \node[box, minimum width=4.0cm] (slice) at (0, -2.1)
-    {Transverse slice $\mathcal{W} \subset \mathcal{U} \subset \GL_{2m}(\R)$\\[-1pt]
+  \node[box, inner sep=8pt, minimum width=4.5cm] (slice) at (0, -2.8)
+    {Transverse slice $\mathcal{W} \subset \mathcal{U} \subset \GL_{2m}(\R)$\\[3.5pt]
      {\footnotesize $\dim\mathcal{W} = N - 2n$, near block-diag $A_0$}};
 
-  \draw[arr] (chart) -- node[right, font=\footnotesize] {symplectomorphism on $\Omega_A^\circ$} (omega);
-  \draw[arr] (omega) -- node[above, font=\footnotesize] {$\Phi_A$ (exact semi-conjugacy)} node[below, font=\footnotesize] {$\rk D\Phi_A = 2n$ ($n \ge 6$)} (ambient);
-  \draw[darr] (omega.north east) -- node[above, sloped, font=\footnotesize] {$\{H_A = H_0\}$} (detlevel.south west);
-  \draw[darr] (detlevel) -- node[right, font=\footnotesize] {$\subset$} (ambient);
-  \draw[arr] (slice.east) -| node[pos=0.25, below, font=\footnotesize] {local diffeo $F(A,\theta,\rho)=\Phi_A(\theta,\rho)$ + Fubini} (ambient.south);
+  \draw[arr] (chart) -- node[left=4pt, align=right, font=\footnotesize] {symplectomorphism\\[1pt]on $\Omega_A^\circ$} (omega);
+  \draw[arr] (omega) -- node[above=2pt, font=\footnotesize] {$\Phi_A$ (semi-conjugacy)} node[below=2pt, font=\footnotesize] {$\rk D\Phi_A = 2n$ ($n \ge 6$)} (ambient);
+  \draw[darr] (omega.north east) -- node[above=1pt, sloped, font=\footnotesize] {$\{H_A = H_0\}$} (detlevel.south west);
+  \draw[darr] (detlevel) -- node[right=3pt, font=\footnotesize] {$\subset$} (ambient);
+  \draw[arr] (slice.east) -| node[pos=0.25, below=3pt, font=\footnotesize] {local diffeo $F(A,\theta,\rho)=\Phi_A(\theta,\rho)$ + Fubini} (ambient.south);
 \end{tikzpicture}
 \caption{Architecture of the global canonical Hamiltonian semi-conjugacy (Theorem~\ref{thm:global-hamiltonian-foliation}) and the positive-measure KAM transfer (Theorem~\ref{thm:all-even-n-refutation}). Solid arrows denote exact smooth maps; dashed arrows denote the even-dimensional Jacobi determinant confinement (Proposition~\ref{prop:jacobi-determinants}).}
 \label{fig:foliation-architecture}
 \end{figure}
 
 \subsection{Relation to classical Hamiltonian, Riccati, and structural-balance literature}\label{sec:lit}
-\ReaderCites{Heider1946,CartwrightHarary1956,Kulakowski2005,Marvel2011,Traag2013,CFPB2021,Radon1927,Toda1967,RS1986,Kolmogorov1954,Arnold1963,Poschel1982,Poschel2001,BHS1996,RuddSymmetric2026,RuddAsymmetric2026,RuddStochastic2026}
+\ReaderCites{Kulakowski2005,Marvel2011,Traag2013,CFPB2021,Radon1927,Toda1967,RS1986,Kolmogorov1954,Arnold1963,Poschel1982,Poschel2001,BHS1996,RuddAsymmetric2026,RuddStochastic2026}
 
 Continuous-time models of structural balance trace back to Ku\l{}akowski, Gawro\'nski, and Gronek~\cite{Kulakowski2005}, who proposed the unprojected matrix Riccati equation $\dot X = X^2$. Marvel, Kleinberg, Kleinberg, and Strogatz~\cite{Marvel2011} solved the symmetric equation $\dot X = X^2$ in closed form via $X(t) = (X(0)^{-1} - t I)^{-1}$, and Traag, Van Dooren, and De Leenheer~\cite{Traag2013} analyzed asymmetric generalizations $\dot X = X^2$ and $\dot X = X X^T$ using Radon's lemma~\cite{Radon1927}, which lifts an unprojected matrix Riccati ODE to a linear flow generated by a constant $2n\times 2n$ Hamiltonian matrix.
 
 Cisneros-Velarde et al.~\cite{CFPB2021} removed the diagonal self-appraisals to obtain the pure-influence model~\eqref{eq:pure-influence}, $\dot X = \off(X^2)$, restoring Heider's original assumption of no self-loops. Removing the diagonal destroys the linearizability of $\dot X = X^2$: the inverse $X(t)^{-1}$ no longer evolves linearly in $t$, because $\frac{d}{dt}(X^{-1}) = -I + X^{-1}\diag(X^2)X^{-1}$ acquires a nonlinear diagonal-projection correction. Theorem~\ref{thm:global-hamiltonian-foliation} shows that, rather than destroying geometric structure altogether, this diagonal projection replaces the linearizable Riccati flow by an exact parameterized family of $n$-DOF \emph{nonlinear canonical Hamiltonian} systems~\eqref{eq:rational-hamiltonian}.
 
-In differential-geometric terms, the images $\im(\Phi_A) \subset V$ do not merely form overlapping parameterized families: they integrate a \emph{genuine regular $2n$-dimensional symplectic foliation} on the Zariski-open full-rank locus $V^{\mathrm{reg}} \subset V$ (Proposition~\ref{prop:poisson-foliation}). Indeed, in the rational chart~\eqref{eq:rational-hamiltonian}, the $2n$-parameter gauge action $\tilde A = D A D + \diag(u)$ ($D = \diag(d_1,\dots,d_n)$ with $d_i > 0$, $u \in \R^n$) acts canonically via $(\tilde q, \tilde r) = (D^2 q - u, D^{-2} r)$, which gives $\tilde A + \diag(\tilde q) = D(A + \diag(q))D$, preserves $\Phi_A$ on matching sign sectors, and shifts the Hamiltonian by $-2\sum_{i=1}^n \log d_i$. Moreover, shifting the inverse by any diagonal matrix via $A(d) = (X_0 + \diag(d))^{-1}$ (an additional $n$-parameter family through $X_0 \in V \cap \GL_n(\R)$) produces maps $\Phi_{A(d)}$ that remain everywhere tangent to the same involutive distribution $\mathcal{D}_X = \operatorname{span}\{V_i(X), W_i(X)\}$ and push the canonical Darboux bivector forward to the same $A$-independent cubic polynomial Poisson bivector $\Pi(X) = \frac{1}{2}\sum_{k=1}^n W_k(X)\wedge V_k(X)$ on $V$. Consequently, all $\Phi_{A(d)}$ locally parameterize the \emph{same} maximal symplectic leaf through $X_0$ via exact symplectomorphisms, leaving $n^2 - 3n = n(n-3)$ transverse leaf parameters for every odd $n \ge 3$ and every even $n \ge 6$ (while at $n=4$, $\dim\mathcal{D}_X = 7$ and $\rk(\Pi) = 6$, recovering the $6$-dimensional determinant shells $\mathcal{M}_c$ as the symplectic leaves of $\Pi$).
+In differential-geometric terms, the images $\im(\Phi_A) \subset V$ do not merely form overlapping parameterized families: they integrate a \emph{genuine regular $2n$-dimensional symplectic foliation} on the Zariski-open full-rank locus $V^{\mathrm{reg}} \subset V$ (Proposition~\ref{prop:poisson-foliation}). Indeed, in the rational chart~\eqref{eq:rational-hamiltonian}, the $2n$-parameter gauge action $\tilde A = D A D + \diag(u)$ ($D = \diag(d_1,\dots,d_n)$ with $d_i > 0$, $u \in \R^n$) acts canonically via $(\tilde q, \tilde r) = (D^2 q - u, D^{-2} r)$, which gives $\tilde A + \diag(\tilde q) = D(A + \diag(q))D$, preserves $\Phi_A$ on matching sign sectors, and shifts the Hamiltonian by $-2\sum_{i=1}^n \log d_i$. Moreover, shifting the inverse by any diagonal matrix via $A(d) = (X_0 + \diag(d))^{-1}$ (an additional $n$-parameter family through $X_0 \in V \cap \GL_n(\R)$) produces maps $\Phi_{A(d)}$ that remain everywhere tangent to the same involutive distribution $\mathcal{D}_X = \operatorname{span}\{V_i(X), W_i(X)\}$ and push the canonical Darboux bivector forward to the same $A$-independent cubic polynomial Poisson bivector $\Pi(X) = \frac{1}{2}\sum_{k=1}^n W_k(X)\wedge V_k(X)$ on $V$. Consequently, all $\Phi_{A(d)}$ locally parameterize the \emph{same} maximal symplectic leaf through $X_0$ via exact symplectomorphisms, leaving $n^2 - 3n = n(n-3)$ transverse leaf parameters for every odd $n \ge 3$ and every even $n \ge 6$ (while at $n=4$, $\dim\mathcal{D}_X = 7$ and $\rk(\Pi) = 6$).
 
 From the standpoint of classical Hamiltonian mechanics and integrable systems, the rational-chart Hamiltonian $H_A(q,r) = -\sum_{i=1}^n \log r_i - 2\log|\det(A + \diag(q))|$ is structurally distinct from classical Toda~\cite{Toda1967} and Ruijsenaars--Schneider~\cite{RS1986} lattices (whose kinetic energies are exponential or hyperbolic in the momenta): here the kinetic term $-\sum \log r_i$ is logarithmic, yielding the multiplicative conserved quantity $(\prod_{i=1}^n r_i)|\det(A+\diag(q))|^2 = e^{-H_A}$, while the Hamilton equations $\dot q_i = -1/r_i$, $\dot r_i = 2((A + \diag(q))^{-1})_{ii}$ drive the momenta by the diagonal entries of the inverse matrix $(A + \diag(q))^{-1}$. Unlike Toda or Ruijsenaars--Schneider systems, $H_A$ is expected to be generically non-integrable for $n \ge 4$ (at $n=2$ it is explicitly integrable; see Remark~\ref{rem:n2-and-odd}), yet its exact Euler log-homogeneity and block-diagonal decoupling make it directly amenable to classical Kolmogorov--Arnold--Moser theory~\cite{Kolmogorov1954,Arnold1963,Poschel1982,Poschel2001,BHS1996}. Whereas our $n=4$ refutation~\cite{RuddAsymmetric2026} relied on reversible KAM theory~\cite{BHS1996} and nine ad hoc invariants, the canonical semi-conjugacy~\eqref{eq:hamiltonian} eliminates the need for time-reversal symmetry altogether and proves positive-measure quasi-periodicity for every even dimension $n = 2m \ge 6$.
 
@@ -534,9 +536,9 @@ Thus the $2n$ columns~\eqref{eq:dphi-cols} are linearly independent at $X$, comp
     \draw[->, thick] (n\i) to[bend left=14] (n\j);
   }
   % One illustrative dashed two-step entry (k-1, k+1) = (6,2)
-  \draw[->, dashed, line width=0.8pt] (n6) to[bend left=10] node[above, font=\scriptsize] {$(6,2)$ isolates $b_1$} (n2);
+  \draw[->, dashed, line width=0.8pt] (n6) to[bend left=10] node[pos=0.66, below=3pt, font=\scriptsize] {$(6,2)$ isolates $b_1$} (n2);
   % Bold dotted chord (1,5)
-  \draw[->, line width=1.4pt, densely dotted] (n1) to[bend right=12] node[left, font=\scriptsize, xshift=-2pt] {$\alpha E_{1,5}$: $a_1+a_5=2a_1=0$} (n5);
+  \draw[->, line width=1.4pt, densely dotted] (n1) to[bend right=12] node[pos=0.62, right=3pt, font=\scriptsize] {$\alpha E_{1,5}$} (n5);
 
   % Legend box on the right
   \node[align=left, font=\footnotesize, anchor=west] at (2.7, 0.2) {
@@ -551,13 +553,13 @@ Thus the $2n$ columns~\eqref{eq:dphi-cols} are linearly independent at $X$, comp
 \end{figure}
 
 \begin{remark}[Sharpness at $n = 4$]\label{rem:n4-rank}
-The exclusion $n \ne 4$ in Lemma~\ref{lem:zariski-full-rank} is sharp: at $n = 4$, $\rk(D_{(\theta,\rho)}\Phi_A) = \dim\mathcal{D}_X \le 7 = 2n - 1$ identically on $\Omega_A$, and the intrinsic Poisson bivector~\eqref{eq:cubic-poisson} has generic rank $\rk(\Pi(X)) = 6$ (confirmed numerically in \texttt{verification/verify.py}, Part~5). Indeed, the six $2\times 2$ bipartition determinants $G : V \to \R^6$ on $V \cong \R^{12}$ have generic Jacobian rank $6$ (so $\{\rk DG = 6\}$ is Zariski-open and dense in $V$). Since $A \mapsto \Phi_A(0,\1) = \off(A^{-1})$ is a submersion onto an open dense subset of $V$, the preimage of $\{\rk DG = 6\}$ under $(A,\theta,\rho) \mapsto \Phi_A(\theta,\rho)$ is dense in $\{(A,\theta,\rho) : (\theta,\rho)\in\Omega_A\}$. By Proposition~\ref{prop:jacobi-determinants}, $\Phi_A$ sends $\Omega_A$ into the preimage of the $1$-dimensional line $\R\cdot(\det(A_{J^c I^c}))_{I\sqcup J}$, which has codimension $5$ (dimension $7$) wherever $\rk DG = 6$; hence all $8\times 8$ minors of $D_{(\theta,\rho)}\Phi_A$ vanish on a dense open set and therefore identically by continuity. Because $\Pi$ has even rank at most $6$, the $6$-dimensional symplectic leaves of $\Pi$ at $n = 4$ are precisely the reduced determinant level sets $\mathcal{M}_c$ (with all six bipartition determinants as Casimir functions, while the radial Euler field $\sum_{k=1}^4 V_k(X) = 2X \in \mathcal{D}_X$ sits outside $\im\Pi$), which is where the positive-$12$-dimensional measure refutation of Conjecture~1(i) is established in~\cite{RuddAsymmetric2026}.
+The exclusion $n \ne 4$ in Lemma~\ref{lem:zariski-full-rank} is sharp: at $n = 4$, $\rk(D_{(\theta,\rho)}\Phi_A) = \dim\mathcal{D}_X \le 7 = 2n - 1$ identically on $\Omega_A$, and the intrinsic Poisson bivector~\eqref{eq:cubic-poisson} has generic rank $\rk(\Pi(X)) = 6$ (confirmed numerically in \texttt{verification/verify.py}, Part~5). Indeed, the six $2\times 2$ bipartition determinants $G : V \to \R^6$ on $V \cong \R^{12}$ have generic Jacobian rank $6$ (so $\{\rk DG = 6\}$ is Zariski-open and dense in $V$). Since $A \mapsto \Phi_A(0,\1) = \off(A^{-1})$ is a submersion onto an open dense subset of $V$, the preimage of $\{\rk DG = 6\}$ under $(A,\theta,\rho) \mapsto \Phi_A(\theta,\rho)$ is dense in $\{(A,\theta,\rho) : (\theta,\rho)\in\Omega_A\}$. By Proposition~\ref{prop:jacobi-determinants}, $\Phi_A$ sends $\Omega_A$ into the preimage of the $1$-dimensional line $\R\cdot(\det(A_{J^c I^c}))_{I\sqcup J}$, which has codimension $5$ (dimension $7$) wherever $\rk DG = 6$; hence all $8\times 8$ minors of $D_{(\theta,\rho)}\Phi_A$ vanish on a dense open set and therefore identically by continuity. Because $\Pi$ has even rank at most $6$ (and the five independent bipartition-determinant ratios are Casimir functions of $\Pi$ cutting out the $7$-dimensional $\mathcal{D}$-leaves, while $\Pi(d\det X_{IJ}, dg) = -\frac{1}{2}\det(X_{IJ})\off(X^2)(g) \not\equiv 0$), the positive-$12$-dimensional measure refutation of Conjecture~1(i) at $n = 4$ is established directly on the $6$-dimensional reduced determinant level sets $\mathcal{M}_c$ in~\cite{RuddAsymmetric2026}.
 \end{remark}
 
 \section{Positive-Measure Quasi-Periodicity for Every Even \texorpdfstring{$n \ge 4$}{n >= 4}}\label{sec:kam}
 \ReaderPartOf{thm:all-even-n-refutation}
 \ReaderFocus{thm:all-even-n-refutation}
-\ReaderCites{Kolmogorov1954,Arnold1963,Poschel1982,Poschel2001}
+\ReaderCites{Kolmogorov1954,Arnold1963,Poschel1982,Poschel2001,BHS1996}
 
 We now assemble the proof of Theorem~\ref{thm:all-even-n-refutation}. First we express the $2m\times 2m$ Kolmogorov Hessian determinant of the truncated Birkhoff normal form $\bar H_{S^{-1}}$ around $\gamma_0$ in terms of both the fixed-$I_0$ canonical twist matrix $B^{\mathrm{can}}$ and the isoenergetic twist matrix $B_{H=0}$.
 
@@ -665,38 +667,38 @@ For each witness $S \in \{S_4, S_6\}$, \texttt{verification/verify.py} (Part~4) 
 \centering
 \begin{tikzpicture}[
   >=Stealth,
-  blk/.style={draw=black, fill=black!7, minimum size=0.85cm, font=\scriptsize, align=center},
-  blk6/.style={draw=black, fill=black!16, minimum size=1.15cm, font=\scriptsize, align=center},
-  box/.style={draw=black, rounded corners=2pt, align=center, inner sep=5pt, font=\footnotesize}
+  blk/.style={draw=black, fill=black!7, minimum size=0.88cm, font=\scriptsize, align=center},
+  blk6/.style={draw=black, fill=black!16, minimum size=1.22cm, font=\scriptsize, align=center},
+  box/.style={draw=black, rounded corners=2pt, align=center, inner sep=8pt, font=\footnotesize}
 ]
   % Left: Block-diagonal matrix A_0
-  \draw[thick] (-0.25, 1.55) -- (-0.4, 1.55) -- (-0.4, -1.55) -- (-0.25, -1.55);
-  \draw[thick] (3.05, 1.55) -- (3.2, 1.55) -- (3.2, -1.55) -- (3.05, -1.55);
+  \draw[thick] (-0.25, 1.6) -- (-0.4, 1.6) -- (-0.4, -1.6) -- (-0.25, -1.6);
+  \draw[thick] (3.05, 1.6) -- (3.2, 1.6) -- (3.2, -1.6) -- (3.05, -1.6);
   \node[blk] (b1) at (0.25, 1.0) {$S_4^{-1}$};
   \node[blk] (b2) at (1.15, 0.1) {$S_4^{-1}$};
-  \node[blk6] (b3) at (2.25, -0.95) {$S_4^{-1}$\\or $S_6^{-1}$};
+  \node[blk6] (b3) at (2.25, -0.95) {$S_4^{-1}$\\[2pt]or $S_6^{-1}$};
   \node[font=\footnotesize] at (2.2, 0.95) {$0$};
   \node[font=\footnotesize] at (0.4, -0.95) {$0$};
-  \node[font=\footnotesize, below=4pt] at (1.4, -1.6) {$A_0 = \diag(\dots)$ ($2m = 4k$ or $4k{+}6$)};
+  \node[font=\footnotesize, below=6pt] at (1.4, -1.65) {$A_0 = \diag(\dots)$ ($2m = 4k$ or $4k{+}6$)};
 
   % Middle: Product KAM tori
-  \node[box, minimum width=3.4cm] (prod) at (6.3, 0.55)
-    {Decoupled BNF\\[-1pt]
-     $H_0^{\mathrm{BNF}} = \sum_{\ell} \bar H^{(\ell)}$\\[-1pt]
+  \node[box, minimum width=3.9cm] (prod) at (6.6, 0.95)
+    {Decoupled BNF\\[4pt]
+     $H_0^{\mathrm{BNF}} = \sum_{\ell} \bar H^{(\ell)}$\\[4pt]
      $\det D^2 H_0^{\mathrm{BNF}} > 0$};
 
-  \node[box, minimum width=3.4cm, line width=0.9pt] (kam) at (6.3, -1.15)
-    {Small $\varepsilon$, then $\mathcal{U} \ni A_0$\\[-1pt]
-     P\"oschel KAM $\implies$\\[-1pt]
+  \node[box, minimum width=3.9cm, line width=0.9pt] (kam) at (6.6, -1.35)
+    {Small $\varepsilon$, then $\mathcal{U} \ni A_0$\\[4pt]
+     P\"oschel KAM $\implies$\\[4pt]
      $\Psi_A$ on $U_\varepsilon{\times}\T^n$ ($C^0$ in $A$)};
 
   % Right: Fubini in V
-  \node[box, minimum width=2.8cm, line width=1pt] (fub) at (10.7, -0.3)
-    {Slice $\mathcal{W} \subset \mathcal{U}$\\[-1pt]
-     + full rank $2n$\\[-1pt]
+  \node[box, minimum width=3.1cm, line width=1pt] (fub) at (11.3, -0.2)
+    {Slice $\mathcal{W} \subset \mathcal{U}$\\[4pt]
+     + full rank $2n$\\[4pt]
      $\implies \mu_N(\mathcal{Q}_{2m}) > 0$};
 
-  \draw[->, thick] (3.35, 0.55) -- (prod.west);
+  \draw[->, thick] (3.35, 0.95) -- (prod.west);
   \draw[->, thick] (prod.south) -- (kam.north);
   \draw[->, thick] (kam.east) -- (fub.west);
 \end{tikzpicture}
@@ -705,7 +707,6 @@ For each witness $S \in \{S_4, S_6\}$, \texttt{verification/verify.py} (Part~4) 
 \end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:all-even-n-refutation}]
-\uses{thm:global-hamiltonian-foliation,lem:zariski-full-rank,lem:kolmogorov-schur,prop:building-blocks}
 Let $n = 2m \ge 6$ be even. Write $n$ as a sum of $4$'s and at most one $6$:
 \[
   n = \underbrace{4 + \dots + 4}_{k \text{ times}} \quad (m = 2k \text{ even}), \qquad\text{or}\qquad
