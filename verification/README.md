@@ -37,16 +37,16 @@ Checks:
 1. `[1/5]` **Global canonical Hamiltonian semi-conjugacy, $\pi$-shift
    equivariance, exact $S^1$ symmetry, and canonical gauge action:** DOP853
    integration (`rtol=1e-13`, `atol=1e-14`) comparing
-   $X(t) = \Phi_A(\theta(t),\rho(t))$ against $\dot X = \operatorname{off}(X^2)$
+   $X(t) = \Phi_A(\theta(t),\rho(t))$ against $\dot X = \mathrm{off}(X^2)$
    for odd $n=5$ ($T=0.5$) and even $n=6, 8$ ($T=50$), plus exact checks of
    $\Phi_A(\theta + \pi e_i, \rho) = D_i \Phi_A(\theta, \rho) D_i$ for all $e_i$,
    $H_{S^{-1}}(\theta + s\mathbf{1}, \rho) = H_{S^{-1}}(\theta, \rho)$, and the
-   canonical gauge action $A \mapsto DAD + \operatorname{diag}(u)$ via
+   canonical gauge action $A \mapsto DAD + \mathrm{diag}(u)$ via
    $(D^2 q - u, D^{-2} r)$.
 2. `[2/5]` **Jacobi bipartition-determinant conservation:** Checks all
    $\binom{6}{3}=20$ determinants at $n=6$ and all $\binom{8}{4}=70$
-   determinants at $n=8$ on same-sign isoenergetic shells $\{H_A = H_0\}$ to
-   $< 10^{-14}$ (verifying $\operatorname{sgn}(\det M)$ does not flip).
+   determinants at $n=8$ on same-sign isoenergetic shells $\lbrace H_A = H_0\rbrace$ to
+   $< 10^{-14}$ (verifying $\mathrm{sgn}(\det M)$ does not flip).
 3. `[3/5]` **Generalized Hadamard spectrum, hyperbolic $\mathcal{E}_4$ example,
    and $c=2$ periodic orbit:** Checks the closed-form Pythagorean $n=4$
    frequencies, the purely imaginary spectrum of a non-skew diagonal conjugate
@@ -56,17 +56,17 @@ Checks:
    at $A_0 = c X_{\mathrm{eq}}^{-1}$ for $c = 2$.
 4. `[4/5]` **Rigorous interval-arithmetic certification ($n=4$ and $n=6$):**
    Constructs $S_4$ and Cayley $S_6$ in exact `fractions.Fraction` arithmetic
-   (verifying $S^T = -S$, $\operatorname{diag}(S) = 0$, $S^2 = -I$ identically),
+   (verifying $S^T = -S$, $\mathrm{diag}(S) = 0$, $S^2 = -I$ identically),
    encloses every eigenpair of $H_\circ$ via Weyl and Davis–Kahan bounds in
    `mpmath.iv` (50 dps), exhaustively certifies $|k|_1 \le 4$ Poincaré
-   non-resonance $\min\operatorname{dist}((k\cdot\omega)/2, \mathbb{Z}) > 0$
+   non-resonance $\min\mathrm{dist}((k\cdot\omega)/2, \mathbb{Z}) > 0$
    (with width $< 0.5$ guard), encloses $B_{H=0}$, $B^{\mathrm{can}}$,
    $\Delta_{\mathrm{Schur}}$, and
    $\det(D^2 \bar H_{S^{-1}}(n/2,0)) = \frac{4}{n}\det(B_{H=0}) > 0$ to width
    $< 10^{-40}$, and independently cross-checks $T^{H=0}_{00}$ against DOP853
    integration of $H_{S^{-1}}$ ($T=800$, relative error $< 4\times 10^{-5}$).
    The algebraic bridge equating `verify.py`'s third-order Poincaré–Dulac normal
-   form on the $S^1$-invariant leaf $\Phi_{S^{-1}}(\{H_{S^{-1}}=0\})$ (via
+   form on the $S^1$-invariant leaf $\Phi_{S^{-1}}(\lbrace H_{S^{-1}}=0\rbrace)$ (via
    skew-symmetry of $L_S$, symplectic scaling $I_k = \frac{8}{\omega_k}|z_k|^2$,
    and the exact quadratic jet $X^{(2)}$) to Lemma 5.1's $B_{H=0}$ is proved
    explicitly in `lem:ambient-bnf-bridge` of `main.tex`.
@@ -75,7 +75,7 @@ Checks:
    $X = C_n$ at odd $n=3,5,7$ and $X = C_n + \frac{1}{2}E_{1,5}$ at
    $n=6,7,8,10,12$, verifies $[V_i,V_j]=0$, $[V_i,W_j]=2\delta_{ij}W_j$, and
    $[W_i,W_j]=X_{ij}X_{ji}(V_i-V_j)$ at $n=6$, confirms sharpness at $n=4$
-   ($\dim\mathcal{D}_X = 7$, $\operatorname{rank}\Pi = 6$), verifies
+   ($\dim\mathcal{D}_X = 7$, $\mathrm{rank}\,\Pi = 6$), verifies
    persistence, symplecticity, and unit-circle Floquet multipliers of $\gamma_A$
    at $n=6$, and checks full rank $2n$ of $D\Phi_A$ near block-diagonal
-   $A_0 = \operatorname{diag}(S_4^{-1},\dots)$ at $n=8,10,12$.
+   $A_0 = \mathrm{diag}(S_4^{-1},\dots)$ at $n=8,10,12$.
